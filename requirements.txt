@@ -13,3 +13,7 @@ typing-inspection==0.4.4
 typing_extensions==4.16.0
 uvicorn==0.52.4
 websockets==15.0.1
+mujoco==3.16.0
+numpy>=2.2,<3
+PyYAML==6.0.3
+xacro==2.1.1

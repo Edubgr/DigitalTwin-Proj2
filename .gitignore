@@ -10,3 +10,7 @@ build/
 pid_config.json
 .env
 *.log
+# Generated experiment data and physical calibration overrides.
+backend/data/
+backend/physical_pid_config.json
+.pio/

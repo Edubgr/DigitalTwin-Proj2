@@ -1,5 +1,6 @@
-import sys
 import os
+import sys
+
 import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -223,3 +224,54 @@ def test_returns_int():
     output = pid.update(target=7.0, current=0.0)
 
     assert isinstance(output, int)
+
+
+def test_continuous_output_retains_small_corrections():
+    pid = PID(kp=1, ki=0, kd=0, quantize_output=False)
+    assert pid.update(0.25, 0) == 0.25
+
+
+def test_measurement_derivative_does_not_kick_when_target_changes():
+    clock = FakeClock()
+    pid = PID(kp=0, ki=0, kd=10, time_fn=clock, derivative_on_measurement=True)
+    pid.update(0, 0)
+    clock.advance(0.01)
+    assert pid.update(100, 0) == 0
+
+
+def test_derivative_filter_damps_measurement_step():
+    clock = FakeClock()
+    pid = PID(
+        kp=0,
+        ki=0,
+        kd=1,
+        time_fn=clock,
+        derivative_on_measurement=True,
+        derivative_filter_tau=0.03,
+        quantize_output=False,
+    )
+    pid.update(0, 0)
+    clock.advance(0.01)
+    assert pid.update(0, 1) == pytest.approx(-25)
+    pid.reset()
+    assert pid.previous_measurement is None
+    assert pid.filtered_derivative == 0
+
+
+def test_conditional_integration_does_not_wind_up_during_saturation():
+    clock = FakeClock()
+    pid = PID(
+        kp=10,
+        ki=5,
+        kd=0,
+        output_max=20,
+        output_min=-20,
+        time_fn=clock,
+        conditional_integration=True,
+    )
+    for _ in range(100):
+        clock.advance(0.01)
+        assert pid.update(100, 0) == 20
+    assert pid.integral == 0
+    clock.advance(0.01)
+    assert pid.update(0, 0) == 0

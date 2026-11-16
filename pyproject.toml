@@ -1,0 +1,14 @@
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "moveit_bridge/tests"]
+pythonpath = ["backend", "moveit_bridge"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/*.py" = ["E402"]
+"backend/tools/*.py" = ["E402"]

@@ -4,11 +4,31 @@ Digital twin de um braço RRR de 3 GDL: interface web em three.js,
 planejamento de movimento com MoveIt 2 e um robô físico controlado por
 ESP32.
 
+## Modelo ativo: FinalURDF com correia
+
+O programa usa **`FinalURDF_description/urdf/FinalURDF.xacro`**, com as malhas,
+massas e inércias do novo CAD. O export original permanece em
+`FinalURDF_description/urdf/FinalURDF.export.xacro`.
+
+A orientação do segundo braço é independente da elevação do primeiro. A mesma
+compensação da correia é aplicada no viewer, no MuJoCo e na ponte MoveIt, incluindo
+a transformação de torques e velocidades. Detalhes e atualização:
+**[docs/modelo-correia.md](docs/modelo-correia.md)**.
+
+A avaliação técnica de fidelidade, sincronização e execução está em
+**[docs/avaliacao-digital-twin.md](docs/avaliacao-digital-twin.md)**, com
+problemas reproduzidos, limitações de validação física e prioridades de evolução.
+
+As correções e instruções de atualização estão em
+**[docs/correcoes-confiabilidade.md](docs/correcoes-confiabilidade.md)**.
+O controle físico requer o firmware **FB2** atualizado; o banco PID físico é
+separado do virtual, e habilitar RUN começa sustentando a pose medida.
+
 ## Arquitetura
 
 O MoveIt roda **só como serviço de planejamento**. Quem executa a
-trajetória é a interface (gêmeo virtual) e, quando calibrado, o loop
-PID do backend (robô real).
+trajetória é o backend: MuJoCo na simulação e o loop PID no robô real. A interface
+exibe o estado e envia comandos, sem temporizar os pontos no hardware.
 
 ```
 frontend/urdf.html ──fetch──► backend/main.py ──HTTP──► moveit_bridge ──► move_group
@@ -45,6 +65,23 @@ cd backend && uvicorn main:app --reload
 ```
 
 A interface fica em `http://localhost:8000/urdf`.
+
+O dashboard em `http://localhost:8000/` também oferece **simulação dinâmica
+com MuJoCo**, independente de ROS/Docker e do ESP32. Selecione **Só simulação**
+e clique **RUN**. É possível mostrar/ocultar as curvas virtuais e ligar
+separadamente a gravidade física e a compensação de gravidade do controle
+virtual. Os modos **Real + simulação** e **Só real** usam o hardware conectado.
+
+O modelo atual é carregado do Xacro através de `backend/robot_profile.yaml`.
+Para trocar de robô, altere esse perfil ou defina `ROBOT_PROFILE` antes de
+iniciar o backend. Consulte **[docs/simulacao.md](docs/simulacao.md)** para
+configuração dos motores, convenções angulares, gráficos e experimentos.
+
+No viewer `/urdf`, o **fantasma violeta** mostra a resposta dinâmica do
+MuJoCo, e o azul mantém a prévia do plano. O painel **GÊMEO DINÂMICO**
+permite habilitar a comparação na execução, controlar a gravidade e
+mostrar/ocultar o fantasma e suas curvas no gráfico. A simulação usa as
+mesmas configurações PID do dashboard.
 
 Se o backend rodar em outra máquina que não a do container, aponte
 `MOVEIT_URL` para o endereço certo (o padrão é `http://localhost:8081`).
@@ -98,17 +135,38 @@ O que se guarda é a **configuração de juntas**, não a posição do TCP:
 uma mesma posição tem mais de uma solução, e a que interessa é a que o
 braço estava assumindo. Uma pose salva sob outros limites pode cair
 fora da janela atual — nesse caso ela aparece marcada, seu `▶` fica
-desabilitado e a sequência a pula.
+desabilitado e a sequência é bloqueada até corrigir ou remover o passo.
+Poses de outro modelo de robô também bloqueiam a sequência.
+
+### Garra
+
+O botão **Close gripper / Open gripper**, presente no dashboard e no viewer
+URDF, alterna a garra física no mesmo botão. Requer ESP32 conectado e **RUN
+físico ativo** (no dashboard, selecione **Real only** ou **Real + simulation**).
+O botão aguarda a confirmação do ESP32 antes de permitir outro comando.
+
+- **Fechada:** 65° (`GRIPPER_CLOSED_DEG` no firmware).
+- **Aberta:** 140° (`GRIPPER_OPEN_DEG`), também a posição inicial ao ligar.
+- **GPIO:** 21, PWM de 50 Hz.
+
+No **Path**, **Add gripper close / Add gripper open** adiciona um passo à
+sequência; o comando só é enviado ao executar esse passo. Sem RUN, esses
+passos apenas simulam o estado lógico. O URDF possui uma garra rígida, sem
+animação de abertura dos dedos. STOP bloqueia novos comandos e mantém a
+última posição; não corta a alimentação ou o PWM do servo. A confirmação
+serial indica posição comandada, sem sensor de chegada na garra.
+
+Depois de mudar os ângulos, grave o firmware atualizado na ESP32 com o
+script descrito abaixo; reiniciar apenas o backend não atualiza o servo.
 
 O modelo do volume existe mesmo com a visualização desligada, porque é
 ele que impede arrastar o TCP para fora do alcance: o alvo é travado na
 amostra alcançável mais próxima. Um ponto que já está dentro passa
 intacto, então não se perde precisão onde se trabalha.
 
-O envio ao robô real é um checkbox separado, **desligado por padrão**:
-a conversão ADC↔radiano ainda é provisória (ver `adc_to_degree` em
-`backend/main.py`), então uma trajetória planejada ainda não corresponde
-a ângulos corretos no braço físico.
+O envio ao robô real é habilitado pelo **RUN** no viewer ou pelos modos
+**Real only / Real + simulation** no dashboard. A conversão entre leituras
+ADC e ângulos utiliza a calibração de cada junta em `backend/robot_profile.yaml`.
 
 ## Notas do modelo
 
@@ -167,9 +225,84 @@ estejam utilizando. Se o gravador ficar em `Connecting`, segure o botão
 
 ## Pacotes
 
-- `problemas2_urdf_description/` — URDF/xacro, malhas STL, launches
+- `FinalURDF_description/` — modelo ativo, malhas novas e export CAD original
+- `problemas2_urdf_description/` — modelo anterior, mantido para referência
 - `problemas2_moveit_config/` — SRDF, cinemática, limites, launch do
   `move_group`
 - `moveit_bridge/` — nó rclpy que expõe o MoveIt por HTTP
 - `backend/` — FastAPI, loop PID 100 Hz, serial do ESP32
 - `frontend/` — dashboard e viewer 3D
+
+## Organização do código
+
+O backend é composto em `backend/main.py`; as responsabilidades ficam em:
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `backend/config.py` | Caminhos, constantes e variáveis de ambiente |
+| `backend/control.py` | Estado do robô, controle PID e gravação de testes |
+| `backend/motor_controller.py` | Regras PID/PWM compartilhadas entre real e virtual |
+| `backend/simulation/` | Carregador URDF/Xacro, dinâmica MuJoCo, atuadores e controle virtual |
+| `backend/pid.py` | Algoritmo PID independente por motor |
+| `backend/pid_config.py` | Validação e persistência atômica dos ganhos |
+| `backend/serial_manager.py` | Protocolo serial, filtros, reconexão e garra |
+| `backend/websocket_api.py` | Comandos, confirmações e transmissão de feedback |
+| `backend/moveit_api.py` | Proxy HTTP para a ponte ROS |
+
+Na ponte ROS, `bridge_node.py` cuida dos serviços e mensagens ROS,
+`http_api.py` implementa o HTTP e `validation.py` valida juntas/limites e
+gera sementes da cinemática inversa. Os dois últimos podem ser testados
+sem instalar ROS.
+
+Os HTMLs contêm a estrutura das páginas. Os estilos estão em
+`frontend/static/css/` e os scripts em `frontend/static/js/`:
+
+- `dashboard/`: estado, conexão, controles, perfis de teste, telemetria,
+  gráficos e exportação CSV. A ordem das tags de script no HTML é
+  importante: os scripts compartilham o estado usado pelos controles existentes.
+- `viewer/`: módulos ES para cena/robô, área de trabalho e contornos,
+  planejamento/reprodução, biblioteca de poses, gráfico, arraste do TCP,
+  controles de juntas e modos RUN/MIRROR. `app.js` compõe os componentes.
+
+Os recursos são servidos pelo FastAPI em `/static/`. Não há etapa de build
+do frontend; Three.js e Chart.js continuam sendo carregados por CDN.
+
+### Configuração
+
+Além de `MOVEIT_URL`, podem ser definidos `SERIAL_PORT` (padrão `COM7`) e
+`SERIAL_BAUDRATE` (padrão `115200`) antes de iniciar o backend.
+`ROBOT_PROFILE` seleciona o perfil do simulador; caminhos internos são
+relativos ao arquivo YAML. Gravidade/compensação são compartilhadas pelo
+backend; a visibilidade das curvas é uma preferência local do navegador.
+O controle de velocidade do viewer representa **10% a 100% dos limites
+do MoveIt**, e não uma velocidade absoluta em rad/s.
+
+### Verificação
+
+Na raiz do projeto:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+python -m ruff check backend moveit_bridge/moveit_bridge moveit_bridge/tests frontend/tests
+python -m ruff format --check backend moveit_bridge/moveit_bridge moveit_bridge/tests frontend/tests
+```
+
+Para verificar referências JavaScript e formatação (requer Node.js):
+
+```bash
+npm exec --yes --package=eslint@10 -- eslint --config frontend/eslint.config.mjs frontend/static/js/viewer
+npm exec --yes --package=prettier@3.6.2 -- prettier --check "frontend/**/*.html" "frontend/static/**/*.js" "frontend/static/**/*.css"
+```
+
+Teste no navegador, com Chrome/Edge instalado (ou `python -m playwright
+install chromium`):
+
+```bash
+python frontend/tests/smoke_browser.py
+```
+
+Esse teste inicia um backend numa porta própria, usa uma porta serial
+inexistente e simula as respostas do MoveIt. Verifica as telas, reconexão,
+gráfico, salvamento do alvo e execução virtual de trajetória/garra.
+O hardware e os serviços ROS reais precisam de validação no ambiente do robô.

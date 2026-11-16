@@ -1,369 +1,138 @@
-// =====================================================
-// 3 MOTORES + 3 POTENCIOMETROS
-// ESP32 + L293D
-//
-// PWM:
-//   -255 ... 0 ... +255
-//
-// Feedback:
-//   FB,pos1,pos2,pos3
-//
-// O ESP32 NÃO faz PID.
-// O PID será executado no computador.
-// =====================================================
+#include <ESP32Servo.h>
+#include <esp_arduino_version.h>
 
-
-// =====================================================
-// MOTOR 1
-// =====================================================
-
-const int M1_IN1 = 25;
-const int M1_IN2 = 26;
-const int M1_EN  = 27;
-const int M1_POT = 34;
-
-
-// =====================================================
-// MOTOR 2
-// =====================================================
-
-const int M2_IN1 = 18;
-const int M2_IN2 = 19;
-const int M2_EN  = 23;
-const int M2_POT = 35;
-
-
-// =====================================================
-// MOTOR 3
-// =====================================================
-
-const int M3_IN1 = 16;
-const int M3_IN2 = 17;
-const int M3_EN  = 22;
-const int M3_POT = 32;
-
-
-// =====================================================
-// CONFIGURAÇÃO
-// =====================================================
-
-// PWM máximo
-const int PWM_MAX = 255;
-
-// PWM mínimo aproximado para começar a girar
+Servo servo;
+const int SERVO_PIN = 21;
+const int GRIPPER_CLOSED_DEG = 65;
+const int GRIPPER_OPEN_DEG = 140;
+const int IN1[] = {23, 19, 25};
+const int IN2[] = {22, 18, 26};
+const int EN[]  = {17, 16, 27};
+const int POT[] = {32, 35, 34};
 const int PWM_MIN = 60;
+const unsigned long COMMAND_TIMEOUT_MS = 250;
+const unsigned long FRAME_TIMEOUT_MS = 50;
 
+int commands[] = {0, 0, 0};
+int applied[] = {0, 0, 0};
+bool servoState = false;
+bool armed = false;
+unsigned long lastCommand = 0;
+unsigned long lastFeedback = 0;
+unsigned long frameStarted = 0;
+uint32_t commandId = 0;
+uint32_t sequence = 0;
+char frame[96];
+size_t frameLength = 0;
 
-// =====================================================
-// COMANDOS RECEBIDOS
-// =====================================================
-
-int cmd1 = 0;
-int cmd2 = 0;
-int cmd3 = 0;
-
-
-// =====================================================
-// FUNÇÃO PARA CONTROLAR MOTOR
-// =====================================================
-
-void setMotor(
-  int in1,
-  int in2,
-  int en,
-  int command
-)
-{
-  command = constrain(command, -PWM_MAX, PWM_MAX);
-
-
-  // ---------------------------------------------
-  // MOTOR PARADO
-  // ---------------------------------------------
-
-  if (command == 0)
-  {
-    digitalWrite(in1, LOW);
-    digitalWrite(in2, LOW);
-
-    ledcWrite(en, 0);
-
-    return;
-  }
-
-
-  // ---------------------------------------------
-  // PWM
-  // ---------------------------------------------
-
-  int pwm = abs(command);
-
-
-  // ---------------------------------------------
-  // COMPENSAÇÃO DO ATRITO
-  //
-  // Se o comando estiver entre 1 e 59,
-  // usamos PWM_MIN.
-  //
-  // Porém preservamos o zero.
-  // ---------------------------------------------
-
-  if (pwm < PWM_MIN)
-  {
-    pwm = PWM_MIN;
-  }
-
-
-  pwm = constrain(pwm, PWM_MIN, PWM_MAX);
-
-
-  // ---------------------------------------------
-  // DIREÇÃO
-  // ---------------------------------------------
-
-  if (command > 0)
-  {
-    digitalWrite(in1, HIGH);
-    digitalWrite(in2, LOW);
-  }
-  else
-  {
-    digitalWrite(in1, LOW);
-    digitalWrite(in2, HIGH);
-  }
-
-
-  // ---------------------------------------------
-  // APLICA PWM
-  // ---------------------------------------------
-
-  ledcWrite(en, pwm);
+void writePWM(int motor, int value) {
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  ledcWrite(EN[motor], value);
+#else
+  ledcWrite(motor + 4, value);
+#endif
 }
 
-
-// =====================================================
-// PARAR TODOS
-// =====================================================
-
-void stopAllMotors()
-{
-  setMotor(
-    M1_IN1,
-    M1_IN2,
-    M1_EN,
-    0
-  );
-
-  setMotor(
-    M2_IN1,
-    M2_IN2,
-    M2_EN,
-    0
-  );
-
-  setMotor(
-    M3_IN1,
-    M3_IN2,
-    M3_EN,
-    0
-  );
+void setMotor(int motor, int value) {
+  value = constrain(value, -255, 255);
+  if (!value) {
+    digitalWrite(IN1[motor], LOW);
+    digitalWrite(IN2[motor], LOW);
+    writePWM(motor, 0);
+    applied[motor] = 0;
+    return;
+  }
+  int pwm = constrain(abs(value), PWM_MIN, 255);
+  digitalWrite(IN1[motor], value > 0 ? HIGH : LOW);
+  digitalWrite(IN2[motor], value < 0 ? HIGH : LOW);
+  writePWM(motor, pwm);
+  applied[motor] = value > 0 ? pwm : -pwm;
 }
 
-
-// =====================================================
-// RECEBER COMANDO SERIAL
-//
-// Formato:
-//
-// CMD,100,0,-50
-// =====================================================
-
-void readCommand()
-{
-  if (!Serial.available())
-    return;
-
-
-  String data = Serial.readStringUntil('\n');
-
-  data.trim();
-
-
-  if (!data.startsWith("CMD"))
-    return;
-
-
-  int c1;
-  int c2;
-  int c3;
-
-
-  int result = sscanf(
-    data.c_str(),
-    "CMD,%d,%d,%d",
-    &c1,
-    &c2,
-    &c3
-  );
-
-
-  if (result == 3)
-  {
-    cmd1 = constrain(
-      c1,
-      -PWM_MAX,
-      PWM_MAX
-    );
-
-    cmd2 = constrain(
-      c2,
-      -PWM_MAX,
-      PWM_MAX
-    );
-
-    cmd3 = constrain(
-      c3,
-      -PWM_MAX,
-      PWM_MAX
-    );
+void stopMotors() {
+  armed = false;
+  for (int i = 0; i < 3; i++) {
+    commands[i] = 0;
+    setMotor(i, 0);
   }
 }
 
+void processFrame(const char* line) {
+  unsigned long id;
+  int a, b, c, consumed = 0;
+  if (sscanf(line, "CMD2,%lu,%d,%d,%d%n", &id, &a, &b, &c, &consumed) == 4 && line[consumed] == '\0') {
+    commands[0] = constrain(a, -255, 255);
+    commands[1] = constrain(b, -255, 255);
+    commands[2] = constrain(c, -255, 255);
+    commandId = static_cast<uint32_t>(id);
+    lastCommand = millis();
+    armed = true;
+    return;
+  }
+  consumed = 0;
+  if (sscanf(line, "SERVO,%d%n", &a, &consumed) == 1 && line[consumed] == '\0' && (a == 0 || a == 1)) {
+    if (!armed || millis() - lastCommand > COMMAND_TIMEOUT_MS) return;
+    servoState = a == 1;
+    servo.write(servoState ? GRIPPER_CLOSED_DEG : GRIPPER_OPEN_DEG);
+    Serial.println(servoState ? "SERVO,1" : "SERVO,0");
+    return;
+  }
+  if (strcmp(line, "STOP") == 0) stopMotors();
+}
 
-// =====================================================
-// SETUP
-// =====================================================
+void readCommands() {
+  if (frameLength && millis() - frameStarted > FRAME_TIMEOUT_MS) {
+    frameLength = 0;
+    stopMotors();
+  }
+  // Bound work per iteration; watchdog/feedback always get CPU time.
+  for (int budget = 0; budget < 128 && Serial.available(); budget++) {
+    char value = Serial.read();
+    if (value == '\r') continue;
+    if (!frameLength) frameStarted = millis();
+    if (value == '\n') {
+      frame[frameLength] = '\0';
+      processFrame(frame);
+      frameLength = 0;
+    } else if (frameLength + 1 < sizeof(frame)) {
+      frame[frameLength++] = value;
+    } else {
+      frameLength = 0;
+      stopMotors();
+    }
+  }
+}
 
-void setup()
-{
+void setup() {
   Serial.begin(115200);
-
-
-  // ---------------------------------------------
-  // GPIO
-  // ---------------------------------------------
-
-  pinMode(M1_IN1, OUTPUT);
-  pinMode(M1_IN2, OUTPUT);
-
-  pinMode(M2_IN1, OUTPUT);
-  pinMode(M2_IN2, OUTPUT);
-
-  pinMode(M3_IN1, OUTPUT);
-  pinMode(M3_IN2, OUTPUT);
-
-
-  // ---------------------------------------------
-  // PWM
-  //
-  // 1000 Hz
-  // 8 bits
-  // 0 ... 255
-  // ---------------------------------------------
-
-  ledcAttach(
-    M1_EN,
-    1000,
-    8
-  );
-
-  ledcAttach(
-    M2_EN,
-    1000,
-    8
-  );
-
-  ledcAttach(
-    M3_EN,
-    1000,
-    8
-  );
-
-
-  // ---------------------------------------------
-  // ADC
-  // ---------------------------------------------
-
+  servo.setPeriodHertz(50);
+  servo.attach(SERVO_PIN, 500, 2500);
+  servo.write(GRIPPER_OPEN_DEG);
+  for (int i = 0; i < 3; i++) {
+    pinMode(IN1[i], OUTPUT);
+    pinMode(IN2[i], OUTPUT);
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+    ledcAttach(EN[i], 1000, 8);
+#else
+    ledcSetup(i + 4, 1000, 8);
+    ledcAttachPin(EN[i], i + 4);
+#endif
+  }
   analogReadResolution(12);
-
-
-  // ---------------------------------------------
-  // GARANTIR MOTORES PARADOS
-  // ---------------------------------------------
-
-  stopAllMotors();
-
-
-  Serial.println("READY");
+  stopMotors();
+  Serial.printf("READY,DT2,1.1,%s\n", ESP.getSketchMD5().c_str());
+  Serial.println("SERVO,0");
 }
 
-
-// =====================================================
-// LOOP
-// =====================================================
-
-void loop()
-{
-  // ---------------------------------------------
-  // RECEBER COMANDOS
-  // ---------------------------------------------
-
-  readCommand();
-
-
-  // ---------------------------------------------
-  // APLICAR COMANDOS
-  // ---------------------------------------------
-
-  setMotor(
-    M1_IN1,
-    M1_IN2,
-    M1_EN,
-    cmd1
-  );
-
-  setMotor(
-    M2_IN1,
-    M2_IN2,
-    M2_EN,
-    cmd2
-  );
-
-  setMotor(
-    M3_IN1,
-    M3_IN2,
-    M3_EN,
-    cmd3
-  );
-
-
-  // ---------------------------------------------
-  // FEEDBACK
-  //
-  // 100 Hz
-  // ---------------------------------------------
-
-  static unsigned long lastFeedback = 0;
-
-
-  if (millis() - lastFeedback >= 10)
-  {
+void loop() {
+  if (armed && millis() - lastCommand > COMMAND_TIMEOUT_MS) stopMotors();
+  readCommands();
+  for (int i = 0; i < 3; i++) setMotor(i, commands[i]);
+  if (millis() - lastFeedback >= 10) {
     lastFeedback = millis();
-
-
-    int pos1 = analogRead(M1_POT);
-    int pos2 = analogRead(M2_POT);
-    int pos3 = analogRead(M3_POT);
-
-
-    Serial.print("FB,");
-
-    Serial.print(pos1);
-    Serial.print(",");
-
-    Serial.print(pos2);
-    Serial.print(",");
-
-    Serial.println(pos3);
+    Serial.printf("FB2,%lu,%lu,%d,%d,%d,%lu,%d,%d,%d,%d\n",
+      static_cast<unsigned long>(++sequence), lastFeedback,
+      analogRead(POT[0]), analogRead(POT[1]), analogRead(POT[2]),
+      static_cast<unsigned long>(commandId), applied[0], applied[1], applied[2], 0);
   }
 }

@@ -1,0 +1,65 @@
+# Dynamics use the URDF inertias; actuator values below are initial estimates.
+name: FinalURDF Direct Drive
+urdf: ../FinalURDF_description/urdf/FinalURDF.xacro
+packages:
+  FinalURDF_description: ../FinalURDF_description
+base_link: base_link
+gravity: [0, 0, -9.80665]
+physics_timestep: 0.001
+actuators_calibrated: false
+sensors_calibrated: false
+tip_link: tool0
+contacts_enabled: false
+stop_on_contact: false
+environment: []
+payload: null
+joints:
+  - name: revbase
+    adc_at_min: 4095
+    adc_at_max: 0
+    max_velocity: 1.0
+    max_acceleration: 2.0
+    zero_degrees: 90
+    direction: 1
+    initial_degrees: 90
+    min_degrees: 0
+    max_degrees: 180
+    stall_torque: 0.6
+    no_load_speed: 4.0
+    viscous_friction: 0.015
+    coulomb_friction: 0.002
+    rotor_inertia: 0.0001
+    deadzone_pwm: 0
+  - name: revlink1
+    adc_at_min: 4095
+    adc_at_max: 0
+    max_velocity: 1.0
+    max_acceleration: 2.0
+    # New CAD zero is vertical; this preserves the previous physical shoulder pose.
+    zero_degrees: 90
+    direction: -1
+    initial_degrees: 90
+    min_degrees: 0
+    max_degrees: 180
+    stall_torque: 1.2
+    no_load_speed: 3.0
+    viscous_friction: 0.02
+    coulomb_friction: 0.003
+    rotor_inertia: 0.0001
+    deadzone_pwm: 0
+  - name: relink2
+    adc_at_min: 4095
+    adc_at_max: 0
+    max_velocity: 1.0
+    max_acceleration: 2.0
+    zero_degrees: 90
+    direction: 1
+    initial_degrees: 90
+    min_degrees: 0
+    max_degrees: 180
+    stall_torque: 0.6
+    no_load_speed: 4.0
+    viscous_friction: 0.015
+    coulomb_friction: 0.002
+    rotor_inertia: 0.0001
+    deadzone_pwm: 0

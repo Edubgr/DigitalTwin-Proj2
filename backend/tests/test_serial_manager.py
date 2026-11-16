@@ -1,15 +1,14 @@
-import sys
 import os
+import sys
 import threading
-import pytest
-from unittest.mock import MagicMock, patch, PropertyMock
+from unittest.mock import MagicMock, patch
 
+import pytest
 import serial
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from serial_manager import ESP32Serial, MovingAverage
-
 
 # ============================================================
 # MOVING AVERAGE
@@ -141,6 +140,7 @@ def test_send_command_no_serial(mock_serial_class):
 def test_send_command_clamps_values(mock_serial_class):
     esp = ESP32Serial()
     mock_serial = MagicMock()
+    mock_serial.write.side_effect = lambda payload: len(payload)
     esp.serial = mock_serial
 
     esp.send_command(300, -300, 0)
@@ -154,6 +154,7 @@ def test_send_command_clamps_values(mock_serial_class):
 def test_send_command_stores_commands(mock_serial_class):
     esp = ESP32Serial()
     esp.serial = MagicMock()
+    esp.serial.write.side_effect = lambda payload: len(payload)
 
     esp.send_command(100, -50, 200)
 
@@ -164,6 +165,7 @@ def test_send_command_stores_commands(mock_serial_class):
 def test_send_command_converts_to_int(mock_serial_class):
     esp = ESP32Serial()
     esp.serial = MagicMock()
+    esp.serial.write.side_effect = lambda payload: len(payload)
 
     esp.send_command(100.7, -50.3, 200.9)
 
@@ -179,6 +181,7 @@ def test_send_command_converts_to_int(mock_serial_class):
 def test_stop_sends_zero_command(mock_serial_class):
     esp = ESP32Serial()
     esp.serial = MagicMock()
+    esp.serial.write.side_effect = lambda payload: len(payload)
 
     esp.stop()
 
@@ -251,6 +254,178 @@ def test_close(mock_serial_class):
     assert esp.serial is None
     assert esp.running is False
     mock_serial.close.assert_called_once()
+
+
+@pytest.mark.parametrize("closed", [False, True])
+def test_servo_waits_for_matching_confirmation(closed):
+    esp = ESP32Serial()
+    esp.running = True
+    esp.serial = MagicMock()
+
+    def write(payload):
+        assert esp.write_lock.locked()
+        assert esp.servo_state is None
+        assert payload == f"SERVO,{int(closed)}\n".encode()
+        esp._process_data(f"SERVO,{int(closed)}")
+        return len(payload)
+
+    esp.serial.write.side_effect = write
+    assert esp.set_servo(closed, timeout=0.01) is closed
+    assert esp.get_feedback()["servo"] is closed
+
+
+@pytest.mark.parametrize("value", [None, 0, 1, "false", "true", [], {}])
+def test_servo_rejects_non_boolean(value):
+    esp = ESP32Serial()
+    esp.serial = MagicMock()
+    with pytest.raises(ValueError):
+        esp.set_servo(value)
+    esp.serial.write.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "line", ["SERVO,2", "SERVO,-1", "SERVO,", "SERVO,1,0", "SERVO,true", "SERVO,01"]
+)
+def test_servo_ignores_invalid_feedback(line):
+    esp = ESP32Serial()
+    esp._process_data(line)
+    assert esp.servo_state is None
+    assert not esp._servo_event.is_set()
+
+
+def test_servo_timeout_blocks_ambiguous_retry():
+    esp = ESP32Serial()
+    esp.running = True
+    esp.serial = MagicMock()
+    esp.serial.write.side_effect = lambda payload: len(payload)
+    esp._process_data("SERVO,1")
+    with pytest.raises(TimeoutError):
+        esp.set_servo(True, timeout=0.001)
+    esp._process_data("SERVO,1")
+    with pytest.raises(RuntimeError, match="Gripper not acknowledged"):
+        esp.set_servo(True)
+    assert esp.serial.write.call_count == 1
+
+
+def test_servo_opposite_ack_does_not_confirm():
+    esp = ESP32Serial()
+    esp.running = True
+    esp.serial = MagicMock()
+
+    def write(payload):
+        esp._process_data("SERVO,0")
+        return len(payload)
+
+    esp.serial.write.side_effect = write
+    with pytest.raises(TimeoutError):
+        esp.set_servo(True, timeout=0.001)
+    assert esp.servo_state is False
+
+
+def test_restart_cannot_confirm_a_gripper_command_from_the_previous_boot():
+    esp = ESP32Serial()
+    esp.running = True
+    esp.serial = MagicMock()
+
+    def write(payload):
+        epoch = esp.boot_id
+        esp._process_data("READY,DT2,1.0,new-boot")
+        esp._process_data("SERVO,1", epoch=epoch)  # Delayed old feedback.
+        esp._process_data("SERVO,0")  # New boot opens the gripper.
+        return len(payload)
+
+    esp.serial.write.side_effect = write
+    with pytest.raises(ConnectionError, match="restarted"):
+        esp.set_servo(True, timeout=0.01)
+    assert esp.servo_state is False
+    assert not esp._servo_uncertain
+
+
+def test_reader_preserves_initial_gripper_state_after_ready_in_the_same_read():
+    esp = ESP32Serial()
+    esp.running = True
+    esp.serial = MagicMock()
+    esp.serial.in_waiting = 128
+
+    def read(_size):
+        esp.running = False
+        return b"READY,DT2,1.0,boot\nSERVO,0\nFB2,1,10,2048,2048,2048,0,0,0,0,0\n"
+
+    esp.serial.read.side_effect = read
+    esp._read_loop()
+    assert esp.servo_state is False
+    assert esp.protocol == 2
+    assert esp.sequence == 1
+
+
+def test_servo_offline_and_run_disabled():
+    esp = ESP32Serial()
+    with pytest.raises(ConnectionError):
+        esp.set_servo(True)
+    esp.serial = MagicMock()
+    esp.running = True
+    with pytest.raises(RuntimeError, match="RUN"):
+        esp.set_servo(True, allowed=lambda: False)
+    esp.serial.write.assert_not_called()
+
+
+@pytest.mark.parametrize("failure", [serial.SerialException("write failed"), 0])
+def test_servo_write_failure(failure):
+    esp = ESP32Serial()
+    esp.running = True
+    esp.serial = MagicMock()
+    if isinstance(failure, Exception):
+        esp.serial.write.side_effect = failure
+    else:
+        esp.serial.write.return_value = failure
+    with pytest.raises((serial.SerialException, ConnectionError)):
+        esp.set_servo(True)
+    assert esp.servo_state is None
+
+
+def test_servo_wait_does_not_block_stop_or_accept_concurrent_servo():
+    esp = ESP32Serial()
+    esp.running = True
+    esp.serial = MagicMock()
+    sent = threading.Event()
+    results = []
+
+    def write(payload):
+        if payload.startswith(b"SERVO"):
+            sent.set()
+        return len(payload)
+
+    esp.serial.write.side_effect = write
+    worker = threading.Thread(target=lambda: results.append(esp.set_servo(True, timeout=1)))
+    worker.start()
+    try:
+        assert sent.wait(0.5)
+        with pytest.raises(RuntimeError, match="in progress"):
+            esp.set_servo(False)
+        esp.stop()
+        esp.serial.write.assert_called_with(b"CMD,0,0,0\n")
+        esp._process_data("SERVO,1")
+    finally:
+        worker.join(2)
+    assert not worker.is_alive()
+    assert results == [True]
+
+
+def test_serial_writes_share_lock():
+    esp = ESP32Serial()
+    esp.serial = MagicMock()
+    writes = []
+
+    def write(payload):
+        assert esp.write_lock.locked()
+        assert esp.get_feedback()["servo"] is None
+        writes.append(payload)
+        return len(payload)
+
+    esp.serial.write.side_effect = write
+    esp.send_command(1, 2, 3)
+    esp.stop()
+    assert writes == [b"CMD,1,2,3\n", b"CMD,0,0,0\n"]
 
 
 @patch("serial_manager.serial.Serial")

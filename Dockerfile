@@ -1,6 +1,6 @@
 # Imagem base já traz MoveIt 2 completo (OMPL, KDL, move_group,
 # setup assistant). Evita baixar ~3 GB de pacotes via apt.
-FROM moveit/moveit2:humble-release
+FROM moveit/moveit2:humble-release@sha256:1c3a10cb5aba2823bc7446fd30764cb23a915d893d6511d6eb470cd4a63e3b0b
 
 ENV DEBIAN_FRONTEND=noninteractive
 WORKDIR /ws
@@ -20,7 +20,7 @@ RUN rm -f /etc/apt/sources.list.d/ros2-latest.list \
     openbox \
     && rm -rf /var/lib/apt/lists/*
 
-COPY problemas2_urdf_description /ws/src/problemas2_urdf_description
+COPY FinalURDF_description /ws/src/FinalURDF_description
 COPY problemas2_moveit_config    /ws/src/problemas2_moveit_config
 COPY moveit_bridge               /ws/src/moveit_bridge
 

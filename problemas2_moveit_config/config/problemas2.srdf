@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot name="problemas2_urdf">
+<robot name="FinalURDF">
 
   <!--
     Braço RRR de 3 GDL.
@@ -34,7 +34,7 @@
   <group_state name="ready" group="arm">
     <joint name="revbase" value="0"/>
     <joint name="revlink1" value="1.5708"/>
-    <joint name="relink2" value="0"/>
+    <joint name="relink2" value="1.5708"/>
   </group_state>
 
   <virtual_joint name="world_joint" type="fixed" parent_frame="world" child_link="base_link"/>

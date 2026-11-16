@@ -36,13 +36,13 @@ done
 
 case "${STARTUP_LAUNCH}" in
     gazebo)
-        ros2 launch problemas2_urdf_description gazebo.launch.py &
+        ros2 launch FinalURDF_description gazebo.launch.py &
         ;;
     display)
-        ros2 launch problemas2_urdf_description display.launch.py rviz:=true gui:=true &
+        ros2 launch FinalURDF_description display.launch.py rviz:=true gui:=true &
         ;;
     headless)
-        ros2 launch problemas2_urdf_description display.launch.py rviz:=false gui:=false &
+        ros2 launch FinalURDF_description display.launch.py rviz:=false gui:=false &
         ;;
     *)
         echo "Unknown STARTUP_LAUNCH=${STARTUP_LAUNCH}" >&2

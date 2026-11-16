@@ -1,0 +1,140 @@
+<?xml version="1.0" ?>
+<!-- Original CAD export. The application uses FinalURDF.xacro. -->
+<robot name="FinalURDF" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find FinalURDF_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find FinalURDF_description)/urdf/FinalURDF.trans" />
+<xacro:include filename="$(find FinalURDF_description)/urdf/FinalURDF.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.002302361386404986 -0.0002519845219056015 0.02332929572052782" rpy="0 0 0"/>
+    <mass value="0.13461786336870019"/>
+    <inertia ixx="0.00017" iyy="0.000198" izz="0.000302" ixy="1e-06" iyz="-0.0" ixz="1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find FinalURDF_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find FinalURDF_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="link1_1">
+  <inertial>
+    <origin xyz="0.0033455188705044814 -0.00047794377731566576 0.01585306485586084" rpy="0 0 0"/>
+    <mass value="0.1796935160531773"/>
+    <inertia ixx="0.000294" iyy="0.000165" izz="0.000352" ixy="0.0" iyz="1e-06" ixz="-5e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 0.0 -0.0577" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find FinalURDF_description)/meshes/link1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 0.0 -0.0577" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find FinalURDF_description)/meshes/link1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="link2_1">
+  <inertial>
+    <origin xyz="-0.00010223587521674792 0.003148754454331517 0.04245982534614756" rpy="0 0 0"/>
+    <mass value="0.05072443133126362"/>
+    <inertia ixx="0.000125" iyy="0.000135" izz="1.1e-05" ixy="-0.0" iyz="-2e-06" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.001015 0.014433 -0.092056" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find FinalURDF_description)/meshes/link2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.001015 0.014433 -0.092056" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find FinalURDF_description)/meshes/link2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="link3_1">
+  <inertial>
+    <origin xyz="-0.00048811840694110826 0.012320288867568086 0.04630739118648139" rpy="0 0 0"/>
+    <mass value="0.04857636765109287"/>
+    <inertia ixx="0.000115" iyy="0.000116" izz="8e-06" ixy="-0.0" iyz="-1e-06" ixz="2e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.001015 0.011533 -0.222056" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find FinalURDF_description)/meshes/link3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.001015 0.011533 -0.222056" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find FinalURDF_description)/meshes/link3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="gripper_1">
+  <inertial>
+    <origin xyz="0.005094713253510879 -0.3245052110306946 0.13763175110547485" rpy="0 0 0"/>
+    <mass value="0.018381891619265556"/>
+    <inertia ixx="8e-06" iyy="8e-06" izz="3e-06" ixy="-0.0" iyz="-0.0" ixz="-1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.000695 -0.32284 -0.225915" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find FinalURDF_description)/meshes/gripper_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.000695 -0.32284 -0.225915" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find FinalURDF_description)/meshes/gripper_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Revolute 6" type="continuous">
+  <origin xyz="0.0 0.0 0.0577" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="link1_1"/>
+  <axis xyz="0.0 0.0 1.0"/>
+</joint>
+
+<joint name="Revolute 7" type="continuous">
+  <origin xyz="0.001015 -0.014433 0.034356" rpy="0 0 0"/>
+  <parent link="link1_1"/>
+  <child link="link2_1"/>
+  <axis xyz="-4e-06 1.0 0.0"/>
+</joint>
+
+<joint name="Revolute 8" type="continuous">
+  <origin xyz="0.0 0.0029 0.13" rpy="0 0 0"/>
+  <parent link="link2_1"/>
+  <child link="link3_1"/>
+  <axis xyz="4e-06 -1.0 0.0"/>
+</joint>
+
+<joint name="Rigid 9" type="fixed">
+  <origin xyz="-0.00171 0.334373 0.003859" rpy="0 0 0"/>
+  <parent link="link3_1"/>
+  <child link="gripper_1"/>
+</joint>
+
+</robot>

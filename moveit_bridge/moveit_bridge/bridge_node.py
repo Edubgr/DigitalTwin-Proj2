@@ -15,39 +15,43 @@ braço que o three.js. Quando o robô real entrar no caminho, é esta
 fonte de /joint_states que muda — nada acima disso precisa mudar.
 """
 
+import hashlib
 import json
 import math
 import threading
 import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import xml.etree.ElementTree as ET
+from http.server import ThreadingHTTPServer
+from pathlib import Path
 
+import numpy as np
 import rclpy
+from builtin_interfaces.msg import Duration
+from geometry_msgs.msg import Pose
+from moveit_msgs.msg import (
+    AttachedCollisionObject,
+    CollisionObject,
+    Constraints,
+    JointConstraint,
+    PlanningScene,
+    PositionIKRequest,
+)
+from moveit_msgs.srv import ApplyPlanningScene, GetMotionPlan, GetPositionIK
 from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
-
-from builtin_interfaces.msg import Duration
-from moveit_msgs.msg import Constraints, JointConstraint, PositionIKRequest
-from moveit_msgs.srv import GetMotionPlan, GetPositionIK
 from sensor_msgs.msg import JointState
+from shape_msgs.msg import SolidPrimitive
 
-JOINT_NAMES = ["revbase", "revlink1", "relink2"]
-
-# Limites do URDF: as tres juntas cobrem o circulo inteiro. Quem
-# restringe de fato e a janela operacional definida na interface, que
-# chega em cada pedido no campo "limits".
-JOINT_LIMITS = {
-    "revbase": (-3.141593, 3.141593),
-    "revlink1": (-3.141593, 3.141593),
-    "relink2": (-3.141593, 3.141593),
-}
+from .coordinates import JointCoordinates
+from .http_api import Handler
+from .validation import JOINT_LIMITS, JOINT_NAMES, ik_seeds
 
 SERVICE_WAIT = 30.0
 CALL_TIMEOUT = 10.0
 
 
 class MoveItBridge(Node):
-
     def __init__(self):
         super().__init__("moveit_bridge")
 
@@ -55,23 +59,74 @@ class MoveItBridge(Node):
         self.declare_parameter("planning_group", "arm")
         self.declare_parameter("tip_link", "tool0")
         self.declare_parameter("base_frame", "base_link")
+        self.declare_parameter("robot_description", "")
+        self.robot_description = self.get_parameter("robot_description").value
+        self.mesh_hashes = {}
+        self.scene_hash = hashlib.sha256(
+            json.dumps({"environment": [], "payload": None}, sort_keys=True).encode()
+        ).hexdigest()
+        self.environment_ids = set()
+        if self.robot_description:
+            root = ET.fromstring(self.robot_description)
+            for link in root.findall("link"):
+                for index, visual in enumerate(link.findall("visual")):
+                    mesh = visual.find("geometry/mesh")
+                    if mesh is not None:
+                        filename = mesh.get("filename")
+                        if filename.startswith("package://"):
+                            from ament_index_python.packages import get_package_share_directory
+
+                            package, relative = filename[10:].split("/", 1)
+                            path = Path(get_package_share_directory(package)) / relative
+                        else:
+                            path = Path(filename.removeprefix("file://"))
+                        self.mesh_hashes[f"{link.get('name')}:{index}"] = hashlib.sha256(
+                            path.read_bytes()
+                        ).hexdigest()
+                for index, mesh in enumerate(link.findall("collision/geometry/mesh")):
+                    filename = mesh.get("filename")
+                    if filename.startswith("package://"):
+                        from ament_index_python.packages import get_package_share_directory
+
+                        package, relative = filename[10:].split("/", 1)
+                        path = Path(get_package_share_directory(package)) / relative
+                    else:
+                        path = Path(filename.removeprefix("file://"))
+                    self.mesh_hashes[f"{link.get('name')}:collision:{index}"] = hashlib.sha256(
+                        path.read_bytes()
+                    ).hexdigest()
+            active = [joint for joint in root.findall("joint") if joint.get("type") != "fixed"]
+            JOINT_NAMES[:] = [joint.get("name") for joint in active]
+            JOINT_LIMITS.clear()
+            for joint in active:
+                limit = joint.find("limit")
+                JOINT_LIMITS[joint.get("name")] = (
+                    (-3.141593, 3.141593)
+                    if joint.get("type") == "continuous"
+                    else (float(limit.get("lower")), float(limit.get("upper")))
+                )
 
         self.http_port = self.get_parameter("http_port").value
+        self.coordinates = JointCoordinates(
+            ET.fromstring(self.robot_description or "<robot/>"), list(JOINT_NAMES), JOINT_LIMITS
+        )
+        JOINT_LIMITS.update(self.coordinates.limits)
         self.group = self.get_parameter("planning_group").value
         self.tip_link = self.get_parameter("tip_link").value
         self.base_frame = self.get_parameter("base_frame").value
 
         callbacks = ReentrantCallbackGroup()
 
-        self.ik_client = self.create_client(
-            GetPositionIK, "/compute_ik", callback_group=callbacks
-        )
+        self.ik_client = self.create_client(GetPositionIK, "/compute_ik", callback_group=callbacks)
         self.plan_client = self.create_client(
             GetMotionPlan, "/plan_kinematic_path", callback_group=callbacks
         )
+        self.scene_client = self.create_client(
+            ApplyPlanningScene, "/apply_planning_scene", callback_group=callbacks
+        )
 
         # Estado do gêmeo virtual. A interface empurra isso.
-        self.q = [0.0, 0.0, 0.0]
+        self.q = [0.0] * len(JOINT_NAMES)
         self.q_lock = threading.Lock()
 
         self.joint_pub = self.create_publisher(JointState, "/joint_states", 10)
@@ -90,7 +145,7 @@ class MoveItBridge(Node):
         msg.header.stamp = self.get_clock().now().to_msg()
         msg.name = list(JOINT_NAMES)
         with self.q_lock:
-            msg.position = list(self.q)
+            msg.position = self.coordinates.to_urdf(self.q)
         self.joint_pub.publish(msg)
 
     def set_state(self, q):
@@ -101,6 +156,80 @@ class MoveItBridge(Node):
         with self.q_lock:
             return list(self.q)
 
+    def set_environment(self, data):
+        scene = PlanningScene()
+        scene.is_diff = True
+        current = set()
+
+        def collision(name, frame, item):
+            obj = CollisionObject()
+            obj.id, obj.header.frame_id = name, frame
+            primitive = SolidPrimitive()
+            primitive.type = SolidPrimitive.BOX
+            primitive.dimensions = [float(value) for value in item["size"]]
+            pose = Pose()
+            pose.position.x, pose.position.y, pose.position.z = map(float, item["position"])
+            roll, pitch, yaw = [float(value) / 2 for value in item["rpy"]]
+            cr, sr, cp, sp, cy, sy = (
+                math.cos(roll),
+                math.sin(roll),
+                math.cos(pitch),
+                math.sin(pitch),
+                math.cos(yaw),
+                math.sin(yaw),
+            )
+            pose.orientation.w = cr * cp * cy + sr * sp * sy
+            pose.orientation.x = sr * cp * cy - cr * sp * sy
+            pose.orientation.y = cr * sp * cy + sr * cp * sy
+            pose.orientation.z = cr * cp * sy - sr * sp * cy
+            obj.primitives, obj.primitive_poses = [primitive], [pose]
+            obj.operation = CollisionObject.ADD
+            return obj
+
+        for item in data.get("environment", []):
+            name = "twin-env-" + item["name"]
+            current.add(name)
+            scene.world.collision_objects.append(collision(name, self.base_frame, item))
+        for name in self.environment_ids - current:
+            obj = CollisionObject()
+            obj.id, obj.operation = name, CollisionObject.REMOVE
+            scene.world.collision_objects.append(obj)
+        payload = data.get("payload")
+        attached = AttachedCollisionObject()
+        attached.link_name = payload["link"] if payload else self.tip_link
+        if payload:
+            attached.object = collision("twin-payload", attached.link_name, payload)
+            attached.touch_links = [attached.link_name]
+            if self.robot_description:
+                root = ET.fromstring(self.robot_description)
+                cursor = attached.link_name
+                while True:
+                    joint = next(
+                        (
+                            item
+                            for item in root.findall("joint")
+                            if item.find("child").get("link") == cursor
+                            and item.get("type") == "fixed"
+                        ),
+                        None,
+                    )
+                    if joint is None:
+                        break
+                    cursor = joint.find("parent").get("link")
+                    attached.touch_links.append(cursor)
+        else:
+            attached.object.id, attached.object.operation = "twin-payload", CollisionObject.REMOVE
+        scene.robot_state.is_diff = True
+        scene.robot_state.attached_collision_objects = [attached]
+        request = ApplyPlanningScene.Request()
+        request.scene = scene
+        response = self.call(self.scene_client, request)
+        if response is None or not response.success:
+            raise RuntimeError("MoveIt did not confirm the environment/payload scene")
+        self.environment_ids = current
+        self.scene_hash = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+        return {"ok": True, "scene_hash": self.scene_hash}
+
     # ------------------------------------------------------------------
     # Chamada de serviço bloqueante (o executor gira em outra thread)
     # ------------------------------------------------------------------
@@ -108,18 +237,18 @@ class MoveItBridge(Node):
     def call(self, client, request, timeout=CALL_TIMEOUT):
         if not client.service_is_ready():
             if not client.wait_for_service(timeout_sec=SERVICE_WAIT):
-                raise RuntimeError(f"serviço {client.srv_name} indisponível")
+                raise RuntimeError(f"Service {client.srv_name} unavailable")
 
         future = client.call_async(request)
 
-        deadline = time.time() + timeout
-        while time.time() < deadline:
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
             if future.done():
                 return future.result()
             time.sleep(0.005)
 
         future.cancel()
-        raise RuntimeError(f"timeout em {client.srv_name}")
+        raise RuntimeError(f"Service timeout: {client.srv_name}")
 
     # ------------------------------------------------------------------
     # IK: posição do TCP -> ângulos de junta
@@ -133,51 +262,7 @@ class MoveItBridge(Node):
         não significa que o ponto seja inalcançável: vale tentar de
         novo a partir de outras sementes dentro da faixa.
         """
-        ranges = limits or [JOINT_LIMITS[name] for name in JOINT_NAMES]
-
-        def inside(index, value):
-            low, high = float(ranges[index][0]), float(ranges[index][1])
-            return max(low, min(high, float(value)))
-
-        def fraction_of(index, fraction):
-            low, high = float(ranges[index][0]), float(ranges[index][1])
-            return low + (high - low) * fraction
-
-        attempts = []
-
-        # Semente vinda da interface: ela conhece a configuracao exata
-        # que atinge o alvo, entao o KDL so precisa refinar. Sem isso o
-        # solver cai em outro ramo e devolve solucao fora da janela.
-        if hint:
-            attempts.append([float(v) for v in hint])
-
-        attempts.append(list(seed))
-
-        # O KDL e um solver LOCAL: partindo de revbase=0 ele nao acha
-        # solucoes do lado oposto do robo, e 26 de 87 pontos de teste
-        # falhavam so por isso. Como revbase e justamente a junta que
-        # controla o azimute, apontar a base para o alvo e a melhor
-        # semente disponivel.
-        azimuth = math.atan2(float(xyz[1]), float(xyz[0]))
-        attempts.append([inside(0, azimuth), seed[1], seed[2]])
-
-        for fraction in (0.35, 0.65, 0.15, 0.85):
-            attempts.append(
-                [inside(0, azimuth), fraction_of(1, fraction), fraction_of(2, fraction)]
-            )
-
-        # Os CANTOS do espaco de juntas. As bordas do volume so sao
-        # alcancaveis com as juntas nos extremos -- o fundo, por
-        # exemplo, exige revlink1 no maximo e relink2 no minimo -- e
-        # sementes em fracoes intermediarias nunca chegam la.
-        for f1 in (0.0, 1.0):
-            for f2 in (0.0, 1.0):
-                attempts.append([inside(0, azimuth), fraction_of(1, f1), fraction_of(2, f2)])
-
-        # Ultimo recurso: varre tambem o azimute, para o caso de o alvo
-        # so ser alcancavel com a base em outra direcao.
-        for fraction in (0.25, 0.5, 0.75):
-            attempts.append([fraction_of(0, fraction), fraction_of(1, 0.5), fraction_of(2, 0.5)])
+        attempts = ik_seeds(xyz, seed, limits, hint)
 
         last_error = None
 
@@ -191,15 +276,15 @@ class MoveItBridge(Node):
             if not limits or self._within(solution, limits):
                 return solution
 
-            last_error = RuntimeError("IK resolveu fora dos limites definidos")
+            last_error = RuntimeError("IK solution is outside the configured limits")
 
-        raise last_error or RuntimeError("IK falhou")
+        raise last_error or RuntimeError("IK failed")
 
     @staticmethod
     def _within(q, limits, tolerance=1e-4):
         return all(
             float(lo) - tolerance <= value <= float(hi) + tolerance
-            for value, (lo, hi) in zip(q, limits)
+            for value, (lo, hi) in zip(q, limits, strict=True)
         )
 
     def _compute_ik_once(self, xyz, seed):
@@ -211,7 +296,7 @@ class MoveItBridge(Node):
         ik.avoid_collisions = True
 
         ik.robot_state.joint_state.name = list(JOINT_NAMES)
-        ik.robot_state.joint_state.position = list(seed)
+        ik.robot_state.joint_state.position = self.coordinates.to_urdf(seed)
         ik.robot_state.is_diff = False
 
         ik.pose_stamped.header.frame_id = self.base_frame
@@ -230,25 +315,25 @@ class MoveItBridge(Node):
 
         if response is None or response.error_code.val != 1:
             if response is None:
-                raise RuntimeError("IK sem resposta do move_group")
+                raise RuntimeError("No IK response from move_group")
 
             code = response.error_code.val
 
             # -31 = NO_IK_SOLUTION. Em um braço de 3 GDL isso quase
             # sempre significa ponto fora do alcance, não um bug.
             if code == -31:
-                raise RuntimeError("ponto fora do alcance do braço")
+                raise RuntimeError("Point outside the arm workspace")
 
-            raise RuntimeError(f"IK falhou (error_code={code})")
+            raise RuntimeError(f"IK failed (error_code={code})")
 
         solution = response.solution.joint_state
         index = {name: i for i, name in enumerate(solution.name)}
 
         missing = [n for n in JOINT_NAMES if n not in index]
         if missing:
-            raise RuntimeError(f"IK não retornou as juntas {missing}")
+            raise RuntimeError(f"IK did not return joints {missing}")
 
-        return [float(solution.position[index[n]]) for n in JOINT_NAMES]
+        return self.coordinates.from_urdf([float(solution.position[index[n]]) for n in JOINT_NAMES])
 
     # ------------------------------------------------------------------
     # Planejamento: start + goal em juntas -> trajetória
@@ -265,12 +350,12 @@ class MoveItBridge(Node):
         mpr.max_acceleration_scaling_factor = float(acceleration_scale)
 
         mpr.start_state.joint_state.name = list(JOINT_NAMES)
-        mpr.start_state.joint_state.position = list(start)
+        mpr.start_state.joint_state.position = self.coordinates.to_urdf(start)
         mpr.start_state.is_diff = False
 
         constraints = Constraints()
         constraints.name = "goal"
-        for name, value in zip(JOINT_NAMES, goal):
+        for name, value in zip(JOINT_NAMES, self.coordinates.to_urdf(goal), strict=True):
             jc = JointConstraint()
             jc.joint_name = name
             jc.position = float(value)
@@ -289,7 +374,9 @@ class MoveItBridge(Node):
             path = Constraints()
             path.name = "limites"
 
-            for name, pair in zip(JOINT_NAMES, limits):
+            for name, pair in zip(
+                JOINT_NAMES, self.coordinates.relative_limits(limits), strict=True
+            ):
                 low, high = float(pair[0]), float(pair[1])
 
                 jc = JointConstraint()
@@ -300,17 +387,37 @@ class MoveItBridge(Node):
                 jc.weight = 1.0
                 path.joint_constraints.append(jc)
 
+            if self.coordinates.coupled:
+                from moveit_msgs.msg import OrientationConstraint
+
+                orientation = OrientationConstraint()
+                orientation.header.frame_id = self.coordinates.reference_link
+                orientation.link_name = self.coordinates.orientation_link
+                middle = (limits[2][0] + limits[2][1]) / 2
+                axis = np.array([-4e-6, 1.0, 0.0])
+                axis /= np.linalg.norm(axis)
+                vector = axis * math.sin(-middle / 2)
+                orientation.orientation.x, orientation.orientation.y, orientation.orientation.z = (
+                    map(float, vector)
+                )
+                orientation.orientation.w = math.cos(middle / 2)
+                orientation.absolute_x_axis_tolerance = 0.001
+                orientation.absolute_y_axis_tolerance = (limits[2][1] - limits[2][0]) / 2 + 1e-5
+                orientation.absolute_z_axis_tolerance = 0.001
+                orientation.parameterization = 1
+                orientation.weight = 1.0
+                path.orientation_constraints.append(orientation)
             mpr.path_constraints = path
 
         response = self.call(self.plan_client, request)
 
         if response is None:
-            raise RuntimeError("planejamento sem resposta")
+            raise RuntimeError("No planning response")
 
         result = response.motion_plan_response
 
         if result.error_code.val != 1:
-            raise RuntimeError(f"planejamento falhou (error_code={result.error_code.val})")
+            raise RuntimeError(f"Planning failed (error_code={result.error_code.val})")
 
         trajectory = result.trajectory.joint_trajectory
         index = {name: i for i, name in enumerate(trajectory.joint_names)}
@@ -321,10 +428,15 @@ class MoveItBridge(Node):
             points.append(
                 {
                     "t": t,
-                    "q": [float(point.positions[index[n]]) for n in JOINT_NAMES],
+                    "q": self.coordinates.from_urdf(
+                        [float(point.positions[index[n]]) for n in JOINT_NAMES]
+                    ),
                 }
             )
 
+        if limits and any(not self._within(point["q"], limits) for point in points):
+            raise RuntimeError("Planned path exceeds independent drive limits")
+        self.coordinates.retime(points, velocity_scale, acceleration_scale)
         return {
             "joint_names": list(JOINT_NAMES),
             "points": points,
@@ -335,133 +447,6 @@ class MoveItBridge(Node):
 # ----------------------------------------------------------------------
 # HTTP
 # ----------------------------------------------------------------------
-
-
-def clamp_to_limits(q):
-    out = []
-    for name, value in zip(JOINT_NAMES, q):
-        low, high = JOINT_LIMITS[name]
-        out.append(max(low, min(high, float(value))))
-    return out
-
-
-class Handler(BaseHTTPRequestHandler):
-
-    bridge = None
-
-    def log_message(self, fmt, *args):
-        pass
-
-    def _send(self, code, payload):
-        body = json.dumps(payload).encode("utf-8")
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.end_headers()
-        self.wfile.write(body)
-
-    def _body(self):
-        length = int(self.headers.get("Content-Length", 0))
-        if not length:
-            return {}
-        return json.loads(self.rfile.read(length).decode("utf-8"))
-
-    def do_OPTIONS(self):
-        self._send(204, {})
-
-    def do_GET(self):
-        if self.path.startswith("/health"):
-            self._send(
-                200,
-                {
-                    "ok": True,
-                    "ik_service": self.bridge.ik_client.service_is_ready(),
-                    "plan_service": self.bridge.plan_client.service_is_ready(),
-                    "joint_names": JOINT_NAMES,
-                    "limits": JOINT_LIMITS,
-                    "q": self.bridge.get_state(),
-                },
-            )
-            return
-
-        if self.path.startswith("/state"):
-            self._send(200, {"ok": True, "q": self.bridge.get_state()})
-            return
-
-        self._send(404, {"ok": False, "error": "rota desconhecida"})
-
-    def do_POST(self):
-        try:
-            body = self._body()
-        except Exception as exc:
-            self._send(400, {"ok": False, "error": f"JSON inválido: {exc}"})
-            return
-
-        try:
-            if self.path.startswith("/state"):
-                q = body.get("q")
-                if not isinstance(q, list) or len(q) != 3:
-                    raise ValueError("espera-se q com 3 valores em radianos")
-                self.bridge.set_state(clamp_to_limits(q))
-                self._send(200, {"ok": True, "q": self.bridge.get_state()})
-                return
-
-            if self.path.startswith("/plan"):
-                self._send(200, self._plan(body))
-                return
-
-            self._send(404, {"ok": False, "error": "rota desconhecida"})
-
-        except Exception as exc:
-            self._send(200, {"ok": False, "error": str(exc)})
-
-    def _plan(self, body):
-        start = body.get("start")
-        if not isinstance(start, list) or len(start) != 3:
-            start = self.bridge.get_state()
-        start = clamp_to_limits(start)
-
-        limits = body.get("limits")
-        if limits is not None:
-            if not isinstance(limits, list) or len(limits) != 3:
-                raise ValueError("limits espera 3 pares [min, max] em radianos")
-
-        goal = body.get("goal") or {}
-        goal_type = goal.get("type", "joint")
-
-        if goal_type == "joint":
-            q_goal = goal.get("q")
-            if not isinstance(q_goal, list) or len(q_goal) != 3:
-                raise ValueError("goal joint espera q com 3 valores")
-            q_goal = clamp_to_limits(q_goal)
-            ik_used = False
-
-        elif goal_type == "pose":
-            xyz = goal.get("xyz")
-            if not isinstance(xyz, list) or len(xyz) != 3:
-                raise ValueError("goal pose espera xyz com 3 valores")
-            q_goal = self.bridge.compute_ik(xyz, start, limits, body.get("seed"))
-            ik_used = True
-
-        else:
-            raise ValueError(f"goal.type desconhecido: {goal_type}")
-
-        plan = self.bridge.plan(
-            start,
-            q_goal,
-            velocity_scale=float(body.get("velocity_scale", 0.3)),
-            acceleration_scale=float(body.get("acceleration_scale", 0.3)),
-            limits=limits,
-        )
-
-        plan["ok"] = True
-        plan["ik_used"] = ik_used
-        plan["start"] = start
-        plan["goal_q"] = q_goal
-        return plan
 
 
 def main():
@@ -484,7 +469,7 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
-        server.shutdown()
+        server.server_close()
         executor.shutdown()
         bridge.destroy_node()
         rclpy.shutdown()

@@ -1,0 +1,50 @@
+name: Checks
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_DB: ':memory:'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m ruff check backend frontend/tests moveit_bridge/moveit_bridge moveit_bridge/tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm exec --yes --package=eslint@10 -- eslint --config frontend/eslint.config.mjs frontend/static/js/viewer frontend/static/js/gripper.js
+      - run: python -m playwright install --with-deps chromium
+      - run: python frontend/tests/smoke_browser.py
+      - run: python frontend/tests/dashboard_layout.py --check
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install platformio==6.1.18
+      - run: pio run -e esp32dev
+      - run: g++ -std=c++17 -I tests/firmware tests/firmware/test_firmware.cpp -o /tmp/test-fw && /tmp/test-fw
+      - run: g++ -std=c++17 -DESP_ARDUINO_VERSION_MAJOR=3 -I tests/firmware tests/firmware/test_firmware.cpp -o /tmp/test-fw3 && /tmp/test-fw3
+
+  ros:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: docker compose up -d --build
+      - run: python docker/check_bridge.py
+      - run: python backend/tools/check_moveit_integration.py
+      - if: always()
+        run: docker compose logs && docker compose down

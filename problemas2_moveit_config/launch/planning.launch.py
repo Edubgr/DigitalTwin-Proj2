@@ -27,14 +27,14 @@ from moveit_configs_utils import MoveItConfigsBuilder
 def generate_launch_description():
 
     urdf_xacro = os.path.join(
-        get_package_share_directory("problemas2_urdf_description"),
+        get_package_share_directory("FinalURDF_description"),
         "urdf",
-        "problemas2_urdf.xacro",
+        "FinalURDF.xacro",
     )
 
     moveit_config = (
         MoveItConfigsBuilder(
-            "problemas2_urdf",
+            "FinalURDF",
             package_name="problemas2_moveit_config",
         )
         .robot_description(file_path=urdf_xacro)
@@ -76,6 +76,7 @@ def generate_launch_description():
         executable="bridge_node",
         output="screen",
         parameters=[
+            moveit_config.robot_description,
             {"http_port": LaunchConfiguration("http_port")},
             {"planning_group": "arm"},
             {"tip_link": "tool0"},

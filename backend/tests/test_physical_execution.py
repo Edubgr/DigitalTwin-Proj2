@@ -1,0 +1,118 @@
+"""Software-in-the-loop test of FB2/ACK and native physical execution, no port I/O."""
+
+import asyncio
+import threading
+import time
+from pathlib import Path
+from unittest.mock import AsyncMock
+
+import pytest
+from control import RobotControl
+from serial_manager import ESP32Serial
+from simulation.service import SimulationService
+from websocket_api import RobotWebSocket
+
+
+class Board:
+    def __init__(self, esp, responds=True):
+        self.esp = esp
+        self.is_open = True
+        self.responds = responds
+        self.lock = threading.RLock()
+        self.positions = [90.0] * 3
+        self.applied = [0] * 3
+        self.ack = 0
+        self.sequence = 0
+        self.boot = time.perf_counter()
+
+    def emit(self):
+        with self.lock:
+            self.sequence += 1
+            milliseconds = int((time.perf_counter() - self.boot) * 1000)
+            adc = [round(4095 * (1 - value / 180)) for value in self.positions]
+            data = [self.sequence, milliseconds, *adc, self.ack, *self.applied, 0]
+            self.esp._process_data("FB2," + ",".join(map(str, data)))
+
+    def write(self, payload):
+        with self.lock:
+            fields = payload.decode().strip().split(",")
+            if fields[0] == "CMD2":
+                self.ack = int(fields[1])
+                self.applied = [int(value) for value in fields[2:]]
+            elif fields[0] == "STOP":
+                self.applied = [0] * 3
+            self.emit()
+        return len(payload)
+
+    def close(self):
+        self.is_open = False
+
+    async def run(self):
+        while True:
+            with self.lock:
+                if self.responds:
+                    self.positions = [
+                        position + pwm / 255 * 20 * 0.01
+                        for position, pwm in zip(self.positions, self.applied, strict=True)
+                    ]
+                self.emit()
+            await asyncio.sleep(0.01)
+
+
+@pytest.mark.parametrize("responds", [True, False])
+def test_native_executor_confirms_arrival_or_warns_without_browser_stream(responds, tmp_path):
+    async def scenario():
+        esp = ESP32Serial()
+        board = Board(esp, responds)
+        esp.serial, esp.running = board, True
+        simulation = SimulationService(Path(__file__).resolve().parents[1] / "robot_profile.yaml")
+        simulation.initialize()
+        for _ in range(3):
+            board.emit()
+        control = RobotControl(esp)
+        control.attach_simulation(simulation)
+        api = RobotWebSocket(control, tmp_path / "pid.json")
+        operator = AsyncMock()
+        tasks = [asyncio.create_task(board.run()), asyncio.create_task(control.run())]
+        try:
+            await api.dispatch(operator, {"type": "enable_pid"})
+            positions = control.targets.copy()
+            start = [
+                joint.to_radians(value)
+                for joint, value in zip(simulation.description.joints, positions, strict=True)
+            ]
+            goal = start.copy()
+            goal[0] += 5 * 3.141592653589793 / 180
+            await api.dispatch(
+                operator,
+                {
+                    "type": "start_real_trajectory",
+                    "model_id": simulation.description.fingerprint,
+                    "joint_names": [joint.name for joint in simulation.description.joints],
+                    "points": [{"t": 0, "q": start}, {"t": 2, "q": goal}],
+                },
+            )
+            deadline = time.perf_counter() + 7
+            while time.perf_counter() < deadline and control.physical.phase not in (
+                "complete",
+                "cancelled",
+            ):
+                if not responds and control.physical.warnings:
+                    break
+                await api.dispatch(operator, {"type": "heartbeat"})
+                await asyncio.sleep(0.05)
+            if responds:
+                assert control.physical.phase == "complete", control.execution_state()
+                assert abs(control._positions(esp.get_feedback())[0] - positions[0] - 5) <= 2.5
+            else:
+                assert control.physical.phase != "complete", control.execution_state()
+                assert control.physical.warnings
+                assert control.control_enabled and "fault" not in control.execution_state()
+        finally:
+            control.stop_motors()
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            esp.close()
+
+    asyncio.run(scenario())
