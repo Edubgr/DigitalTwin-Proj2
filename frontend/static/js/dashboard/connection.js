@@ -64,6 +64,16 @@ function connect() {
         updateSimulationState(data.simulation);
       }
       if (data.type === "execution_ack") {
+        if (Array.isArray(data.targets)) {
+          data.targets.forEach((value, index) => {
+            if (!Number.isFinite(value)) return;
+            document.getElementById(`target${index + 1}`).value =
+              value.toFixed(1);
+            document.getElementById(`slider${index + 1}`).value = value;
+            document.getElementById(`sliderValue${index + 1}`).textContent =
+              `${value.toFixed(1)}°`;
+          });
+        }
         executionPending = false;
         document.getElementById("simulationButton").disabled = false;
         graphStartTime = null;

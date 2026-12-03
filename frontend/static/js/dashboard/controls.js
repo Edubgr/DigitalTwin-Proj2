@@ -151,6 +151,7 @@ function enablePID() {
   send({
     type: "start_execution",
     mode: document.getElementById("executionMode").value,
+    hold_current: true,
   });
   if (testRecording) {
     updateTestStatus("RECORDING", true);

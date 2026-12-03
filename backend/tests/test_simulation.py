@@ -91,7 +91,7 @@ def test_current_xacro_expands_without_ros_and_retains_fixed_gripper_mass(curren
         if link.get("name") != "base_link" and link.find("inertial/mass") is not None
     )
     assert sum(engine.model.body_mass) == pytest.approx(moving_mass)
-    assert engine.positions_degrees() == pytest.approx([90, 90, 90])
+    assert engine.positions_degrees() == pytest.approx([135, 135, 135])
     assert np.all(np.isfinite(engine.gravity_torque()))
 
 

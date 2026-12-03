@@ -211,6 +211,12 @@ def main():
                 page.locator(f"#target{index}").dispatch_event("change")
             page.locator("#simulationButton").click()
             page.wait_for_function("lastSimulation?.running && lastSimulation.time > 0.15")
+            for index in range(1, 4):
+                assert abs(float(page.locator(f"#target{index}").input_value()) - 135) < 0.1
+                assert abs(float(page.locator(f"#slider{index}").input_value()) - 135) < 0.1
+            print(
+                "PASS: dashboard RUN replaces old targets with the current pose and updates sliders"
+            )
             page.wait_for_function("simulatedPositionData[0].filter(Number.isFinite).length >= 2")
             assert page.evaluate("positionData.every((values) => values.every((v) => v === null))")
             assert page.locator("#executionMode").is_disabled()
@@ -247,6 +253,9 @@ def main():
             )
             page.locator("#gravityEnabled").check()
             page.wait_for_function("lastSimulation.compensation_active === true")
+            for index, value in enumerate([120, 60, 90], 1):
+                page.locator(f"#target{index}").fill(str(value))
+                page.locator(f"#target{index}").dispatch_event("change")
             page.locator("#simulationResetSource").select_option("target")
             page.locator("#resetSimulation").click()
             page.wait_for_function("!lastSimulation.running && lastSimulation.time === 0")
@@ -302,6 +311,69 @@ def main():
             page.wait_for_selector("#chartWrap.visible")
             page.locator("#chartToggle").click()
             print("PASS: viewer and chart toggle survive WebSocket reconnection")
+
+            page.locator("#mvVelocity").fill("0.7")
+            page.locator("#mvVelocity").dispatch_event("input")
+            page.reload()
+            page.wait_for_function(
+                "document.getElementById('statusText').textContent === 'CONNECTED'"
+            )
+            assert page.locator("#mvVelocity").input_value() == "0.7"
+            assert page.locator("#mvVelocityVal").inner_text() == "70%"
+            page.locator("#mvVelocity").fill("0.5")
+            page.locator("#mvVelocity").dispatch_event("input")
+            print("PASS: velocity value and percentage survive page reload")
+            page.locator("#posesToggle").click()
+            page.locator("#poseDelay").fill("0.3")
+            page.locator("#poseDelay").dispatch_event("change")
+            page.reload()
+            page.wait_for_function(
+                "document.getElementById('statusText').textContent === 'CONNECTED'"
+            )
+            assert page.locator("#poseDelay").input_value() == "0.3"
+            page.locator("#posesToggle").click()
+            page.locator("#poseDelay").fill("1")
+            page.locator("#poseDelay").dispatch_event("change")
+            page.locator("#posesToggle").click()
+            print("PASS: Path step delay persists after page reload")
+
+            page.locator("#modeToggle [data-mode='limits']").click()
+            page.locator("#limMin0").fill("-45")
+            page.locator("#limMin0").dispatch_event("input")
+            page.locator("#limMax0").fill("60")
+            page.locator("#limMax0").dispatch_event("input")
+            page.reload()
+            page.wait_for_function(
+                "document.getElementById('statusText').textContent === 'CONNECTED'"
+            )
+            assert float(page.locator("#slider0").get_attribute("min")) == -45
+            assert float(page.locator("#slider0").get_attribute("max")) == 60
+            page.locator("#modeToggle [data-mode='limits']").click()
+            page.locator("#limReset").click()
+            page.reload()
+            page.wait_for_function(
+                "document.getElementById('statusText').textContent === 'CONNECTED'"
+            )
+            assert float(page.locator("#slider0").get_attribute("min")) == -135
+            assert float(page.locator("#slider0").get_attribute("max")) == 135
+            print("PASS: joint limits and reset persist across page reloads")
+
+            page.wait_for_function("!document.getElementById('simExecute').disabled")
+            page.locator("#jointPlanToggle").click()
+            page.locator("#slider0").fill("15")
+            page.locator("#slider0").dispatch_event("input")
+            page.wait_for_function(
+                "window.latestSimulation?.running && Math.abs(window.latestSimulation.target[0] - 150) < 0.01"
+            )
+            assert page.locator("#mvExecute").is_disabled()
+            assert page.evaluate(
+                "window.sentMessages.some(m => m.type === 'start_execution' && m.mode === 'simulation')"
+            )
+            page.locator("#simPause").click()
+            page.wait_for_function("!window.latestSimulation.running")
+            page.locator("#jointPlanToggle").click()
+            assert page.locator("#jointPlanToggle").get_attribute("aria-pressed") == "true"
+            print("PASS: direct joint mode sends simulation targets immediately without Execute")
 
             page.wait_for_function("!document.getElementById('simExecute').disabled")
             starts = page.evaluate(
@@ -487,6 +559,16 @@ def main():
             )
             page.evaluate("window.physicalMock.actions = []")
             print("PASS: URDF gripper button alternates physical close/open with RUN")
+            page.locator("#jointPlanToggle").click()
+            page.locator("#slider0").fill("5")
+            page.locator("#slider0").dispatch_event("input")
+            page.wait_for_function(
+                "window.sentMessages.some(m => m.type === 'set_target' && m.scope === 'real' && m.motor === 0 && Math.abs(m.target - 140) < 0.01)"
+            )
+            assert page.evaluate("window.physicalMock.starts") == 0
+            assert page.locator("#mvExecute").is_disabled()
+            page.locator("#jointPlanToggle").click()
+            print("PASS: direct RUN control sends only the changed joint without a trajectory")
             page.locator("#slider0").fill("10")
             page.locator("#slider0").dispatch_event("input")
             page.wait_for_function("!document.getElementById('mvExecute').disabled")
@@ -545,6 +627,12 @@ def main():
             page.evaluate("window.physicalMock.actions = []")
             page.locator("#poseRunAll").click()
             assert page.locator("#gripperToggle").is_disabled()
+            page.wait_for_function(
+                "window.physicalMock.actions.length === 1 && document.getElementById('mvStatus').textContent === 'waiting 1s'"
+            )
+            assert page.locator("#poseDelay").is_disabled()
+            page.wait_for_timeout(250)
+            assert page.evaluate("window.physicalMock.actions.length") == 1
             page.wait_for_function("window.physicalMock.actions.length === 4")
             page.wait_for_function(
                 "document.getElementById('mvStatus').textContent.includes('sequence finished') && !document.getElementById('poseRunAll').disabled"
@@ -561,9 +649,57 @@ def main():
             print(
                 "PASS: RUN sequence executes three saved paths and a gripper action automatically in order"
             )
+            page.evaluate("window.physicalMock.actions = []")
+            page.locator("#poseDelay").fill("0.1")
+            page.locator("#poseDelay").dispatch_event("change")
+            page.locator("#poseRepeat").check()
+            page.locator("#poseRunAll").click()
+            page.wait_for_function("window.physicalMock.actions.length >= 8")
+            page.locator("#poseRepeat").uncheck()
+            page.wait_for_function(
+                "document.getElementById('mvStatus').textContent === 'sequence finished' && !document.getElementById('poseRunAll').disabled"
+            )
+            repeated = page.evaluate("window.physicalMock.actions")
+            assert len(repeated) >= 8 and len(repeated) % 4 == 0
+            assert [action["type"] for action in repeated[:8]] == [
+                "pose",
+                "gripper",
+                "pose",
+                "pose",
+            ] * 2
+            for cycle in range(len(repeated) // 4):
+                assert repeated[cycle * 4 : cycle * 4 + 4] == repeated[:4]
+            print(
+                "PASS: Repeat path loops every pose and gripper action; unchecking finishes the cycle"
+            )
+
+            page.locator("#poseDelay").fill("5")
+            page.locator("#poseDelay").dispatch_event("change")
+            page.locator("#poseRepeat").check()
+            page.locator("#poseRunAll").click()
+            page.wait_for_function(
+                "!document.getElementById('poseStop').disabled && document.getElementById('mvStatus').textContent === 'waiting 5s'"
+            )
+            page.locator("#poseStop").click()
+            page.wait_for_function(
+                "document.getElementById('poseStop').disabled && !window.physicalMock.enabled"
+            )
+            assert not page.locator("#poseRepeat").is_checked()
+            stopped_count = page.evaluate("window.physicalMock.actions.length")
+            page.wait_for_timeout(700)
+            assert page.evaluate("window.physicalMock.actions.length") == stopped_count
+            page.wait_for_function(
+                "!document.getElementById('btnRun').textContent.includes('RUN: ON')"
+            )
+            page.locator("#btnRun").click()
+            page.wait_for_function("window.physicalMock.enabled")
+            page.locator("#poseDelay").fill("0.1")
+            page.locator("#poseDelay").dispatch_event("change")
+            print("PASS: Stop path cancels repetition and prevents another command or cycle")
             page.evaluate(
                 "window.physicalMock.actions = []; window.physicalMock.rejectGripper = true"
             )
+            page.locator("#poseRepeat").check()
             page.locator("#poseRunAll").click()
             page.wait_for_function(
                 "document.getElementById('mvStatus').textContent === 'stopped at 2' && !document.getElementById('poseRunAll').disabled"
@@ -573,6 +709,9 @@ def main():
                 "gripper",
             ]
             assert "SERVO acknowledgement timed out" in page.locator("#mvError").inner_text()
+            page.wait_for_timeout(400)
+            assert len(page.evaluate("window.physicalMock.actions")) == 2
+            page.locator("#poseRepeat").uncheck()
             print("PASS: rejected gripper confirmation stops the Path and releases its controls")
             # Invalid steps must block the entire Path, never silently change its order.
             page.evaluate("""() => {
@@ -600,6 +739,21 @@ def main():
             assert "Step 1" in page.locator("#mvError").inner_text()
             assert not errors, errors
             print("PASS: Path blocks invalid steps instead of silently skipping them")
+            original_poses = page.evaluate("JSON.parse(localStorage.getItem('twin.poses'))")
+            page.locator(".pose-row").first.get_by_role("button", name="Copy", exact=True).click()
+            copied_poses = page.evaluate("JSON.parse(localStorage.getItem('twin.poses'))")
+            assert len(copied_poses) == len(original_poses) + 1
+            assert copied_poses[0] == original_poses[0]
+            assert copied_poses[1]["q"] == original_poses[0]["q"]
+            assert copied_poses[1]["name"].endswith("(copy)")
+            assert copied_poses[2:] == original_poses[1:]
+            page.reload()
+            page.wait_for_function("document.querySelectorAll('.pose-row').length > 0")
+            assert page.locator(".pose-row").count() == len(copied_poses)
+            assert not errors, errors
+            print(
+                "PASS: Copy duplicates a saved position directly below it and persists after reload"
+            )
             browser.close()
     finally:
         server.terminate()

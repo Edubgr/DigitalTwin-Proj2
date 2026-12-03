@@ -100,7 +100,7 @@ function updateFeedback(data) {
       '#targetGrid input[type="range"], #targetGrid input[type="number"]',
     )
     .forEach((input) => {
-      input.disabled = observer || testProfileActive;
+      input.disabled = observer || testProfileActive || executionPending;
     });
   if (!graphRunning || !Number.isFinite(data.timestamp)) return;
   if (graphStartTime === null) graphStartTime = data.timestamp;

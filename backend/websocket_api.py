@@ -244,16 +244,22 @@ class RobotWebSocket:
                 },
             )
         elif kind == "start_execution":
-            control.start_execution(data.get("mode", "simulation"))
+            hold_current = data.get("hold_current", False)
+            control.start_execution(data.get("mode", "simulation"), hold_current=hold_current)
             if control.control_enabled:
                 try:
                     await asyncio.to_thread(control.esp32.wait_armed)
-                    control.finish_arming(hold_current=False)
+                    control.finish_arming(hold_current=hold_current)
                 except (OSError, ValueError) as exc:
                     control.stop_motors(str(exc), communication_error=True)
                     raise ValueError(str(exc)) from exc
             await self.send(
-                websocket, {"type": "execution_ack", "execution": control.execution_state()}
+                websocket,
+                {
+                    "type": "execution_ack",
+                    "execution": control.execution_state(),
+                    "targets": control.targets.copy(),
+                },
             )
         elif kind in (
             "start_simulation_trajectory",

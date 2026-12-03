@@ -14,11 +14,14 @@ test("slider planning waits five seconds from release and resets on a new drag",
     timerId = 0;
   const timers = new Map(),
     elements = new Map(),
-    plans = [];
+    plans = [],
+    direct = [];
   function element() {
     const listeners = new Map();
     return {
       value: "0",
+      classList: { toggle() {} },
+      setAttribute() {},
       addEventListener(type, callback) {
         listeners.set(type, callback);
       },
@@ -75,6 +78,9 @@ test("slider planning waits five seconds from release and resets on a new drag",
       round: String,
       radToDeg: (v) => (v * 180) / Math.PI,
       hideGhostTarget() {},
+      onDirectJoint(index, radians) {
+        direct.push([index, radians]);
+      },
     });
     slider.emit("pointerdown");
     slider.value = "10";
@@ -95,6 +101,17 @@ test("slider planning waits five seconds from release and resets on a new drag",
     advance(1);
     assert.equal(plans.length, 1);
     assert.ok(Math.abs(plans[0].q[0] - (20 * Math.PI) / 180) < 1e-9);
+    elements.get("jointPlanToggle").emit("click");
+    assert.equal(state.planJointMotion, false);
+    assert.equal(direct.length, 0, "switching modes must not move the robot");
+    slider.emit("pointerdown");
+    slider.value = "30";
+    slider.emit("input");
+    assert.equal(direct.length, 1, "direct input is sent before release");
+    assert.ok(Math.abs(direct[0][1] - Math.PI / 6) < 1e-9);
+    window.emit("pointerup");
+    advance(6000);
+    assert.equal(plans.length, 1, "direct mode must never schedule planning");
   } finally {
     Object.assign(globalThis, original);
   }

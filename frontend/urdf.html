@@ -89,6 +89,22 @@
             <button class="mv-btn go" id="poseRunAll" type="button" disabled>
               Execute Sequence
             </button>
+            <label><input id="poseRepeat" type="checkbox" /> Repeat path</label>
+            <label for="poseDelay"
+              >Step delay (s)
+              <input
+                id="poseDelay"
+                type="number"
+                min="0"
+                max="60"
+                step="0.1"
+                value="1"
+                style="width: 70px"
+              />
+            </label>
+            <button class="mv-btn" id="poseStop" type="button" disabled>
+              Stop path
+            </button>
             <button class="mv-btn" id="poseClear" type="button" disabled>
               Clear
             </button>
@@ -113,6 +129,15 @@
               </div>
             </div>
             <div class="head-right">
+              <button
+                class="seg-btn active"
+                id="jointPlanToggle"
+                type="button"
+                aria-pressed="true"
+                title="Plan a trajectory before Execute; turn off for direct slider control"
+              >
+                Plan before execute
+              </button>
               <button
                 class="seg-btn reset"
                 id="limReset"

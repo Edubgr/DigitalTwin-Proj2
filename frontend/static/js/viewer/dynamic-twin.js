@@ -77,6 +77,11 @@ export function createDynamicTwin({
     ids.stop.disabled = !available || !snapshot?.running || state.isObserver;
     if (state.isObserver) ids.compensation.disabled = true;
     ids.reset.disabled = !available || state.playing || state.isObserver;
+    document.getElementById("jointPlanToggle").disabled =
+      state.playing ||
+      state.sequenceRunning ||
+      state.mirrorActive ||
+      state.isObserver;
     for (const input of document.querySelectorAll(".control-list input"))
       input.disabled =
         state.mirrorActive ||

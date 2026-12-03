@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { loadVelocityScale, saveVelocityScale } from "./joint-settings.js";
 
 export function createMotion({
   state,
@@ -24,10 +25,31 @@ export function createMotion({
     nominalResolve = null;
   let statePushPending = false;
   const velocity = document.getElementById("mvVelocity");
-  velocity.addEventListener("input", () => {
+  try {
+    velocity.value = String(
+      loadVelocityScale(
+        window.localStorage,
+        Number(velocity.min),
+        Number(velocity.max),
+        state.velocityScale,
+      ),
+    );
+  } catch {
+    /* Keep the default when browser storage is unavailable. */
+  }
+  function updateVelocity() {
     state.velocityScale = Number(velocity.value);
     document.getElementById("mvVelocityVal").textContent =
       `${Math.round(state.velocityScale * 100)}%`;
+  }
+  updateVelocity();
+  velocity.addEventListener("input", () => {
+    updateVelocity();
+    try {
+      saveVelocityScale(window.localStorage, state.velocityScale);
+    } catch {
+      /* Keep the current speed. */
+    }
   });
   function setMoveItStatus(kind, text) {
     mvStatus.className = `mv-pill ${kind}`;

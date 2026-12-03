@@ -144,7 +144,9 @@ class RobotControl:
             0, 0, 0, allowed=lambda: self.control_enabled and self.hardware_available
         )
 
-    def start_execution(self, mode):
+    def start_execution(self, mode, *, hold_current=False):
+        if type(hold_current) is not bool:
+            raise ValueError("hold_current must be a boolean")
         if mode not in ("simulation", "both", "real"):
             raise ValueError("Invalid execution mode")
         if mode != "real":
@@ -157,10 +159,17 @@ class RobotControl:
             )
         self.stop_motors()
         desired = self.targets.copy()
+        if hold_current:
+            desired = (
+                self._positions(self.esp32.get_feedback())
+                if mode != "simulation"
+                else self.simulation.engine.positions_degrees()
+            )
+            self.targets[:] = desired
         if mode != "simulation":
             self.enable()
             self.targets[:] = desired
-            self.arm_hold_current = False
+            self.arm_hold_current = hold_current
         if mode != "real":
             self.simulation.use_external_targets()
             self.simulation.start()

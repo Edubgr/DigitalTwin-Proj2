@@ -4,13 +4,84 @@ import asyncio
 import threading
 import time
 from pathlib import Path
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from control import RobotControl
+from execution import PhysicalExecution
 from serial_manager import ESP32Serial
 from simulation.service import SimulationService
 from websocket_api import RobotWebSocket
+
+
+def test_dashboard_run_holds_measured_pose_instead_of_previous_targets(tmp_path):
+    async def scenario():
+        esp = MagicMock()
+        esp.connected = esp.ready = True
+        esp.get_feedback.return_value = {"position": [1500, 2000, 2500]}
+        simulation = SimulationService(Path(__file__).resolve().parents[1] / "robot_profile.yaml")
+        simulation.initialize()
+        control = RobotControl(esp)
+        control.attach_simulation(simulation)
+        control.targets[:] = [10, 20, 30]
+        measured = control._positions(esp.get_feedback())
+        api = RobotWebSocket(control, tmp_path / "pid.json")
+        socket = AsyncMock()
+        await api.dispatch(
+            socket, {"type": "start_execution", "mode": "real", "hold_current": True}
+        )
+        assert control.targets == measured
+        assert control.physical.reference == measured
+        assert control.control_enabled and not control.arming
+        import json
+
+        assert json.loads(socket.send_text.call_args.args[0])["targets"] == measured
+
+    asyncio.run(scenario())
+
+
+def test_dashboard_simulation_run_holds_current_simulated_pose():
+    simulation = SimulationService(Path(__file__).resolve().parents[1] / "robot_profile.yaml")
+    simulation.initialize()
+    simulation.reset([100, 120, 140])
+    control = RobotControl(MagicMock())
+    control.attach_simulation(simulation)
+    control.targets[:] = [10, 20, 30]
+    control.start_execution("simulation", hold_current=True)
+    assert control.targets == pytest.approx([100, 120, 140])
+
+
+def test_start_pose_difference_does_not_block_path_and_reference_stays_bounded():
+    simulation = SimulationService(Path(__file__).resolve().parents[1] / "robot_profile.yaml")
+    simulation.initialize()
+    model = simulation.description
+    execution = PhysicalExecution()
+    measured = [joint.initial_degrees for joint in model.joints]
+    execution.start(
+        {
+            "joint_names": [joint.name for joint in model.joints],
+            "points": [{"t": 0, "q": [0.4, 0, 0]}, {"t": 1, "q": [0.5, 0, 0]}],
+        },
+        model,
+        0,
+        measured,
+    )
+    assert execution.phase == "playing"
+    assert execution.reference == measured
+    reference = execution.update(0.01, 0.01, measured, measured, {}, model)
+    assert 0 < reference[0] - measured[0] < 0.02
+    assert execution.phase == "playing" and execution.error is None
+    # The next step is accepted even if the physical robot has not caught up.
+    execution.start(
+        {
+            "joint_names": [joint.name for joint in model.joints],
+            "points": [{"t": 0, "q": [0.5, 0, 0]}, {"t": 1, "q": [0.6, 0, 0]}],
+        },
+        model,
+        1,
+        measured,
+    )
+    assert execution.phase == "playing" and execution.reference == measured
 
 
 class Board:

@@ -157,6 +157,13 @@ header h1 {
   gap: 6px;
   flex-shrink: 0;
 }
+.controls > .panel-head {
+  flex-wrap: wrap;
+}
+.controls .head-right {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
 .poses-toggle {
   border-color: rgba(89, 214, 201, 0.45);
   color: #8ff0e5;

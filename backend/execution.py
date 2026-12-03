@@ -46,8 +46,9 @@ class PhysicalExecution:
             for joint, start, end in zip(model.joints, a, b, strict=True):
                 if abs(math.radians(end - start)) / (right - left) > joint.max_velocity * 1.05:
                     raise ValueError(f"Trajectory exceeds the velocity limit of {joint.name}")
-        if max(abs(a - b) for a, b in zip(positions, path.positions[0], strict=True)) > 5:
-            raise ValueError("Real pose differs from the start of the plan; replan")
+        # Tracking lag between Path steps must not reject the next command.
+        # Start at the measurement; update() bounds reference speed/acceleration
+        # while following the planned targets, without claiming physical arrival.
         self.arm(positions)
         self.path = path
         self.run_id = str(uuid.uuid4())

@@ -34,10 +34,9 @@ const JOINT_LIMITS = viewerModel.joints.map((joint) =>
 
 // A janela operacional pode ficar em qualquer lugar do círculo,
 // mas não pode ser mais larga que isto.
-const MAX_SPAN = Math.PI;
+const MAX_SPAN = (270 * Math.PI) / 180;
 
-// Padrão: as faixas originais do mecanismo, que já tinham
-// exatamente 180° de largura em revlink1 e relink2.
+// Default operating limits follow the calibrated servo ranges in the model.
 const DEFAULT_LIMITS = JOINT_LIMITS.map((pair) => pair.slice());
 const initialQ = viewerModel.joints.map(
   (joint) =>
@@ -89,6 +88,7 @@ const state = {
   kinematicHash: viewerModel.kinematic_hash,
   sessionId: null,
 };
+let directStartPending = false;
 
 const sliders = viewerModel.joints.map((joint, index) =>
   document.getElementById(`slider${index}`),
@@ -346,6 +346,7 @@ function connect() {
   };
 
   state.socket.onclose = () => {
+    directStartPending = false;
     poseLibrary.cancelPoseExecution();
     state.runActive = false;
     state.sendReal = false;
@@ -370,12 +371,27 @@ function connect() {
     if (message.type !== "feedback" && gripper.handleMessage(message)) return;
     if (message.type === "welcome") state.sessionId = message.session_id;
     if (message.type === "execution_ack") {
+      directStartPending = Boolean(
+        message.execution.running &&
+          !message.execution.real_running &&
+          !state.simulationRunning,
+      );
       state.runActive = Boolean(
         message.execution.real_running &&
           message.execution.owner_id === state.sessionId,
       );
       state.sendReal = state.runActive;
       robotModes.updateRunButton();
+    }
+    if (
+      message.type === "error" &&
+      ["set_target", "set_targets", "start_execution"].includes(
+        message.command,
+      ) &&
+      !state.planJointMotion
+    ) {
+      directStartPending = false;
+      document.getElementById("mvError").textContent = message.error;
     }
     if (message.type === "error" && message.command === "enable_pid") {
       state.runActive = false;
@@ -392,6 +408,7 @@ function connect() {
       return;
     }
     if (message.type === "feedback") {
+      if (message.simulation?.running) directStartPending = false;
       window.renderExecutionWarnings(
         document.getElementById("executionWarnings"),
         [...(message.execution?.warnings || [])],
@@ -601,6 +618,10 @@ const gripper = window.createGripperControl({
   },
 });
 const poseLibrary = createPoseLibrary({
+  stopMotion: () => {
+    motion.stopPreview();
+    motion.stopTrajectoryReal();
+  },
   state,
   gripper,
   round,
@@ -679,6 +700,38 @@ const jointControls = createJointControls({
   JOINT_LIMITS,
   DEFAULT_LIMITS,
   MAX_SPAN,
+  onDirectJoint: (index, radians) => {
+    motion.stopPreview();
+    hideGhostTarget();
+    if (!state.connected) {
+      document.getElementById("mvError").textContent = "Not connected.";
+      return;
+    }
+    document.getElementById("mvError").textContent = "";
+    const target = jointToRealMotorDeg(index, radians);
+    if (state.runActive) {
+      send({ type: "set_target", motor: index, target, scope: "real" });
+    } else if (state.dynamicEnabled && state.dynamicAvailable) {
+      if (!state.simulationRunning && !directStartPending) {
+        const q = (state.simulationQ || state.q).slice();
+        q[index] = radians;
+        send({
+          type: "set_targets",
+          targets: q.map((value, joint) => jointToRealMotorDeg(joint, value)),
+        });
+        directStartPending = true;
+        send({ type: "start_execution", mode: "simulation" });
+      } else {
+        send({ type: "set_target", motor: index, target });
+      }
+      state.q[index] = radians;
+      renderJoints();
+    } else {
+      state.q[index] = radians;
+      renderJoints();
+    }
+    motion.setMoveItStatus("idle", "direct control");
+  },
 });
 buildFkProbe();
 buildArm();

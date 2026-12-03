@@ -21,7 +21,10 @@ def belt_model():
 
 def test_default_model_uses_new_geometry_and_preserves_drive_ids(belt_model):
     assert belt_model.name == "FinalURDF Direct Drive"
-    assert all(joint.zero_degrees == 90 for joint in belt_model.joints)
+    assert all(joint.min_degrees == 0 and joint.max_degrees == 270 for joint in belt_model.joints)
+    assert all(joint.zero_degrees == 135 for joint in belt_model.joints)
+    for joint in belt_model.joints:
+        assert sorted([joint.to_radians(0), joint.to_radians(270)]) == pytest.approx([-3 * math.pi / 4, 3 * math.pi / 4])
     assert [joint.name for joint in belt_model.joints] == ["revbase", "revlink1", "relink2"]
     assert all("FinalURDF_description" in name for name in belt_model.asset_catalog)
     assert len(belt_model.mesh_hashes) == 10

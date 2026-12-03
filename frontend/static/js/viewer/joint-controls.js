@@ -1,3 +1,5 @@
+import { loadJointLimits, saveJointLimits } from "./joint-settings.js";
+
 export function createJointControls({
   state,
   robotScene,
@@ -17,13 +19,56 @@ export function createJointControls({
   JOINT_LIMITS,
   DEFAULT_LIMITS,
   MAX_SPAN,
+  onDirectJoint,
 }) {
   let sliderPlanTimer = null;
   let editingSlider = null;
   const PLAN_DELAY_MS = 5000;
+  const limitsKey = `twin.jointLimits.${state.modelId || state.kinematicHash}`;
+  if (DEFAULT_LIMITS) {
+    try {
+      state.limits = loadJointLimits(
+        window.localStorage,
+        limitsKey,
+        DEFAULT_LIMITS,
+        MAX_SPAN,
+      );
+    } catch {
+      /* Keep the model defaults. */
+    }
+  }
+  state.planJointMotion = true;
+  const planToggle = document.getElementById("jointPlanToggle");
+  planToggle.addEventListener("click", () => {
+    if (
+      state.playing ||
+      state.sequenceRunning ||
+      state.isObserver ||
+      state.mirrorActive
+    )
+      return;
+    state.planJointMotion = !state.planJointMotion;
+    planToggle.classList.toggle("active", state.planJointMotion);
+    planToggle.setAttribute("aria-pressed", String(state.planJointMotion));
+    clearTimeout(sliderPlanTimer);
+    state.planRevision = (state.planRevision || 0) + 1;
+    state.plan = null;
+    state.sliderPlanReadyAt = 0;
+    motion.stopPreview();
+    motion.setExecuteEnabled(false);
+    // Switching modes never sends a movement; only the next slider input does.
+    motion.setMoveItStatus(
+      "idle",
+      state.planJointMotion ? "planning mode" : "direct control",
+    );
+  });
 
   function schedulePlan() {
     clearTimeout(sliderPlanTimer);
+    if (!state.planJointMotion) {
+      state.sliderPlanReadyAt = 0;
+      return;
+    }
     state.sliderPlanReadyAt = performance.now() + PLAN_DELAY_MS;
     sliderPlanTimer = setTimeout(() => {
       if (
@@ -54,6 +99,7 @@ export function createJointControls({
 
   function setSlider(index, value) {
     if (state.sequenceRunning || state.mirrorActive || state.isObserver) return;
+    if (!state.planJointMotion && state.playing) return;
     state.planRevision = (state.planRevision || 0) + 1;
     const degrees = Number.parseFloat(value);
     const radians = clampJoint(index, (degrees * Math.PI) / 180);
@@ -70,6 +116,13 @@ export function createJointControls({
     );
 
     state.goal = { type: "joint", q: state.goalQ.slice() };
+
+    if (!state.planJointMotion) {
+      state.sliderPlanReadyAt = 0;
+      clearTimeout(sliderPlanTimer);
+      onDirectJoint?.(index, radians);
+      return;
+    }
 
     // Mostra o alvo no fantasma, parado (sem trajetória ainda).
     motion.stopPreview();
@@ -161,6 +214,12 @@ export function createJointControls({
     }
 
     if (refresh) {
+      clearTimeout(sliderPlanTimer);
+      try {
+        saveJointLimits(window.localStorage, limitsKey, state.limits);
+      } catch {
+        /* Keep in-memory limits. */
+      }
       workspace.refreshWorkspace();
     }
 

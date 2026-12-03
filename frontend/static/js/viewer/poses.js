@@ -9,6 +9,7 @@ export function createPoseLibrary({
   runGoal,
   setMoveItStatus,
   mvError,
+  stopMotion,
 }) {
   const POSES_KEY = "twin.poses";
 
@@ -18,6 +19,42 @@ export function createPoseLibrary({
   const gripperAction = document.getElementById("gripperAction");
   const poseRunAll = document.getElementById("poseRunAll");
   const poseClear = document.getElementById("poseClear");
+  const poseRepeat = document.getElementById("poseRepeat");
+  const poseStop = document.getElementById("poseStop");
+  const poseDelay = document.getElementById("poseDelay");
+  let delaySeconds = 1;
+  let delayTimer = null;
+  let delayResolve = null;
+  try {
+    const saved = JSON.parse(
+      window.localStorage.getItem("twin.pathDelaySeconds"),
+    );
+    if (
+      typeof saved === "number" &&
+      Number.isFinite(saved) &&
+      saved >= 0 &&
+      saved <= 60
+    )
+      delaySeconds = saved;
+  } catch {
+    /* Keep the default delay. */
+  }
+  poseDelay.value = String(delaySeconds);
+  poseDelay.addEventListener("change", () => {
+    const value = Number.parseFloat(poseDelay.value);
+    if (Number.isFinite(value) && value >= 0 && value <= 60) {
+      delaySeconds = value;
+      try {
+        window.localStorage.setItem(
+          "twin.pathDelaySeconds",
+          JSON.stringify(value),
+        );
+      } catch {
+        /* Keep the current delay. */
+      }
+    }
+    poseDelay.value = String(delaySeconds);
+  });
 
   let poses = [];
   let sequenceRunning = false;
@@ -42,7 +79,27 @@ export function createPoseLibrary({
 
   function cancelPoseExecution() {
     executionEpoch += 1;
+    if (delayTimer !== null) window.clearTimeout(delayTimer);
+    delayTimer = null;
+    if (delayResolve) {
+      const resolve = delayResolve;
+      delayResolve = null;
+      resolve(false);
+    }
     gripper.cancel();
+  }
+
+  function waitBetweenSteps(epoch) {
+    if (epoch !== executionEpoch) return Promise.resolve(false);
+    setMoveItStatus("idle", `waiting ${delaySeconds}s`);
+    return new Promise((resolve) => {
+      delayResolve = resolve;
+      delayTimer = window.setTimeout(() => {
+        delayTimer = null;
+        delayResolve = null;
+        resolve(epoch === executionEpoch);
+      }, delaySeconds * 1000);
+    });
   }
 
   function loadPoses() {
@@ -110,6 +167,10 @@ export function createPoseLibrary({
     poseClear.disabled = poses.length < 1 || busy;
     poseSave.disabled = busy;
     gripperAction.disabled = busy;
+    poseRepeat.disabled = Boolean(state.mirrorActive || state.isObserver);
+    poseDelay.disabled = busy || Boolean(state.isObserver);
+    poseStop.disabled =
+      !(sequenceRunning || actionRunning) || Boolean(state.isObserver);
     updateGripperAction();
     gripper.render();
 
@@ -255,7 +316,8 @@ export function createPoseLibrary({
           actionRunning ||
           state.gripperPending ||
           state.isObserver
-        ) return;
+        )
+          return;
         actionRunning = true;
         state.poseActionRunning = true;
         renderPoses();
@@ -270,6 +332,34 @@ export function createPoseLibrary({
       });
 
       const remove = document.createElement("button");
+      const copy = document.createElement("button");
+      copy.className = "pose-act";
+      copy.type = "button";
+      copy.textContent = "Copy";
+      copy.title = "duplicate this step";
+      copy.disabled = busy || state.isObserver;
+      copy.addEventListener("click", () => {
+        if (
+          sequenceRunning ||
+          actionRunning ||
+          state.playing ||
+          state.planning ||
+          state.gripperPending ||
+          state.isObserver
+        )
+          return;
+        const duplicate =
+          pose.type === "gripper"
+            ? { ...pose }
+            : {
+                ...pose,
+                q: pose.q.slice(),
+                name: `${pose.name || `Pose ${index + 1}`} (copy)`,
+              };
+        poses.splice(index + 1, 0, duplicate);
+        savePoses();
+        renderPoses();
+      });
       remove.className = "pose-act del";
       remove.type = "button";
       remove.textContent = "×";
@@ -282,6 +372,7 @@ export function createPoseLibrary({
       });
 
       actions.appendChild(go);
+      actions.appendChild(copy);
       actions.appendChild(remove);
 
       row.appendChild(drag);
@@ -414,23 +505,40 @@ export function createPoseLibrary({
     let parouEm = -1;
     const epoch = executionEpoch;
     let currentStep = 0;
+    let cycle = 0;
 
     try {
-      for (let i = 0; i < fila.length; i += 1) {
-        currentStep = i + 1;
-        if (epoch !== executionEpoch) {
-          parouEm = i + 1;
-          break;
-        }
-        setMoveItStatus("planning", `sequence ${i + 1}/${fila.length}`);
+      do {
+        cycle += 1;
+        for (let i = 0; i < fila.length; i += 1) {
+          currentStep = i + 1;
+          if (epoch !== executionEpoch) {
+            parouEm = i + 1;
+            break;
+          }
+          setMoveItStatus(
+            "planning",
+            `sequence ${i + 1}/${fila.length}${poseRepeat.checked ? ` · cycle ${cycle}` : ""}`,
+          );
 
-        const ok = await runPose(fila[i].index);
+          const ok = await runPose(fila[i].index);
 
-        if (!ok) {
-          parouEm = i + 1;
-          break;
+          if (!ok || epoch !== executionEpoch) {
+            parouEm = i + 1;
+            break;
+          }
+          if (
+            (i + 1 < fila.length || poseRepeat.checked) &&
+            !(await waitBetweenSteps(epoch))
+          ) {
+            parouEm = i + 1;
+            break;
+          }
         }
-      }
+        if (parouEm > 0 || !poseRepeat.checked || epoch !== executionEpoch)
+          break;
+      } while (poseRepeat.checked && epoch === executionEpoch);
+      if (epoch !== executionEpoch && parouEm < 0) parouEm = currentStep || 1;
     } catch (error) {
       mvError.textContent = `Sequence: ${error.message}`;
       parouEm = currentStep || 1;
@@ -445,6 +553,13 @@ export function createPoseLibrary({
     } else {
       setMoveItStatus("ok", "sequence finished");
     }
+  });
+
+  poseStop.addEventListener("click", () => {
+    if (!(sequenceRunning || actionRunning) || state.isObserver) return;
+    poseRepeat.checked = false;
+    cancelPoseExecution();
+    stopMotion();
   });
 
   poseClear.addEventListener("click", () => {
