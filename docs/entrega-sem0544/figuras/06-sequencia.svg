@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">Presence event sequence - electrical inhibition</title><desc id="desc">This is an intended event order, not a measured time-scale diagram; sensor-to-output latency remains unmeasured. 1. IR OUT goes LOW: Digital presence, not distance
+Firmware checks LOW each loop
+Detection latency not measured 2. ESP inhibits drive: PWM zero / local latch
+IR1 and FB2 report state
+Arm may lower under gravity 3. Host / browser pause: Fresh telemetry is validated
+Freeze active Path progression
+Do not dispatch deferred gripper step 6. Continue active Path: Resume only after valid ACK
+No resume after STOP or fault
+Next steps remain ordered 5. Rearm handshake: Host requests REARM
+ESP checks qualified clear state
+Fresh ACK before actuation 4. IR remains HIGH: 2000 ms continuous clear
+Any new LOW restarts countdown
+No new initial RUN is synthesized</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#45627e"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:27px;font-weight:700}.label{font-size:18px;font-weight:700}.body{font-size:16px}.edge{font-size:14px;paint-order:stroke;stroke:#f5f8fc;stroke-width:5px;stroke-linejoin:round}.note{font-size:16px;fill:#4b5869}</style>
+<rect width="1200" height="850" fill="#f5f8fc"/>
+<text x="40" y="54" class="heading">Presence event sequence - electrical inhibition</text>
+<text x="40" y="85" class="note">SEM0544 / Digital twin / Technical review draft / 2026-12-03</text>
+<path d="M360,225 L440,225" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="400.0" y="192" text-anchor="middle" class="edge">local</text>
+<text x="400.0" y="209" text-anchor="middle" class="edge">response</text>
+<path d="M760,225 L840,225" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="800.0" y="209" text-anchor="middle" class="edge">telemetry</text>
+<path d="M1000,320 L1000,450" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1000" y="377.0" text-anchor="middle" class="edge">object removed</text>
+<path d="M840,545 L760,545" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="800.0" y="512" text-anchor="middle" class="edge">qualified</text>
+<text x="800.0" y="529" text-anchor="middle" class="edge">clear</text>
+<path d="M440,545 L360,545" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="400.0" y="512" text-anchor="middle" class="edge">acknowledge</text>
+<text x="400.0" y="529" text-anchor="middle" class="edge">d</text>
+<rect x="40" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="56" y="160" class="label">1. IR OUT goes LOW</text>
+<text x="56" y="197" class="body">Digital presence, not distance</text>
+<text x="56" y="220" class="body">Firmware checks LOW each loop</text>
+<text x="56" y="243" class="body">Detection latency not measured</text>
+<rect x="440" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="456" y="160" class="label">2. ESP inhibits drive</text>
+<text x="456" y="197" class="body">PWM zero / local latch</text>
+<text x="456" y="220" class="body">IR1 and FB2 report state</text>
+<text x="456" y="243" class="body">Arm may lower under gravity</text>
+<rect x="840" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="856" y="160" class="label">3. Host / browser pause</text>
+<text x="856" y="197" class="body">Fresh telemetry is validated</text>
+<text x="856" y="220" class="body">Freeze active Path progression</text>
+<text x="856" y="243" class="body">Do not dispatch deferred gripper</text>
+<text x="856" y="266" class="body">step</text>
+<rect x="40" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="56" y="480" class="label">6. Continue active Path</text>
+<text x="56" y="517" class="body">Resume only after valid ACK</text>
+<text x="56" y="540" class="body">No resume after STOP or fault</text>
+<text x="56" y="563" class="body">Next steps remain ordered</text>
+<rect x="440" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="456" y="480" class="label">5. Rearm handshake</text>
+<text x="456" y="517" class="body">Host requests REARM</text>
+<text x="456" y="540" class="body">ESP checks qualified clear state</text>
+<text x="456" y="563" class="body">Fresh ACK before actuation</text>
+<rect x="840" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="856" y="480" class="label">4. IR remains HIGH</text>
+<text x="856" y="517" class="body">2000 ms continuous clear</text>
+<text x="856" y="540" class="body">Any new LOW restarts countdown</text>
+<text x="856" y="563" class="body">No new initial RUN is synthesized</text>
+<text x="40" y="735" class="note">This is an intended event order, not a measured time-scale diagram; sensor-to-output latency remains unmeasured.</text>
+</svg>

@@ -1,0 +1,441 @@
+{
+  "scenario": "Powered functional test, one cycle per mode; approximate endpoints explicitly accepted",
+  "initial_conditions_note": "Each mode starts from its measured pose, not an identical reset pose; not a controlled performance comparison",
+  "runs": [
+    {
+      "architecture": "sequential",
+      "status": "completed_approximate_endpoints",
+      "approval": {
+        "source": "User-authorized moderate enlargement near the two screenshot positions; shoulder currently at its endpoint as confirmed by user",
+        "original_viewer_degrees": [
+          [
+            134.3,
+            36.8,
+            1.4
+          ],
+          [
+            79.5,
+            45.1,
+            -34.5
+          ]
+        ],
+        "viewer_degrees": [
+          [
+            130.0,
+            33.8,
+            4.4
+          ],
+          [
+            76.5,
+            48.1,
+            -37.5
+          ]
+        ],
+        "velocity_scale": 0.1,
+        "cycles_per_architecture": 1,
+        "gripper": false
+      },
+      "backend_pid": 4999,
+      "worker_pid": null,
+      "initial_viewer_degrees": [
+        125.70329670329669,
+        11.835164835164832,
+        -57.65934065934068
+      ],
+      "firmware": null,
+      "stop_confirmed": true,
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "timing": {
+        "samples": 2377,
+        "deadline_misses": 3,
+        "deadline_miss_fraction": 0.0012620950778291964,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 1.5513399994233623,
+            "median": 10.039561002486153,
+            "p95": 13.223045199993065,
+            "p99": 15.645264239137752,
+            "max_observed": 21.500720999029
+          },
+          "release_jitter_ms": {
+            "min": 0.10257032045046799,
+            "median": 1.1399198592698667,
+            "p95": 4.564277499594026,
+            "p99": 6.774959998147094,
+            "max_observed": 12.007504923531087
+          },
+          "execution_ms": {
+            "min": 0.4667799985327292,
+            "median": 0.8767260005697608,
+            "p95": 1.3101987999107223,
+            "p99": 1.4792564803792627,
+            "max_observed": 3.2546990005357657
+          },
+          "response_ms": {
+            "min": 0.6268682373047341,
+            "median": 1.9892393684131093,
+            "p95": 5.724416032899171,
+            "p99": 8.125940157769943,
+            "max_observed": 13.61482692300342
+          },
+          "feedback_age_ms": {
+            "min": 0.03264800034230575,
+            "median": 7.525051001721295,
+            "p95": 8.780501002183883,
+            "p99": 9.574490319937462,
+            "max_observed": 10.400936000223737
+          }
+        }
+      },
+      "steps": [
+        {
+          "index": 1,
+          "run_id": "259865f9-ddcd-4c86-8700-8770a3465411",
+          "planned_duration_s": 11.249655322008566,
+          "started_s": 18230.281888282,
+          "arrived": false,
+          "start_measured_position": [
+            260.57142857142856,
+            122.7032967032967,
+            77.53846153846153
+          ],
+          "termination": "bounded_approximation_not_exact_arrival",
+          "finished_s": 18242.542172391,
+          "measured_position": [
+            260.967032967033,
+            99.0989010989011,
+            135.62637362637363
+          ],
+          "planned_target_position": [
+            265.46619005387436,
+            100.72644531679782,
+            138.93164745887563
+          ],
+          "terminal_error_degrees": [
+            4.499157086841365,
+            1.6275442178967268,
+            3.305273832501996
+          ]
+        },
+        {
+          "index": 2,
+          "run_id": "56e8b1b5-76b2-43c0-9cde-082941d60c11",
+          "planned_duration_s": 9.002358861007835,
+          "started_s": 18243.872500765,
+          "arrived": false,
+          "start_measured_position": [
+            260.57142857142856,
+            98.76923076923076,
+            135.36263736263737
+          ],
+          "termination": "bounded_approximation_not_exact_arrival",
+          "finished_s": 18254.043218832,
+          "measured_position": [
+            211.3186813186813,
+            79.45054945054946,
+            98.5054945054945
+          ],
+          "planned_target_position": [
+            212.0543029020584,
+            87.21906942773583,
+            97.81386812902633
+          ],
+          "terminal_error_degrees": [
+            0.7356215833770818,
+            7.768519977186372,
+            -0.6916263764681645
+          ]
+        }
+      ],
+      "timing_window_complete": true,
+      "final_telemetry": {
+        "position": [
+          899,
+          3056,
+          2603
+        ],
+        "raw_position": [
+          902,
+          3059,
+          2601
+        ],
+        "command": [
+          0,
+          0,
+          0
+        ],
+        "servo": null,
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 18254.599789378,
+        "acquired_at": 18254.590943425,
+        "measurement_at": 18254.580943425,
+        "age": 0.011175723000633297,
+        "time_quality": "device_clock_estimated",
+        "sequence": 1670299,
+        "device_time_ms": 16703156,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 2398,
+        "ack_command_id": 2398,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 1,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 21.194287000747863,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      }
+    },
+    {
+      "architecture": "concurrent",
+      "status": "completed_approximate_endpoints",
+      "approval": {
+        "source": "User-authorized moderate enlargement near the two screenshot positions; shoulder currently at its endpoint as confirmed by user",
+        "original_viewer_degrees": [
+          [
+            134.3,
+            36.8,
+            1.4
+          ],
+          [
+            79.5,
+            45.1,
+            -34.5
+          ]
+        ],
+        "viewer_degrees": [
+          [
+            130.0,
+            33.8,
+            4.4
+          ],
+          [
+            76.5,
+            48.1,
+            -37.5
+          ]
+        ],
+        "velocity_scale": 0.1,
+        "cycles_per_architecture": 1,
+        "gripper": false
+      },
+      "backend_pid": 5069,
+      "worker_pid": 5079,
+      "initial_viewer_degrees": [
+        75.85714285714286,
+        110.34065934065934,
+        -36.032967032967036
+      ],
+      "firmware": null,
+      "stop_confirmed": true,
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "timing": {
+        "samples": 2631,
+        "deadline_misses": 2,
+        "deadline_miss_fraction": 0.0007601672367920942,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 0.6605589987884741,
+            "median": 10.432358998514246,
+            "p95": 12.762313999701291,
+            "p99": 15.66611699927307,
+            "max_observed": 18.079299999953946
+          },
+          "release_jitter_ms": {
+            "min": 0.0974488903011661,
+            "median": 1.2103577828384005,
+            "p95": 4.098162717127707,
+            "p99": 6.528508213887105,
+            "max_observed": 14.541262691636803
+          },
+          "execution_ms": {
+            "min": 0.37737199818366207,
+            "median": 0.6549660029122606,
+            "p95": 0.9455409999645781,
+            "p99": 1.2247547023434855,
+            "max_observed": 2.7791969987447374
+          },
+          "response_ms": {
+            "min": 0.5398398898250889,
+            "median": 1.8591782318253536,
+            "p95": 4.819325156859122,
+            "p99": 7.383785884667298,
+            "max_observed": 15.085154693224467
+          },
+          "feedback_age_ms": {
+            "min": 1.3139010006852914,
+            "median": 7.497185997635825,
+            "p95": 9.716231001220876,
+            "p99": 11.902463400474513,
+            "max_observed": 14.192580001690658
+          }
+        }
+      },
+      "steps": [
+        {
+          "index": 1,
+          "run_id": "f9050854-10ce-41a7-a41a-a458c2157677",
+          "planned_duration_s": 13.65543534400097,
+          "started_s": 18259.722524767,
+          "arrived": false,
+          "start_measured_position": [
+            210.85714285714286,
+            24.725274725274723,
+            98.83516483516483
+          ],
+          "termination": "bounded_approximation_not_exact_arrival",
+          "finished_s": 18274.41867895,
+          "measured_position": [
+            262.94505494505495,
+            93.95604395604396,
+            135.95604395604394
+          ],
+          "planned_target_position": [
+            264.5078039496344,
+            100.82564174026527,
+            139.30625504639508
+          ],
+          "terminal_error_degrees": [
+            1.562749004579473,
+            6.8695977842213125,
+            3.350211090351138
+          ]
+        },
+        {
+          "index": 2,
+          "run_id": "556e2f74-66b6-4c1e-a9da-a342d68744a4",
+          "planned_duration_s": 9.379374275003583,
+          "started_s": 18275.619707753,
+          "arrived": false,
+          "start_measured_position": [
+            262.8791208791209,
+            95.14285714285715,
+            136.02197802197801
+          ],
+          "termination": "bounded_approximation_not_exact_arrival",
+          "finished_s": 18286.027139598,
+          "measured_position": [
+            216.06593406593407,
+            82.21978021978022,
+            97.31868131868131
+          ],
+          "planned_target_position": [
+            211.80625160979247,
+            86.6637120143723,
+            97.32333015830815
+          ],
+          "terminal_error_degrees": [
+            -4.259682456141604,
+            4.443931794592075,
+            0.004648839626838708
+          ]
+        }
+      ],
+      "timing_window_complete": true,
+      "final_telemetry": {
+        "position": [
+          816,
+          2859,
+          2617
+        ],
+        "raw_position": [
+          816,
+          2861,
+          2613
+        ],
+        "command": [
+          0,
+          0,
+          0
+        ],
+        "servo": null,
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 18286.622333885,
+        "acquired_at": 18286.620495471,
+        "measurement_at": 18286.610495471,
+        "age": 0.0066341940000711475,
+        "time_quality": "device_clock_estimated",
+        "sequence": 1673502,
+        "device_time_ms": 16735186,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 2656,
+        "ack_command_id": 2656,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 1,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 13.795780001586536,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        },
+        "transport": {
+          "worker_pid": 5079,
+          "worker_alive": true,
+          "rx_dropped_chunks": 0,
+          "last_rx_at": 18286.622333885
+        }
+      }
+    }
+  ],
+  "status": "completed"
+}

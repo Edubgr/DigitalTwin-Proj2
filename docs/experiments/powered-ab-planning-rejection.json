@@ -1,0 +1,52 @@
+{
+  "status": "planning_only_no_run",
+  "start_viewer_degrees": [
+    125.57142857142856,
+    135.0,
+    -1.681318681318686
+  ],
+  "start_telemetry": {
+    "raw_position": [
+      141,
+      4095,
+      2076
+    ],
+    "applied_command": [
+      0,
+      0,
+      0
+    ],
+    "valid": true,
+    "ready": true,
+    "received_at": 16755.258449389,
+    "acquired_at": 16755.257892681002,
+    "measurement_at": 16755.247892681,
+    "age": 0.009232650998455938,
+    "time_quality": "device_clock_estimated",
+    "sequence": 1520366,
+    "device_time_ms": 15203826,
+    "protocol": 2,
+    "boot_id": 1,
+    "firmware": null,
+    "last_command_id": 0,
+    "ack_command_id": 2124,
+    "error": null,
+    "device_status": 0,
+    "invalid_frames": 0,
+    "coalesced_commands": 0,
+    "proximity": {
+      "available": true,
+      "valid": true,
+      "state": "clear",
+      "distance_mm": null,
+      "latched": false,
+      "age_ms": 16.76118000067072,
+      "kind": "infrared",
+      "clear_remaining_ms": 0
+    }
+  },
+  "result": {
+    "ok": false,
+    "error": "Planning failed (error_code=99999)"
+  }
+}

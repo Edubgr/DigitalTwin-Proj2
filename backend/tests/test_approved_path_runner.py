@@ -16,13 +16,14 @@ def test_physical_runner_requires_explicit_execute_before_connecting():
 
 
 class Socket:
-    def __init__(self, failure=False):
+    def __init__(self, failure=False, incomplete=False):
         self.messages = [{"type": "welcome", "session_id": "operator"}]
         self.sent = []
         self.running = False
         self.run_id = None
         self.sequence = 0
         self.failure = failure
+        self.incomplete = incomplete
 
     async def __aenter__(self):
         return self
@@ -40,7 +41,7 @@ class Socket:
         self.sequence += 1
         trajectory = {
             "run_id": self.run_id,
-            "phase": "complete" if self.run_id else "holding",
+            "phase": ("settling" if self.incomplete else "complete") if self.run_id else "holding",
             "reference": [90] * 3,
         }
         return json.dumps(
@@ -125,7 +126,7 @@ def test_exactly_one_cycle_no_gripper_and_confirmed_stop(tmp_path, monkeypatch):
     monkeypatch.setattr(runner.websockets, "connect", lambda url: socket)
     args = arguments(tmp_path)
     bundle = json.loads(args.plan.read_text())
-    bundle["plans"][0]["points"][-1]["q"][0] += .005
+    bundle["plans"][0]["points"][-1]["q"][0] += 0.005
     args.plan.write_text(json.dumps(bundle))
     asyncio.run(runner.execute(args))
     with gzip.open(args.output, "rt") as stream:
@@ -142,7 +143,7 @@ def test_target_outside_moveit_tolerance_never_enables_run(tmp_path, monkeypatch
     monkeypatch.setattr(runner.websockets, "connect", lambda url: socket)
     args = arguments(tmp_path)
     bundle = json.loads(args.plan.read_text())
-    bundle["plans"][0]["points"][-1]["q"][0] += .02
+    bundle["plans"][0]["points"][-1]["q"][0] += 0.02
     args.plan.write_text(json.dumps(bundle))
     with pytest.raises(RuntimeError, match="not completed"):
         asyncio.run(runner.execute(args))
@@ -159,3 +160,52 @@ def test_movement_warning_stops_instead_of_advancing(tmp_path, monkeypatch):
         result = json.load(stream)
     assert result["status"] == "stopped_early" and result["stop_confirmed"]
     assert sum(message["type"] == "start_real_trajectory" for message in socket.sent) == 1
+
+
+def test_approximate_acceptance_waits_for_time_and_never_accepts_large_error():
+    assert not runner.approximate_finish_allowed(1.9, 1, [100] * 3, [95] * 3, 8)
+    assert runner.approximate_finish_allowed(2, 1, [100] * 3, [95] * 3, 8)
+    assert not runner.approximate_finish_allowed(5, 1, [100] * 3, [91] * 3, 8)
+
+
+def test_approximate_endpoints_are_explicitly_not_reported_as_exact_arrival(tmp_path, monkeypatch):
+    socket = Socket(incomplete=True)
+    monkeypatch.setattr(runner.websockets, "connect", lambda url: socket)
+    args = arguments(tmp_path)
+    args.advance_on_nominal = True
+    asyncio.run(runner.execute(args))
+    with gzip.open(args.output, "rt") as stream:
+        result = json.load(stream)
+    assert result["status"] == "completed" and result["stop_confirmed"]
+    assert all(not step["arrived"] for step in result["steps"])
+    assert all(
+        step["termination"] == "bounded_approximation_not_exact_arrival" for step in result["steps"]
+    )
+
+
+def test_powered_comparison_accepts_only_nearby_targets_with_joint_limit_margin():
+    from tools.compare_approved_path import validate_goals
+
+    model = {
+        "joints": [
+            {"min": 0, "max": 270, "zero_degrees": 135, "direction": direction}
+            for direction in (1, -1, 1)
+        ]
+    }
+    approval = {
+        "original_viewer_degrees": [[134.3, 36.8, 1.4], [79.5, 45.1, -34.5]],
+        "viewer_degrees": [[130, 33.8, 4.4], [76.5, 48.1, -37.5]],
+        "velocity_scale": 0.1,
+    }
+    validate_goals(approval, model)
+    approval["viewer_degrees"][0][0] = 134
+    with pytest.raises(ValueError, match="margin"):
+        validate_goals(approval, model)
+    approval["viewer_degrees"][0][0] = 120
+    with pytest.raises(ValueError, match="within 5"):
+        validate_goals(approval, model)
+
+
+def test_planning_failure_is_not_bypassed_and_preserves_the_reason():
+    with pytest.raises(ValueError, match="start state in collision"):
+        runner.validate_plan({"ok":False,"error":"start state in collision"}, [0]*3, {"joints":[]})

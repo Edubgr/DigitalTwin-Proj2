@@ -1,0 +1,7 @@
+{
+  "scenario": "Powered functional test, one cycle per mode; approximate endpoints explicitly accepted",
+  "initial_conditions_note": "Each mode starts from its measured pose, not an identical reset pose; not a controlled performance comparison",
+  "runs": [],
+  "status": "failed",
+  "error": "Plan was not accepted by MoveIt"
+}

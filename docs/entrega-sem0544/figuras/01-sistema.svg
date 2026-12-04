@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">System overview</title><desc id="desc">Functional data paths; labels do not imply synchronous timing or a hard real-time guarantee. Operator browser: 3D viewer / dashboard / saved Path
+Explicit RUN and manual STOP
+No physical PID in the browser Raspberry Pi host: Python API + physical PID
+HTTP / WebSocket :8000
+Local assets; SQLite writer thread ROS 2 / MoveIt: ARM64 headless container
+Local HTTP bridge :8081
+Planning is not physical actuation MuJoCo model: Optional simulation via to_thread
+Control awaits the simulation step
+Not a separate physical controller ESP32 firmware: USB-UART 115200 baud
+ADC / PWM / IR interlock
+Local command watchdog: 250 ms Physical robot: 3 modified joint servos + drivers
+Potentiometer feedback; gripper
+Digital IR presence sensor</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#45627e"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:27px;font-weight:700}.label{font-size:18px;font-weight:700}.body{font-size:16px}.edge{font-size:14px;paint-order:stroke;stroke:#f5f8fc;stroke-width:5px;stroke-linejoin:round}.note{font-size:16px;fill:#4b5869}</style>
+<rect width="1200" height="850" fill="#f5f8fc"/>
+<text x="40" y="54" class="heading">System overview</text>
+<text x="40" y="85" class="note">SEM0544 / Digital twin / Technical review draft / 2026-12-03</text>
+<path d="M360,225 L440,225" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="400.0" y="209" text-anchor="middle" class="edge">HTTP / WS</text>
+<path d="M760,225 L840,225" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="800.0" y="192" text-anchor="middle" class="edge">plan /</text>
+<text x="800.0" y="209" text-anchor="middle" class="edge">scene</text>
+<path d="M600,320 L600,450" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="600" y="377.0" text-anchor="middle" class="edge">CMD2 / FB2 / IR1</text>
+<path d="M760,545 L840,545" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="800.0" y="512" text-anchor="middle" class="edge">drive /</text>
+<text x="800.0" y="529" text-anchor="middle" class="edge">feedback</text>
+<path d="M600,320 V385 H200 V450" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="400.0" y="373" text-anchor="middle" class="edge">optional model step</text>
+<rect x="40" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="56" y="160" class="label">Operator browser</text>
+<text x="56" y="197" class="body">3D viewer / dashboard / saved Path</text>
+<text x="56" y="220" class="body">Explicit RUN and manual STOP</text>
+<text x="56" y="243" class="body">No physical PID in the browser</text>
+<rect x="440" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="456" y="160" class="label">Raspberry Pi host</text>
+<text x="456" y="197" class="body">Python API + physical PID</text>
+<text x="456" y="220" class="body">HTTP / WebSocket :8000</text>
+<text x="456" y="243" class="body">Local assets; SQLite writer thread</text>
+<rect x="840" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="856" y="160" class="label">ROS 2 / MoveIt</text>
+<text x="856" y="197" class="body">ARM64 headless container</text>
+<text x="856" y="220" class="body">Local HTTP bridge :8081</text>
+<text x="856" y="243" class="body">Planning is not physical actuation</text>
+<rect x="40" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="56" y="480" class="label">MuJoCo model</text>
+<text x="56" y="517" class="body">Optional simulation via to_thread</text>
+<text x="56" y="540" class="body">Control awaits the simulation step</text>
+<text x="56" y="563" class="body">Not a separate physical controller</text>
+<rect x="440" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="456" y="480" class="label">ESP32 firmware</text>
+<text x="456" y="517" class="body">USB-UART 115200 baud</text>
+<text x="456" y="540" class="body">ADC / PWM / IR interlock</text>
+<text x="456" y="563" class="body">Local command watchdog: 250 ms</text>
+<rect x="840" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="856" y="480" class="label">Physical robot</text>
+<text x="856" y="517" class="body">3 modified joint servos + drivers</text>
+<text x="856" y="540" class="body">Potentiometer feedback; gripper</text>
+<text x="856" y="563" class="body">Digital IR presence sensor</text>
+<text x="40" y="735" class="note">Functional data paths; labels do not imply synchronous timing or a hard real-time guarantee.</text>
+</svg>

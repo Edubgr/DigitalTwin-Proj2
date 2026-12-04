@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">Measured idle comparison - five 60 s runs per mode</title><desc id="desc">Controlled idle experiment; no demonstrated deadline advantage from concurrency.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#45627e"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:27px;font-weight:700}.label{font-size:18px;font-weight:700}.body{font-size:16px}.edge{font-size:14px;paint-order:stroke;stroke:#f5f8fc;stroke-width:5px;stroke-linejoin:round}.note{font-size:16px;fill:#4b5869}</style>
+<rect width="1200" height="850" fill="#f5f8fc"/>
+<text x="40" y="54" class="heading">Measured idle comparison - five 60 s runs per mode</text>
+<text x="40" y="85" class="note">SEM0544 / Digital twin / Technical review draft / 2026-12-03</text>
+<text x="60" y="150" class="heading">Deadline misses (%)</text>
+<text x="60" y="219" class="label">Sequential</text>
+<rect x="240" y="195" width="434.0" height="36" rx="3" fill="#2264a1"/>
+<text x="689.0" y="220" class="label">1.240</text>
+<text x="60" y="284" class="label">Concurrent</text>
+<rect x="240" y="260" width="435.16666666666663" height="36" rx="3" fill="#c16b22"/>
+<text x="690.1666666666666" y="285" class="label">1.243</text>
+<text x="60" y="355" class="note">Fraction of 30,000 completed cycles per mode; linear scale from zero.</text>
+<text x="60" y="430" class="heading">Release jitter p99 (ms)</text>
+<text x="60" y="499" class="label">Sequential</text>
+<rect x="240" y="475" width="474.07243859845494" height="36" rx="3" fill="#2264a1"/>
+<text x="729.0724385984549" y="500" class="label">10.836</text>
+<text x="60" y="564" class="label">Concurrent</text>
+<rect x="240" y="540" width="516.7871544152792" height="36" rx="3" fill="#c16b22"/>
+<text x="771.7871544152792" y="565" class="label">11.812</text>
+<text x="60" y="635" class="note">Pooled raw-cycle percentile; linear scale from zero.</text>
+<text x="60" y="735" class="note">No demonstrated deadline advantage. CPU: 8.51% vs 38.06% of one core; PSS: 82.99 vs 98.36 MiB. Resource summaries use</text>
+<text x="60" y="759" class="note">run-level medians, not pooled cycle percentiles.</text>
+</svg>

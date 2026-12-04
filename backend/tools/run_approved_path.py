@@ -10,12 +10,62 @@ import gzip
 import json
 import math
 import time
+import urllib.request
 from pathlib import Path
 
 import websockets
 
 # Matches JointConstraint tolerance in moveit_bridge/bridge_node.py.
-MOVEIT_GOAL_TOLERANCE_RAD = .01
+MOVEIT_GOAL_TOLERANCE_RAD = 0.01
+
+
+def validate_plan(plan, degrees, model):
+    if not plan.get("ok") or not plan.get("points"):
+        raise ValueError("Plan was not accepted by MoveIt: " + str(plan.get("error", "No valid trajectory returned")))
+    end = plan["points"][-1]["q"]
+    if any(
+        abs(q - math.radians(v)) > MOVEIT_GOAL_TOLERANCE_RAD + 1e-6
+        for q, v in zip(end, degrees, strict=True)
+    ):
+        raise ValueError("Plan target differs from the operator's approved position")
+    for q, joint in zip(end, model["joints"], strict=True):
+        position = joint["zero_degrees"] + joint["direction"] * math.degrees(q)
+        if not joint["min"] <= position <= joint["max"]:
+            raise ValueError("Approved target outside configured joint limits")
+
+
+def plan_from_feedback(url, current, degrees, model, scale):
+    base = url.replace("ws://", "http://").replace("wss://", "https://").removesuffix("/ws")
+    limits = [
+        sorted(
+            math.radians((j[edge] - j["zero_degrees"]) * j["direction"]) for edge in ("min", "max")
+        )
+        for j in model["joints"]
+    ]
+    payload = {
+        "start": current,
+        "goal": {"type": "joint", "q": [math.radians(v) for v in degrees]},
+        "limits": limits,
+        "velocity_scale": scale,
+        "acceleration_scale": scale,
+        "model_id": model["fingerprint"],
+    }
+    request = urllib.request.Request(
+        base + "/api/moveit/plan",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(request, timeout=40) as response:
+        plan = json.load(response)
+    validate_plan(plan, degrees, model)
+    return plan
+
+
+def approximate_finish_allowed(elapsed, duration, target, measured, tolerance):
+    return (
+        elapsed >= duration + 1
+        and max(abs(a - b) for a, b in zip(target, measured, strict=True)) <= tolerance
+    )
 
 
 async def execute(args):
@@ -24,6 +74,10 @@ async def execute(args):
     bundle = json.loads(args.plan.read_text())
     model = bundle["model"]
     plans = bundle["plans"]
+    approximate = getattr(args, "advance_on_nominal", False)
+    tolerance = getattr(args, "approximate_arrival_degrees", 8.0)
+    if not 0 < tolerance <= 8:
+        raise ValueError("Approximate arrival tolerance must be in (0, 8] degrees")
     if len(plans) != 2 or bundle["velocity_scale"] > 0.1:
         raise ValueError(
             "This approved test requires exactly two plans at no more than 10% velocity"
@@ -41,6 +95,8 @@ async def execute(args):
         "steps": [],
         "samples": [],
         "stop_confirmed": False,
+        "advance_on_nominal": approximate,
+        "approximate_arrival_degrees": tolerance if approximate else None,
     }
     started = time.perf_counter()
     attempted_run = False
@@ -136,15 +192,7 @@ async def execute(args):
                     "Physical pose changed more than 3 degrees since planning; replan before RUN"
                 )
             for plan, degrees in zip(plans, bundle["viewer_degrees"], strict=True):
-                if not plan.get("ok") or not plan.get("points"):
-                    raise ValueError("Plan was not accepted by MoveIt")
-                end = plan["points"][-1]["q"]
-                if any(abs(q - math.radians(v)) > MOVEIT_GOAL_TOLERANCE_RAD + 1e-6 for q, v in zip(end, degrees, strict=True)):
-                    raise ValueError("Plan target differs from the operator's approved position")
-                for q, joint in zip(end, model["joints"], strict=True):
-                    position = joint["zero_degrees"] + joint["direction"] * math.degrees(q)
-                    if not joint["min"] <= position <= joint["max"]:
-                        raise ValueError("Approved target outside configured joint limits")
+                validate_plan(plan, degrees, model)
             attempted_run = True
             await request(
                 {"type": "start_execution", "mode": "real", "hold_current": True}, "arming", 4
@@ -153,6 +201,15 @@ async def execute(args):
             for index, plan in enumerate(plans, 1):
                 while state["feedback"]["execution"].get("proximity_paused"):
                     await wait_frame()
+                if getattr(args, "replan_from_feedback", False):
+                    plan = await asyncio.to_thread(
+                        plan_from_feedback,
+                        args.url,
+                        state["feedback"]["joint_position"],
+                        bundle["viewer_degrees"][index - 1],
+                        model,
+                        bundle["velocity_scale"],
+                    )
                 key = f"approved-step-{index}"
                 payload = {
                     "type": "start_real_trajectory",
@@ -176,6 +233,8 @@ async def execute(args):
                     "planned_duration_s": plan["points"][-1]["t"],
                     "started_s": time.perf_counter(),
                     "arrived": False,
+                    "plan": plan,
+                    "start_measured_position": state["feedback"]["position"],
                 }
                 result["steps"].append(step)
                 print(f"STEP {index}: physical trajectory accepted", flush=True)
@@ -191,7 +250,7 @@ async def execute(args):
                     previous = now
                     if not feedback["telemetry"]["valid"] or not execution["real_running"]:
                         raise RuntimeError("Physical RUN or valid feedback was lost")
-                    if active_elapsed > step["planned_duration_s"] + 10:
+                    if active_elapsed > step["planned_duration_s"] + (3 if approximate else 10):
                         raise TimeoutError(
                             "Physical arrival not confirmed; STOP instead of advancing"
                         )
@@ -229,6 +288,38 @@ async def execute(args):
                         )
                         print(f"STEP {index}: measured arrival confirmed", flush=True)
                         break
+                    target = [
+                        j["zero_degrees"] + j["direction"] * math.degrees(q)
+                        for j, q in zip(model["joints"], plan["points"][-1]["q"], strict=True)
+                    ]
+                    if (
+                        approximate
+                        and not execution.get("proximity_paused")
+                        and approximate_finish_allowed(
+                            active_elapsed,
+                            step["planned_duration_s"],
+                            target,
+                            feedback["position"],
+                            tolerance,
+                        )
+                    ):
+                        step.update(
+                            {
+                                "arrived": False,
+                                "termination": "bounded_approximation_not_exact_arrival",
+                                "finished_s": now,
+                                "measured_position": feedback["position"],
+                                "planned_target_position": target,
+                                "terminal_error_degrees": [
+                                    a - b for a, b in zip(target, feedback["position"], strict=True)
+                                ],
+                            }
+                        )
+                        print(
+                            f"STEP {index}: approximate endpoint accepted; exact arrival NOT confirmed",
+                            flush=True,
+                        )
+                        break
                 if index < len(plans):
                     await asyncio.sleep(1)
             result["status"] = "completed"
@@ -263,10 +354,11 @@ async def execute(args):
             result["elapsed_s"] = time.perf_counter() - started
             with gzip.open(args.output, "wt", encoding="utf-8") as out:
                 json.dump(result, out)
-    print(
-        json.dumps({key: value for key, value in result.items() if key != "samples"}, indent=2),
-        flush=True,
-    )
+    printable = {key: value for key, value in result.items() if key != "samples"}
+    printable["steps"] = [
+        {key: value for key, value in step.items() if key != "plan"} for step in result["steps"]
+    ]
+    print(json.dumps(printable, indent=2), flush=True)
     if result["status"] != "completed" or not result["stop_confirmed"]:
         raise RuntimeError("Path was not completed with confirmed STOP; inspect result")
 
@@ -278,4 +370,11 @@ if __name__ == "__main__":
     parser.add_argument("--url", default="ws://127.0.0.1:8000/ws")
     parser.add_argument("--architecture", default="current_asyncio_backend")
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument(
+        "--advance-on-nominal",
+        action="store_true",
+        help="Accept a bounded approximate endpoint, never mark it as exact arrival",
+    )
+    parser.add_argument("--approximate-arrival-degrees", type=float, default=8)
+    parser.add_argument("--replan-from-feedback", action="store_true")
     asyncio.run(execute(parser.parse_args()))

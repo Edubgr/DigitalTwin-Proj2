@@ -288,14 +288,14 @@ ou senhas no Git; este documento aponta para os artefatos finais reais.
 | Etapa | Entrega | Estado |
 |---|---|---|
 | P0 — Planejamento | Este registro, pendências, arquitetura e metodologia iniciais | Concluído como proposta, não implementação |
-| P1 — Inventário | Modelo da Pi, SO, atuadores, sensor e montagem confirmados | Pi 4 (~1 GB), Debian ARM64, servos modificados e IR GPIO14 identificados; diagrama final pendente |
+| P1 — Inventário | Modelo da Pi, SO, atuadores, sensor e montagem confirmados | Pi 4 (~1 GB), Debian ARM64, servos modificados e IR GPIO14 identificados; esquema funcional documentado, potência/modelos de drivers pendentes |
 | P2 — Portabilidade | Dependências ARM64, recursos web offline, backend e serial na Pi | Implantado: MuJoCo, MoveIt headless, recursos offline e serial; ver diário |
 | P3 — Implantação | AP, DHCP/IP, serviço automático, permissões e ensaios de rede/reboot | Serviços ativos; AP testado, persistência/recuperação do hotspot ainda pendentes |
 | P4 — Sensor | Elétrica, aquisição não bloqueante, inibição, protocolo e ensaios locais | IR integrado; pausa/retomada 2 s e correção de Path instaladas; reteste físico do Path repetido e caracterização pendentes |
-| P5 — Referência A | Superloop funcional com escopo delimitado e instrumentação | Implementado/selectável; SIL e validação passiva na Pi concluídos; ensaio físico supervisionado pendente |
-| P6 — Versão B | Processos/IPC, estratégia soft real-time e diagramas reais | Variante de transporte em processo implementada, SIL e validação passiva na Pi; controle/API/registro não isolados conforme proposta inicial |
+| P5 — Referência A | Superloop funcional com escopo delimitado e instrumentação | Implementado; SIL, bancada e um ciclo físico aproximado concluídos; precisão/estabilização pendentes |
+| P6 — Versão B | Processos/IPC, estratégia soft real-time e diagramas reais | Variante de transporte em processo implementada; SIL, bancada e um ciclo físico aproximado concluídos; controle/API/registro não isolados conforme proposta inicial |
 | P7 — Comparação | Ensaios reproduzíveis, CSV/logs, tabelas, gráficos e discussão | A/B em repouso concluída: 5×60 s/modo, dados e gráficos; carga equivalente/Path/obstáculo físicos pendentes |
-| P8 — Entrega | Diagrama final, relatório, slides, código reproduzível e roteiro ao vivo | Pendente |
+| P8 — Entrega | Diagrama final, relatório, slides, código reproduzível e roteiro ao vivo | Pacote técnico em docs/entrega-sem0544: relatório-base, 8 SVGs/Mermaid, tabelas, anexo HTML/PDF e roteiros; revisão acadêmica, potência real e ensaios finais pendentes |
 
 ## 9. Correspondência com a rubrica
 
@@ -1420,6 +1420,122 @@ documentada; não atende sozinho à meta de operação totalmente autônoma.
   dados de experimentos/relatório e parser legado do backend (fora do escopo ESP).
 - Alteração somente em fontes/compilações. Não realizado upload da aplicação,
   restart da ESP32, comando RUN nem movimento; firmware instalado não foi alterado.
+
+### 03/12/2026 — Novo ensaio físico A/B solicitado; bloqueio no pré-check
+
+- Usuário autorizou repetir Path nas duas arquiteturas e ampliar moderadamente
+  perto das posições fornecidas, aceitando chegada aproximada. Propostos alvos
+  do visualizador [130°,33,8°,4,4°] e [76,5°,48,1°,−37,5°], mantendo 10% de
+  velocidade e maior margem da base em relação ao limite. Alvos ainda não executados.
+- Pré-check somente leitura encontrou segundo canal ADC saturado em 4095.
+  Confirmado em 20 consultas (~2 s): bruto e filtrado sempre 4095; base 134–142,
+  terceira junta 2073–2083. Todas com PWM zero e RUN falso. Evidência em
+  `docs/experiments/powered-ab-preflight-feedback.json`.
+- O extremo ADC pode ser posição real no fim do curso ou problema de medição;
+  software sozinho não distingue. Não tratar como pequeno erro terminal nem
+  iniciar movimento ampliado antes de confirmar fisicamente a posição do ombro
+  e a confiabilidade do feedback. Sem alterar PID/limites ou contornar proteção.
+- Nenhum RUN, alvo ou troca de arquitetura enviado nesta solicitação até este
+  ponto. Solicitada confirmação visual do operador antes de continuar.
+
+### 03/12/2026 — Confirmação de fim de curso; A/B físico bloqueado por colisão inicial
+
+- Usuário confirmou ombro no limite real. Preparado executor para um ciclo por
+  arquitetura com os alvos próximos já anunciados, 10% de velocidade, sem garra.
+  Modificações limitadas a ≤5° das posições originais e margem de 5° dos limites
+  configurados para os novos alvos; sem aumentar excursão da base rumo ao batente.
+- Aceitação aproximada explicitamente autorizada pelo usuário: após duração
+  nominal + 1 s, avançar somente com erro terminal ≤8° em cada junta, sem marcar
+  chegada exata. Após nominal +3 s sem atender, STOP. Watchdog, intertravamento,
+  tracking máximo 10° por 0,5 s e advertências de motor seguem respeitados.
+  PIDs/limites/firmware inalterados. Replanejamento de cada passo parte da medição.
+- Criado `backend/tools/compare_approved_path.py`, com flags de autorização e
+  exclusividade, backend por modo e STOP antes da troca. Alvos aprovados em
+  `docs/experiments/powered-ab-approved-poses.json`. Ensaios seriam funcionais:
+  poses iniciais medidas não idênticas, sem inferência forte de desempenho A/B.
+- Pré-check no modo sequencial falhou antes de habilitar RUN. MoveIt retornou
+  Planning failed (error_code=99999). Diagnóstico apenas de planejamento no
+  serviço restaurado repetiu a rejeição, pose inicial aproximada do visualizador
+  [125,57°,135°,−1,68°]. Nenhum movimento ou RUN enviado nesta tentativa.
+- Logs ROS confirmaram contato no modelo entre base_link e link2_1, start state
+  in collision e impossibilidade de inicializar a árvore de planejamento.
+  Isso é evidência de colisão modelada, não confirmação visual de contato real.
+  Não foram desativadas verificações nem inventada pose inicial para contorná-la.
+- Unidade transitória encerrou; serviço padrão restaurado com FB2 válido,
+  IR livre, RUN falso e PWM [0,0,0]. Concorrente não iniciado após o bloqueio.
+- Evidências: `powered-ab-aborted-comparison.json`,
+  `powered-ab-aborted-sequential-manifest.json`,
+  `powered-ab-aborted-sequential-backend.log`, `powered-ab-planning-rejection.json`,
+  `powered-ab-moveit-diagnostic.log` e `powered-ab-restored-health.json` em
+  `docs/experiments/`. Pré-check e estado do usuário preservados no histórico.
+- Próxima ação requer operador: reposicionar fora da região de colisão com os
+  motores desenergizados e braço apoiado, sem forçar engrenagens; ou inspecionar
+  modelo/calibração caso o contato modelado não corresponda à geometria real.
+  Não declarar ciclo físico A/B concluído nem usar o aborto como medição de movimento.
+
+### 03/12/2026 — Novo posicionamento: Path físico concluído por aproximação nos dois modos
+
+- Usuário informou reposicionamento e pediu nova tentativa. Pré-check: FB2 válido,
+  IR livre, PWM zero e sem operador/RUN ativo. Nova pose permitiu planejamento;
+  mantidas checagens MoveIt, sem contornar a colisão inicial anterior.
+- Executada unidade transitória com um ciclo sequencial e um concorrente, alvos
+  [130°,33,8°,4,4°] → [76,5°,48,1°,−37,5°], 10% velocidade/aceleração, sem garra.
+  STOP confirmado antes da troca e no final. Firmware e parâmetros PID inalterados.
+- Os quatro passos terminaram pelo critério autorizado ≤8° por junta, após duração
+  nominal +1 s; nenhum teve chegada exata/estabilizada confirmada pelo backend.
+  Sequência completada por aproximação não equivale a validação da precisão.
+- Sequencial: 24,147 s/474 mensagens de feedback; erros terminais por junta:
+  passo 1 [4,499°,1,628°,3,305°], passo 2 [0,736°,7,769°,−0,692°].
+- Concorrente: 26,731 s/516 mensagens; passo 1 [1,563°,6,870°,3,350°],
+  passo 2 [−4,260°,4,444°,0,005°]. Valores relativos ao plano e ao ADC/perfil,
+  não aferição externa calibrada. Nenhuma ocorrência de pausa por presença.
+- Janelas temporais completas: sequencial 2377 ciclos/3 misses, concorrente
+  2631/2 misses; p99 jitter 6,775/6,529 ms. Um ciclo por modo, poses iniciais e
+  planos de aproximação diferentes: não usar esses tempos como ranking A/B.
+- Observação a investigar antes de novos ensaios: ombro estimado em 79,45° ao
+  final sequencial e 24,73° no início concorrente, entre STOP e troca de processo.
+  Causa não confirmada. PWM zero não prova sustentação mecânica; avaliar carga,
+  retenção/freio e feedback. Pico PWM ombro concorrente 255, sem alterar limites.
+- Dados/planos/logs em `docs/experiments/powered-ab-two-poses-2026-12-03.zip`
+  (666060 bytes; SHA-256 0e73727212f5664355ec6c95ec7acf1fdd6c2e5aea17e60c65c4247109facb9b),
+  resumos `powered-ab-two-poses-summary.json`/`powered-ab-two-poses-analysis.json`.
+  Relato completo em `docs/powered-path-results.md`.
+- Serviço padrão restaurado: current_asyncio_backend, telemetria válida, IR livre,
+  RUN falso/PWM [0,0,0], conforme `powered-ab-retry-restored-health.json`.
+  Ainda pendem ensaios físicos de sensor/retomada, Path infinito no navegador,
+  precisão, sustentação mecânica e comparação repetida com condições iniciais iguais.
+
+### 03/12/2026 — Queda sem torque aceita; pacote documental para revisão
+
+- Usuário esclareceu que o braço pequeno cai quando perde torque e aceitou esse
+  comportamento com a área livre. Isso contextualiza a mudança do ombro entre
+  ensaios; não é evidência de falha de comunicação. Mantido STOP com PWM zero,
+  sem sustentação automática. Documentação distingue inibição elétrica de
+  imobilização mecânica, sem alegar segurança universal/certificada.
+- A pedido do usuário, criado `docs/entrega-sem0544/`: relatório-base seguindo
+  os 13 itens, tabelas de hardware/pinagem/tarefas/prazos/prioridades/filas,
+  roteiro de 13 slides e checklist de demonstração e ensaios pendentes.
+- Gerados oito SVGs offline: sistema, A, B, malha física, estados IR, sequência
+  IR, interfaces elétricas funcionais e resultados medidos. Mermaid e SVG usam
+  a mesma definição. Esquema de potência final não inventado: drivers/fontes e
+  proteções reais ainda exigem identificação e conferência da montagem.
+- `gerar_anexos.py` lê exclusivamente artefatos locais, registra hashes em
+  `evidencias.json` e gera anexo HTML em inglês (`lang=en`), exportado para PDF
+  pelo Chrome local via Playwright. Não depende de CDN nem acessa o robô.
+- Relatório explicita o escopo real: B isola transporte serial, não PID/API;
+  A serializa o caminho aquisição/controle/envio, não o sistema inteiro; SQLite
+  escreve em thread do pai em ambos. Sem prioridade RT/afinidade garantida.
+- Preservada a conclusão negativa do A/B em repouso; ensaio físico tratado como
+  funcional, aproximado e com inícios diferentes. Não declarar nova precisão,
+  latência sensor→inibição ou validação física de pausa que não foram medidas.
+- PDF gerado com todas as imagens locais carregadas. Links Markdown internos,
+  XML dos oito SVGs e tamanhos/SHA-256 dos artefatos de evidência verificados.
+- Nenhuma operação remota, RUN, reinício de serviço ou gravação de firmware foi
+  realizada nesta tarefa documental. Nenhum novo total de testes do controle
+  é alegado; alterações deste pacote são documentação/geração offline.
+- Faltam identificação acadêmica, conferência da rubrica, especificações elétricas,
+  validação sensor/falhas/boot e revisão/congelamento final do repositório. Roteiro
+  não equivale a slides finais ensaiados nem a apresentação já validada.
 
 ### Modelo para as próximas entradas
 

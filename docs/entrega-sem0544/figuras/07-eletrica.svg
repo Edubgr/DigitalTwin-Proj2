@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">Functional electrical interfaces - verify actual power wiring</title><desc id="desc">Interface map only, NOT a validated wiring schematic. Potentiometer feedback is listed at ESP32; power wiring is intentionally unspecified. Raspberry Pi: USB data to CP2102 / ESP32
+Host power rating: confirm
+Do not infer motor power from USB ESP32 logic: IN1: 23,19,25 / IN2: 22,18,26
+EN: 17,16,27 / POT: 32,35,34
+Logic and ADC limits must be respected 3 drivers + modified motors: IN1 / IN2 / EN per joint
+Driver models and ratings: confirm
+Motor power and protections: confirm Flying Fish digital IR: Reported supply: ESP32 3V3 / GND
+OUT -&gt; GPIO14; LOW = presence
+No distance output Gripper servo: Signal GPIO21; 50 Hz
+Supply voltage/current: confirm
+Configured pulses: 500-2500 us POWER / GROUND: UNCONFIRMED: Inspect real supplies, fuse and wiring
+Verify signal ground / isolation scheme
+Never apply unknown voltage to ADC</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#45627e"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:27px;font-weight:700}.label{font-size:18px;font-weight:700}.body{font-size:16px}.edge{font-size:14px;paint-order:stroke;stroke:#f5f8fc;stroke-width:5px;stroke-linejoin:round}.note{font-size:16px;fill:#4b5869}</style>
+<rect width="1200" height="850" fill="#f5f8fc"/>
+<text x="40" y="54" class="heading">Functional electrical interfaces - verify actual power wiring</text>
+<text x="40" y="85" class="note">SEM0544 / Digital twin / Technical review draft / 2026-12-03</text>
+<path d="M360,225 L440,225" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="400.0" y="209" text-anchor="middle" class="edge">USB-UART</text>
+<path d="M760,225 L840,225" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="800.0" y="192" text-anchor="middle" class="edge">direction /</text>
+<text x="800.0" y="209" text-anchor="middle" class="edge">PWM</text>
+<path d="M200,640 V385 H600 V130" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="400.0" y="373" text-anchor="middle" class="edge">OUT / 3V3 / GND</text>
+<path d="M600,320 L600,450" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="600" y="377.0" text-anchor="middle" class="edge">servo signal</text>
+<rect x="40" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="56" y="160" class="label">Raspberry Pi</text>
+<text x="56" y="197" class="body">USB data to CP2102 / ESP32</text>
+<text x="56" y="220" class="body">Host power rating: confirm</text>
+<text x="56" y="243" class="body">Do not infer motor power from USB</text>
+<rect x="440" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="456" y="160" class="label">ESP32 logic</text>
+<text x="456" y="197" class="body">IN1: 23,19,25 / IN2: 22,18,26</text>
+<text x="456" y="220" class="body">EN: 17,16,27 / POT: 32,35,34</text>
+<text x="456" y="243" class="body">Logic and ADC limits must be</text>
+<text x="456" y="266" class="body">respected</text>
+<rect x="840" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="856" y="160" class="label">3 drivers + modified motors</text>
+<text x="856" y="197" class="body">IN1 / IN2 / EN per joint</text>
+<text x="856" y="220" class="body">Driver models and ratings: confirm</text>
+<text x="856" y="243" class="body">Motor power and protections: confirm</text>
+<rect x="40" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="56" y="480" class="label">Flying Fish digital IR</text>
+<text x="56" y="517" class="body">Reported supply: ESP32 3V3 / GND</text>
+<text x="56" y="540" class="body">OUT -&gt; GPIO14; LOW = presence</text>
+<text x="56" y="563" class="body">No distance output</text>
+<rect x="440" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="456" y="480" class="label">Gripper servo</text>
+<text x="456" y="517" class="body">Signal GPIO21; 50 Hz</text>
+<text x="456" y="540" class="body">Supply voltage/current: confirm</text>
+<text x="456" y="563" class="body">Configured pulses: 500-2500 us</text>
+<rect x="840" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="856" y="480" class="label">POWER / GROUND: UNCONFIRMED</text>
+<text x="856" y="517" class="body">Inspect real supplies, fuse and</text>
+<text x="856" y="540" class="body">wiring</text>
+<text x="856" y="563" class="body">Verify signal ground / isolation</text>
+<text x="856" y="586" class="body">scheme</text>
+<text x="856" y="609" class="body">Never apply unknown voltage to ADC</text>
+<text x="40" y="735" class="note">Interface map only, NOT a validated wiring schematic. Potentiometer feedback is listed at ESP32; power wiring is</text>
+<text x="40" y="759" class="note">intentionally unspecified.</text>
+</svg>

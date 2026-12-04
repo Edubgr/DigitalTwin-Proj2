@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">IR pause and rearm state machine</title><desc id="desc">STOP/fault cancellation applies from every active or paused state. Renewed presence returns qualification/rearm to pause. STOPPED / DISARMED: RUN initially explicit
+No old command replay
+Fresh valid state required RUNNING: Authorized active Path
+Normal reference and PID updates
+New presence triggers inhibition PRESENCE PAUSE: Local PWM zero; Path paused
+Preserve valid execution context
+No qualification while IR is LOW CANCELLED: Manual STOP / stale or invalid data
+Communication fault / observed reboot
+No automatic restart on recovery REARM / ACK WAIT: Same authorized execution only
+Host validates fresh handshake
+Resume reference after confirmation CLEAR QUALIFICATION: IR HIGH for 2000 continuous ms
+New LOW resets countdown
+No blocking delay(2000)</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#45627e"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:27px;font-weight:700}.label{font-size:18px;font-weight:700}.body{font-size:16px}.edge{font-size:14px;paint-order:stroke;stroke:#f5f8fc;stroke-width:5px;stroke-linejoin:round}.note{font-size:16px;fill:#4b5869}</style>
+<rect width="1200" height="850" fill="#f5f8fc"/>
+<text x="40" y="54" class="heading">IR pause and rearm state machine</text>
+<text x="40" y="85" class="note">SEM0544 / Digital twin / Technical review draft / 2026-12-03</text>
+<path d="M360,225 L440,225" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="400.0" y="192" text-anchor="middle" class="edge">RUN +</text>
+<text x="400.0" y="209" text-anchor="middle" class="edge">handshake</text>
+<path d="M760,225 L840,225" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="800.0" y="209" text-anchor="middle" class="edge">presence</text>
+<path d="M1000,320 L1000,450" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1000" y="377.0" text-anchor="middle" class="edge">IR HIGH</text>
+<path d="M840,545 L760,545" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="800.0" y="529" text-anchor="middle" class="edge">2 s clear</text>
+<path d="M600,450 L600,320" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="600" y="377.0" text-anchor="middle" class="edge">valid ACK</text>
+<path d="M600,320 V385 H200 V450" fill="none" stroke="#45627e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="400.0" y="373" text-anchor="middle" class="edge">STOP / fault</text>
+<rect x="40" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="56" y="160" class="label">STOPPED / DISARMED</text>
+<text x="56" y="197" class="body">RUN initially explicit</text>
+<text x="56" y="220" class="body">No old command replay</text>
+<text x="56" y="243" class="body">Fresh valid state required</text>
+<rect x="440" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="456" y="160" class="label">RUNNING</text>
+<text x="456" y="197" class="body">Authorized active Path</text>
+<text x="456" y="220" class="body">Normal reference and PID updates</text>
+<text x="456" y="243" class="body">New presence triggers inhibition</text>
+<rect x="840" y="130" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="856" y="160" class="label">PRESENCE PAUSE</text>
+<text x="856" y="197" class="body">Local PWM zero; Path paused</text>
+<text x="856" y="220" class="body">Preserve valid execution context</text>
+<text x="856" y="243" class="body">No qualification while IR is LOW</text>
+<rect x="40" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="56" y="480" class="label">CANCELLED</text>
+<text x="56" y="517" class="body">Manual STOP / stale or invalid data</text>
+<text x="56" y="540" class="body">Communication fault / observed</text>
+<text x="56" y="563" class="body">reboot</text>
+<text x="56" y="586" class="body">No automatic restart on recovery</text>
+<rect x="440" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="456" y="480" class="label">REARM / ACK WAIT</text>
+<text x="456" y="517" class="body">Same authorized execution only</text>
+<text x="456" y="540" class="body">Host validates fresh handshake</text>
+<text x="456" y="563" class="body">Resume reference after confirmation</text>
+<rect x="840" y="450" width="320" height="190" rx="12" fill="white" stroke="#7e9bb8" stroke-width="2"/>
+<text x="856" y="480" class="label">CLEAR QUALIFICATION</text>
+<text x="856" y="517" class="body">IR HIGH for 2000 continuous ms</text>
+<text x="856" y="540" class="body">New LOW resets countdown</text>
+<text x="856" y="563" class="body">No blocking delay(2000)</text>
+<text x="40" y="735" class="note">STOP/fault cancellation applies from every active or paused state. Renewed presence returns qualification/rearm to pause.</text>
+</svg>

@@ -1,0 +1,151 @@
+{
+  "scenario": "One powered functional cycle per architecture, same two approved goals; approximate endpoint acceptance <=8 degrees; initial poses differ",
+  "architectures": [
+    {
+      "architecture": "sequential",
+      "status": "completed",
+      "elapsed_test_s": 24.14667360599924,
+      "stop_confirmed": true,
+      "initial_viewer_degrees": [
+        125.70329670329669,
+        11.835164835164832,
+        -57.65934065934068
+      ],
+      "feedback_samples": 474,
+      "steps": [
+        {
+          "index": 1,
+          "arrived_exactly": false,
+          "termination": "bounded_approximation_not_exact_arrival",
+          "planned_duration_s": 11.249655322008566,
+          "elapsed_step_s": 12.260284109001077,
+          "terminal_error_degrees": [
+            4.499157086841365,
+            1.6275442178967268,
+            3.305273832501996
+          ],
+          "max_abs_terminal_error_degrees": 4.499157086841365,
+          "terminal_viewer_degrees": [
+            125.96703296703299,
+            35.901098901098905,
+            0.6263736263736348
+          ]
+        },
+        {
+          "index": 2,
+          "arrived_exactly": false,
+          "termination": "bounded_approximation_not_exact_arrival",
+          "planned_duration_s": 9.002358861007835,
+          "elapsed_step_s": 10.170718067001872,
+          "terminal_error_degrees": [
+            0.7356215833770818,
+            7.768519977186372,
+            -0.6916263764681645
+          ],
+          "max_abs_terminal_error_degrees": 7.768519977186372,
+          "terminal_viewer_degrees": [
+            76.31868131868131,
+            55.54945054945054,
+            -36.4945054945055
+          ]
+        }
+      ],
+      "motion_range_servo_degrees": [
+        [
+          210.72527472527472,
+          261.75824175824175
+        ],
+        [
+          78.39560439560441,
+          123.82417582417582
+        ],
+        [
+          77.14285714285714,
+          135.95604395604394
+        ]
+      ],
+      "pwm_peak_absolute": [
+        115,
+        156,
+        135
+      ],
+      "presence_pause_samples": 0,
+      "timing_cycles": 2377,
+      "deadline_misses": 3,
+      "timing_window_complete": true
+    },
+    {
+      "architecture": "concurrent",
+      "status": "completed",
+      "elapsed_test_s": 26.730606134999107,
+      "stop_confirmed": true,
+      "initial_viewer_degrees": [
+        75.85714285714286,
+        110.34065934065934,
+        -36.032967032967036
+      ],
+      "feedback_samples": 516,
+      "steps": [
+        {
+          "index": 1,
+          "arrived_exactly": false,
+          "termination": "bounded_approximation_not_exact_arrival",
+          "planned_duration_s": 13.65543534400097,
+          "elapsed_step_s": 14.696154183002363,
+          "terminal_error_degrees": [
+            1.562749004579473,
+            6.8695977842213125,
+            3.350211090351138
+          ],
+          "max_abs_terminal_error_degrees": 6.8695977842213125,
+          "terminal_viewer_degrees": [
+            127.94505494505495,
+            41.043956043956044,
+            0.956043956043942
+          ]
+        },
+        {
+          "index": 2,
+          "arrived_exactly": false,
+          "termination": "bounded_approximation_not_exact_arrival",
+          "planned_duration_s": 9.379374275003583,
+          "elapsed_step_s": 10.407431845000247,
+          "terminal_error_degrees": [
+            -4.259682456141604,
+            4.443931794592075,
+            0.004648839626838708
+          ],
+          "max_abs_terminal_error_degrees": 4.443931794592075,
+          "terminal_viewer_degrees": [
+            81.06593406593407,
+            52.78021978021978,
+            -37.681318681318686
+          ]
+        }
+      ],
+      "motion_range_servo_degrees": [
+        [
+          210.5934065934066,
+          263.27472527472526
+        ],
+        [
+          23.86813186813187,
+          95.14285714285715
+        ],
+        [
+          96.98901098901099,
+          136.48351648351647
+        ]
+      ],
+      "pwm_peak_absolute": [
+        124,
+        255,
+        131
+      ],
+      "presence_pause_samples": 0,
+      "timing_cycles": 2631,
+      "deadline_misses": 2,
+      "timing_window_complete": true
+    }
+  ]
+}
