@@ -1400,6 +1400,27 @@ documentada; não atende sozinho à meta de operação totalmente autônoma.
 - O checkpoint não altera o estado de validação: Path físico incompleto e ensaios
   com movimento nas duas arquiteturas ainda pendentes.
 
+### 03/12/2026 — Remoção do ultrassom dos fontes da ESP32
+
+- A pedido do usuário, removidos de `espcontrol.ino` os modos/flags de ultrassom,
+  TRIG/ECHO, ISR, temporização de pulsos, contadores diagnósticos e emissão PROX1/
+  PROXD1. Firmware de presença agora contém apenas IR digital GPIO14.
+- Removidos cálculo de distância e histerese ultrassônica de `proximity_guard.h`,
+  ambientes PlatformIO ultrassônicos e sketch de bancada HC-SR04. Testes do guard
+  agora cobrem somente IR; bancada IR não configura mais o antigo GPIO13.
+- Preservados comportamento IR, espera de 2 s contínuos livre, latch/REARM,
+  watchdog/STOP, garra e formatos FB2/IR1. O campo -1 em IR1 permanece apenas
+  como parte do protocolo digital existente, sem medição/cálculo de distância.
+  Ambiente padrão sem sensor e ambiente esp32dev_infrared habilitado mantidos.
+- Compilação passou nos três ambientes restantes: esp32dev, esp32dev_ir_bench
+  e esp32dev_infrared. Asserções C++ IR executadas com g++ no Raspberry passaram,
+  sem abrir serial, parar serviço ou gravar placa. Suíte backend: 298 testes
+  passaram (dois avisos de depreciação).
+- Documentação ativa ajustada; notas HC-SR04 marcadas como histórico. Preservados
+  dados de experimentos/relatório e parser legado do backend (fora do escopo ESP).
+- Alteração somente em fontes/compilações. Não realizado upload da aplicação,
+  restart da ESP32, comando RUN nem movimento; firmware instalado não foi alterado.
+
 ### Modelo para as próximas entradas
 
 ```text

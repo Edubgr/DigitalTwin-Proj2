@@ -1,4 +1,9 @@
-# HC-SR04 — firmware preparation (not yet deployed)
+# HC-SR04 — historical experiment only
+
+The robot now uses the digital infrared sensor. The HC-SR04 implementation,
+diagnostic/bench firmware and associated build environments have been removed
+from the current ESP32 sources. The notes below document earlier experiments,
+not the current wiring or firmware. See `infrared-sensor.md` for the active sensor.
 
 The standard `esp32dev` build leaves the new sensor **disabled**. Existing behavior
 is preserved. `esp32dev_ultrasonic` opts in with `ULTRASONIC_ENABLED=1`.

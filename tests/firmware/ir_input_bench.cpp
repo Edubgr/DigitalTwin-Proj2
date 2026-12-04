@@ -2,7 +2,7 @@
 #include <Arduino.h>
 
 void setup() {
-  const int disabled[] = {23, 22, 19, 18, 25, 26, 17, 16, 27, 13};
+  const int disabled[] = {23, 22, 19, 18, 25, 26, 17, 16, 27};
   for (int pin : disabled) { pinMode(pin, OUTPUT); digitalWrite(pin, LOW); }
   pinMode(14, INPUT);
   Serial.begin(115200);

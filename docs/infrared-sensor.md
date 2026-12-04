@@ -5,8 +5,9 @@ from ESP32 3V3, with common GND and OUT connected directly to GPIO14. Remove the
 HC-SR04 and its divider from this signal path. Never apply 5 V to an ESP32 input.
 
 Build with `platformio run -e esp32dev_infrared`. The standard environment still
-has no proximity sensor; the ultrasonic environments are legacy alternatives.
-Only one sensor mode may be enabled at a time.
+has no proximity sensor. Firmware and build environments support only digital
+infrared presence now; the old sensor implementation and its bench sketch were
+removed. Historical experiment records remain available for the report.
 
 ## Behavior
 

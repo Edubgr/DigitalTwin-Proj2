@@ -1,15 +1,13 @@
 #pragma once
 #include <stdint.h>
 
-// Logic only: the sketch captures ECHO edges without blocking the control loop.
+// Logic only: digital infrared presence, clearance delay and motion latch.
 class ProximityGuard {
  public:
   bool valid = false;
   bool blocked = true;
   bool latched = true;
-  int distanceMm = -1;
   uint32_t sampledAt = 0;
-  unsigned clearSamples = 0;
   bool digitalClearing = false;
   uint32_t digitalClearSince = 0;
 
@@ -23,10 +21,8 @@ class ProximityGuard {
   void sampleDigital(bool presence, uint32_t nowMs) {
     sampledAt = nowMs;
     valid = true;
-    distanceMm = -1; // Digital presence sensor does not measure distance.
     if (presence) {
       blocked = latched = true;
-      clearSamples = 0;
       digitalClearing = false;
     } else if (blocked) {
       if (!digitalClearing) {
@@ -37,26 +33,10 @@ class ProximityGuard {
     }
   }
 
-  void sample(uint32_t pulseUs, uint32_t nowMs) {
-    sampledAt = nowMs;
-    valid = pulseUs >= 116 && pulseUs <= 25000;
-    distanceMm = valid ? static_cast<int>(pulseUs * 343UL / 2000UL) : -1;
-    if (!valid || distanceMm <= 200) {
-      blocked = latched = true;
-      clearSamples = 0;
-      digitalClearing = false;
-    } else if (blocked) {
-      clearSamples = distanceMm >= 250 ? clearSamples + 1 : 0;
-      if (clearSamples >= 3) blocked = false;
-    }
-  }
-
   void tick(uint32_t nowMs) {
     if (!valid || static_cast<uint32_t>(nowMs - sampledAt) > 150) {
       valid = false;
       blocked = latched = true;
-      distanceMm = -1;
-      clearSamples = 0;
       digitalClearing = false;
     }
   }
