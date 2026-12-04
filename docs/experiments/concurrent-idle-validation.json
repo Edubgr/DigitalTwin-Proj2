@@ -1,0 +1,589 @@
+{
+  "backend_pid": 4248,
+  "serial_worker_pid": 4258,
+  "test": "concurrent_backend_passive_validation",
+  "duration_s": 10.666434586999458,
+  "health_checks": [
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9496.472278
+      },
+      "elapsed_s": 0.006310788998234784,
+      "sequence": 794488,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 17.92284700057644,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9496.975692227
+      },
+      "elapsed_s": 0.5118584029987687,
+      "sequence": 794539,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 22.691324998726486,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9497.482616815
+      },
+      "elapsed_s": 1.0176978899999085,
+      "sequence": 794590,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 28.841816001426196,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9497.985414167
+      },
+      "elapsed_s": 1.5246111629985535,
+      "sequence": 794640,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 15.082768999476684,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9498.494698032
+      },
+      "elapsed_s": 2.029965181998705,
+      "sequence": 794691,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 21.98657799976354,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9499.000656111
+      },
+      "elapsed_s": 2.5407799469994643,
+      "sequence": 794741,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 29.40339499922993,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9499.514623141
+      },
+      "elapsed_s": 3.0500072179984272,
+      "sequence": 794793,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 19.82641700122622,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9500.02119239
+      },
+      "elapsed_s": 3.5589796339991153,
+      "sequence": 794843,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 27.72754900046857,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9500.532771197
+      },
+      "elapsed_s": 4.0693374129987205,
+      "sequence": 794894,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 19.053078000055393,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9501.040118415
+      },
+      "elapsed_s": 4.57880894399932,
+      "sequence": 794945,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 28.19840399910754,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9501.552336763
+      },
+      "elapsed_s": 5.0894249089997174,
+      "sequence": 794996,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 18.54233300035412,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9502.060728118
+      },
+      "elapsed_s": 5.599042162999467,
+      "sequence": 795047,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 28.540794999338686,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9502.570822338
+      },
+      "elapsed_s": 6.109280086999206,
+      "sequence": 795098,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 19.107337000590633,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9503.080607703
+      },
+      "elapsed_s": 6.619953218998489,
+      "sequence": 795149,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 27.851178999975673,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9503.589681026
+      },
+      "elapsed_s": 7.1291496159992676,
+      "sequence": 795200,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 19.39248699999007,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9504.100675363
+      },
+      "elapsed_s": 7.638428976999421,
+      "sequence": 795251,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 27.180488001016784,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9504.609650647
+      },
+      "elapsed_s": 8.147966523998548,
+      "sequence": 795302,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 17.5940289991413,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9505.119669549
+      },
+      "elapsed_s": 8.658470059999672,
+      "sequence": 795353,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 26.378242000413593,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9505.629206652
+      },
+      "elapsed_s": 9.167495417999817,
+      "sequence": 795404,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 15.171380999148823,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "transport": {
+        "worker_pid": 4258,
+        "worker_alive": true,
+        "rx_dropped_chunks": 0,
+        "last_rx_at": 9506.135939861
+      },
+      "elapsed_s": 9.67641760799961,
+      "sequence": 795455,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 24.87854600053106,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    }
+  ],
+  "architecture": "concurrent",
+  "software": {
+    "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+    "source_files": [
+      "timing.py",
+      "control.py",
+      "serial_manager.py",
+      "execution.py",
+      "pid.py",
+      "motor_controller.py",
+      "config.py",
+      "sequential_serial.py",
+      "process_serial.py"
+    ],
+    "python": "3.13.5",
+    "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+  },
+  "timing_summary": {
+    "samples": 1018,
+    "deadline_misses": 0,
+    "deadline_miss_fraction": 0.0,
+    "schedule_resets": 0,
+    "metrics_ms": {
+      "period_ms": {
+        "min": 5.603784000413725,
+        "median": 10.434478000206582,
+        "p95": 10.877253850503621,
+        "p99": 12.104996640391624,
+        "max_observed": 14.041682001334266
+      },
+      "release_jitter_ms": {
+        "min": 0.1611388688615989,
+        "median": 1.1453313691163203,
+        "p95": 2.193410987365496,
+        "p99": 3.3257392938867274,
+        "max_observed": 5.361482899388648
+      },
+      "execution_ms": {
+        "min": 0.13085299906379078,
+        "median": 0.24228050006058766,
+        "p95": 0.3557517001354426,
+        "p99": 0.6197834200247605,
+        "max_observed": 1.1873789990204386
+      },
+      "response_ms": {
+        "min": 0.3194069449818926,
+        "median": 1.4007988593220944,
+        "p95": 2.4512827073522203,
+        "p99": 3.830123175212076,
+        "max_observed": 5.710632900445489
+      },
+      "feedback_age_ms": {
+        "min": 0.5247650005912874,
+        "median": 2.47404550009378,
+        "p95": 11.800569699335028,
+        "p99": 12.72312054059513,
+        "max_observed": 15.327346001868136
+      }
+    }
+  },
+  "note": "No RUN/REARM or motion commands requested. Current backend stopped before exclusive serial ownership. Not an A/B comparison."
+}

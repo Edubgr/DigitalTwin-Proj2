@@ -1,0 +1,281 @@
+"""Explicitly authorized, single-cycle physical Path runner with mandatory STOP.
+
+Input is a previously collision-checked plan bundle, not generated test targets.
+Never use without a supervising operator and a clear physical workspace.
+"""
+
+import argparse
+import asyncio
+import gzip
+import json
+import math
+import time
+from pathlib import Path
+
+import websockets
+
+# Matches JointConstraint tolerance in moveit_bridge/bridge_node.py.
+MOVEIT_GOAL_TOLERANCE_RAD = .01
+
+
+async def execute(args):
+    if not args.execute:
+        raise ValueError("Physical movement requires explicit --execute authorization")
+    bundle = json.loads(args.plan.read_text())
+    model = bundle["model"]
+    plans = bundle["plans"]
+    if len(plans) != 2 or bundle["velocity_scale"] > 0.1:
+        raise ValueError(
+            "This approved test requires exactly two plans at no more than 10% velocity"
+        )
+    state = {"feedback": None, "session": None, "error": None}
+    event = asyncio.Event()
+    pending = {}
+    result = {
+        "status": "preflight",
+        "architecture": args.architecture,
+        "approved_viewer_degrees": bundle["viewer_degrees"],
+        "velocity_scale": bundle["velocity_scale"],
+        "cycles_requested": 1,
+        "gripper_requested": False,
+        "steps": [],
+        "samples": [],
+        "stop_confirmed": False,
+    }
+    started = time.perf_counter()
+    attempted_run = False
+    async with websockets.connect(args.url) as ws:
+
+        async def reader():
+            try:
+                async for raw in ws:
+                    message = json.loads(raw)
+                    kind = message.get("type")
+                    if kind == "welcome":
+                        state["session"] = message["session_id"]
+                    if kind == "feedback":
+                        state["feedback"] = message
+                        result["samples"].append(
+                            {
+                                "host_s": time.perf_counter(),
+                                "timestamp": message["timestamp"],
+                                "position": message["position"],
+                                "joint_position": message["joint_position"],
+                                "pwm": message["pwm"],
+                                "telemetry": message["telemetry"],
+                                "trajectory": message["execution"]["trajectory"],
+                                "real_running": message["execution"]["real_running"],
+                                "proximity_paused": message["execution"].get(
+                                    "proximity_paused", False
+                                ),
+                            }
+                        )
+                    key = message.get("request_id") or (
+                        "arming" if kind == "execution_ack" else None
+                    )
+                    if kind == "error":
+                        state["error"] = str(message.get("error"))
+                        for future in pending.values():
+                            if not future.done():
+                                future.set_exception(RuntimeError(state["error"]))
+                    elif key in pending and not pending[key].done():
+                        pending[key].set_result(message)
+                    event.set()
+            except Exception as exc:
+                state["error"] = str(exc)
+                event.set()
+
+        async def heartbeat():
+            while True:
+                await ws.send(json.dumps({"type": "heartbeat"}))
+                await asyncio.sleep(0.5)
+
+        async def wait_frame():
+            if state["error"]:
+                raise RuntimeError(state["error"])
+            if time.perf_counter() - started > 120:
+                raise TimeoutError("Single-cycle test exceeded 120 seconds")
+            event.clear()
+            try:
+                await asyncio.wait_for(event.wait(), timeout=0.2)
+            except asyncio.TimeoutError:
+                pass
+            if state["error"]:
+                raise RuntimeError(state["error"])
+            return state["feedback"]
+
+        async def request(payload, key, timeout):
+            future = asyncio.get_running_loop().create_future()
+            pending[key] = future
+            await ws.send(json.dumps(payload))
+            try:
+                return await asyncio.wait_for(future, timeout=timeout)
+            finally:
+                pending.pop(key, None)
+
+        receiver = asyncio.create_task(reader())
+        beat = asyncio.create_task(heartbeat())
+        try:
+            while state["feedback"] is None:
+                await wait_frame()
+            feedback = state["feedback"]
+            execution = feedback["execution"]
+            if (
+                not feedback["hardware_ready"]
+                or execution["running"]
+                or execution["owner_id"] is not None
+            ):
+                raise RuntimeError("Hardware must be ready and idle with no other operator")
+            if execution["architecture"] != args.architecture:
+                raise RuntimeError("Unexpected host architecture")
+            if max(
+                abs(a - b)
+                for a, b in zip(feedback["joint_position"], bundle["start_q"], strict=True)
+            ) > math.radians(3):
+                raise RuntimeError(
+                    "Physical pose changed more than 3 degrees since planning; replan before RUN"
+                )
+            for plan, degrees in zip(plans, bundle["viewer_degrees"], strict=True):
+                if not plan.get("ok") or not plan.get("points"):
+                    raise ValueError("Plan was not accepted by MoveIt")
+                end = plan["points"][-1]["q"]
+                if any(abs(q - math.radians(v)) > MOVEIT_GOAL_TOLERANCE_RAD + 1e-6 for q, v in zip(end, degrees, strict=True)):
+                    raise ValueError("Plan target differs from the operator's approved position")
+                for q, joint in zip(end, model["joints"], strict=True):
+                    position = joint["zero_degrees"] + joint["direction"] * math.degrees(q)
+                    if not joint["min"] <= position <= joint["max"]:
+                        raise ValueError("Approved target outside configured joint limits")
+            attempted_run = True
+            await request(
+                {"type": "start_execution", "mode": "real", "hold_current": True}, "arming", 4
+            )
+            result["status"] = "executing"
+            for index, plan in enumerate(plans, 1):
+                while state["feedback"]["execution"].get("proximity_paused"):
+                    await wait_frame()
+                key = f"approved-step-{index}"
+                payload = {
+                    "type": "start_real_trajectory",
+                    "request_id": key,
+                    "joint_names": [j["name"] for j in model["joints"]],
+                    "points": plan["points"],
+                    "simulate": False,
+                    "model_id": model["fingerprint"],
+                }
+                ack = await request(payload, key, 5)
+                if ack["type"] == "physical_deferred":
+                    while state["feedback"]["execution"].get("proximity_paused"):
+                        await wait_frame()
+                    ack = await request(payload, key, 5)
+                if ack["type"] != "physical_ack":
+                    raise RuntimeError("Trajectory was not acknowledged")
+                run_id = ack["execution"]["trajectory"]["run_id"]
+                step = {
+                    "index": index,
+                    "run_id": run_id,
+                    "planned_duration_s": plan["points"][-1]["t"],
+                    "started_s": time.perf_counter(),
+                    "arrived": False,
+                }
+                result["steps"].append(step)
+                print(f"STEP {index}: physical trajectory accepted", flush=True)
+                active_elapsed = 0
+                previous = time.perf_counter()
+                tracking_bad_at = None
+                while True:
+                    feedback = await wait_frame()
+                    now = time.perf_counter()
+                    execution = feedback["execution"]
+                    if not execution.get("proximity_paused"):
+                        active_elapsed += now - previous
+                    previous = now
+                    if not feedback["telemetry"]["valid"] or not execution["real_running"]:
+                        raise RuntimeError("Physical RUN or valid feedback was lost")
+                    if active_elapsed > step["planned_duration_s"] + 10:
+                        raise TimeoutError(
+                            "Physical arrival not confirmed; STOP instead of advancing"
+                        )
+                    trajectory = execution["trajectory"]
+                    if trajectory["run_id"] != run_id:
+                        continue
+                    if trajectory["phase"] == "cancelled":
+                        raise RuntimeError(trajectory.get("error"))
+                    if any(
+                        w.get("code") in ("motor_not_moving", "arrival_timeout")
+                        for w in execution["warnings"]
+                    ):
+                        raise RuntimeError("Movement/arrival warning; stopping supervised test")
+                    reference = trajectory.get("reference", [])
+                    if (
+                        len(reference) == len(feedback["position"])
+                        and max(
+                            abs(a - b) for a, b in zip(reference, feedback["position"], strict=True)
+                        )
+                        > 10
+                    ):
+                        if tracking_bad_at is None:
+                            tracking_bad_at = now
+                        elif now - tracking_bad_at > 0.5:
+                            raise RuntimeError("Tracking error exceeded 10 degrees for 0.5 seconds")
+                    else:
+                        tracking_bad_at = None
+                    if trajectory["phase"] == "complete":
+                        step.update(
+                            {
+                                "arrived": True,
+                                "finished_s": now,
+                                "measured_position": feedback["position"],
+                            }
+                        )
+                        print(f"STEP {index}: measured arrival confirmed", flush=True)
+                        break
+                if index < len(plans):
+                    await asyncio.sleep(1)
+            result["status"] = "completed"
+        except Exception as exc:
+            result.update({"status": "stopped_early", "error": str(exc)})
+            print("STOPPING: " + str(exc), flush=True)
+        finally:
+            if attempted_run:
+                try:
+                    stop_at = time.perf_counter()
+                    await ws.send(json.dumps({"type": "stop"}))
+                    deadline = time.perf_counter() + 3
+                    zero_sequences = set()
+                    while time.perf_counter() < deadline:
+                        frame = state["feedback"]
+                        if (
+                            frame
+                            and frame["telemetry"].get("received_at", 0) > stop_at
+                            and not frame["execution"]["real_running"]
+                            and frame["pwm"] == [0, 0, 0]
+                        ):
+                            zero_sequences.add(frame["telemetry"]["sequence"])
+                            if len(zero_sequences) >= 2:
+                                result["stop_confirmed"] = True
+                                break
+                        await asyncio.sleep(0.05)
+                except Exception as exc:
+                    result["stop_error"] = str(exc)
+            for task in (receiver, beat):
+                task.cancel()
+            await asyncio.gather(receiver, beat, return_exceptions=True)
+            result["elapsed_s"] = time.perf_counter() - started
+            with gzip.open(args.output, "wt", encoding="utf-8") as out:
+                json.dump(result, out)
+    print(
+        json.dumps({key: value for key, value in result.items() if key != "samples"}, indent=2),
+        flush=True,
+    )
+    if result["status"] != "completed" or not result["stop_confirmed"]:
+        raise RuntimeError("Path was not completed with confirmed STOP; inspect result")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--url", default="ws://127.0.0.1:8000/ws")
+    parser.add_argument("--architecture", default="current_asyncio_backend")
+    parser.add_argument("--execute", action="store_true")
+    asyncio.run(execute(parser.parse_args()))

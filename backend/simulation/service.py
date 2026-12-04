@@ -224,11 +224,11 @@ class SimulationService:
             # Keep pursuing the target; a timeout is not a completion or a cancellation.
             self.trajectory_error = None
 
-    def pause(self):
+    def pause(self, *, preserve_reference=False):
         with self.lock:
             self._last_time_factor = self.time_factor()
             self.running = False
-            if self.reference_mode != "external":
+            if self.reference_mode != "external" and not preserve_reference:
                 self.trajectory_phase = "stopped"
             self._clear_outputs()
             if self.engine is not None:

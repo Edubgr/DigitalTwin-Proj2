@@ -94,11 +94,18 @@ export function createPoseLibrary({
     setMoveItStatus("idle", `waiting ${delaySeconds}s`);
     return new Promise((resolve) => {
       delayResolve = resolve;
-      delayTimer = window.setTimeout(() => {
-        delayTimer = null;
-        delayResolve = null;
-        resolve(epoch === executionEpoch);
-      }, delaySeconds * 1000);
+      let remaining = delaySeconds * 1000;
+      let previous = Date.now();
+      function tick() {
+        const now = Date.now();
+        if (!state.proximityPaused) remaining -= now - previous;
+        previous = now;
+        if (remaining <= 0 || epoch !== executionEpoch) {
+          delayTimer = delayResolve = null;
+          resolve(epoch === executionEpoch);
+        } else delayTimer = window.setTimeout(tick, 50);
+      }
+      delayTimer = window.setTimeout(tick, 50);
     });
   }
 
@@ -384,6 +391,10 @@ export function createPoseLibrary({
   }
 
   async function runPose(index) {
+    const waitEpoch = executionEpoch;
+    while (state.proximityPaused && waitEpoch === executionEpoch && state.connected && state.runActive)
+      await new Promise((resolve) => window.setTimeout(resolve, 50));
+    if (waitEpoch !== executionEpoch) return false;
     const pose = poses[index];
 
     if (

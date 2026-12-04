@@ -346,6 +346,7 @@ function connect() {
   };
 
   state.socket.onclose = () => {
+    window.renderProximity(null);
     directStartPending = false;
     poseLibrary.cancelPoseExecution();
     state.runActive = false;
@@ -366,6 +367,9 @@ function connect() {
     } catch {
       return;
     }
+    // Update pause state before playback/sequence handlers process this frame.
+    if (message.execution)
+      state.proximityPaused = Boolean(message.execution.proximity_paused);
     dynamicTwin.handleMessage(message);
     physicalPlayback.handleMessage(message);
     if (message.type !== "feedback" && gripper.handleMessage(message)) return;
@@ -408,6 +412,8 @@ function connect() {
       return;
     }
     if (message.type === "feedback") {
+      state.proximityPaused = Boolean(message.execution?.proximity_paused);
+      window.renderProximity(message.telemetry?.proximity, message.execution);
       if (message.simulation?.running) directStartPending = false;
       window.renderExecutionWarnings(
         document.getElementById("executionWarnings"),

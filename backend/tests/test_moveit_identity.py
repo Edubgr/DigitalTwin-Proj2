@@ -45,7 +45,7 @@ def test_plan_readiness_rejects_mismatched_identity(model, monkeypatch, fault):
     elif fault == "frame":
         remote["tip_link"] = "missing_tcp"
     elif fault == "coordinates":
-        remote["coordinate_matrix"][2][1] = 0
+        remote["coordinate_matrix"][2][1] += 0.1
 
     def call(path, *args, **kwargs):
         return (

@@ -1,0 +1,41 @@
+First deployment inventory (2026-12-03)
+Host: eduardo.local / 192.168.15.3
+No ESP32 connected; no physical actuation tested.
+
+NRestarts=0
+MemoryCurrent=[not set]
+WorkingDirectory=/home/eduardo/digitaltwin
+User=eduardo
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+               total        used        free      shared  buff/cache   available
+Mem:           905Mi       370Mi        99Mi        21Mi       521Mi       535Mi
+Swap:          904Mi        38Mi       866Mi
+temp=48.2'C
+throttled=0x0
+absl-py==2.5.1
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.15.1
+click==8.5.0
+etils==1.15.0
+fastapi==0.141.1
+fsspec==2026.9.0
+glfw==2.11.0
+h11==0.16.0
+idna==3.19
+mujoco==3.16.0
+numpy==2.5.5
+pydantic==2.13.5
+pydantic_core==2.46.5
+PyOpenGL==3.1.10
+pyserial==3.5
+PyYAML==6.0.3
+starlette==1.6.0
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+uvicorn==0.52.4
+websockets==15.0.1
+xacro==2.1.1
+zipp==4.1.2

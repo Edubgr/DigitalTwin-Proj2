@@ -23,6 +23,9 @@ window.renderExecutionWarnings = function (
             return `${(warning.component || "Motor").replace(/^Motor /, "")}: no movement.`;
           if (warning.component === "Robot connection")
             return "Robot connection lost.";
+          if (warning.component === "Proximity") return warning.code === "proximity_pause"
+            ? "Motion paused — automatic resume after 2 seconds clear."
+            : "Presence interlock: robot stopped.";
           if (warning.component === "Recording")
             return "Recording unavailable.";
           if (warning.component === "Feedback broadcaster")

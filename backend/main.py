@@ -9,6 +9,7 @@ from config import (
     EXPERIMENT_DB,
     FILTER_WINDOW,
     FRONTEND_DIR,
+    HOST_ARCHITECTURE,
     PHYSICAL_PID_CONFIG_PATH,
     PID_CONFIG_PATH,
     ROBOT_PROFILE_PATH,
@@ -18,18 +19,26 @@ from config import (
 )
 from control import RobotControl
 from experiments import ExperimentStore
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from moveit_api import router as moveit_router
 from moveit_api import set_coordinator, set_model
 from pid_config import load_pid_config
 from serial_manager import ESP32Serial
+from process_serial import ProcessESP32Serial
+from sequential_serial import SequentialESP32Serial
 from simulation.service import SimulationService
 from websocket_api import RobotWebSocket
+from timing import summarize_cycles
 
 logger = logging.getLogger(__name__)
-esp32 = ESP32Serial(port=SERIAL_PORT, baudrate=SERIAL_BAUDRATE, filter_window=FILTER_WINDOW)
+serial_class = {
+    "sequential": SequentialESP32Serial,
+    "concurrent": ProcessESP32Serial,
+    "current_asyncio_backend": ESP32Serial,
+}[HOST_ARCHITECTURE]
+esp32 = serial_class(port=SERIAL_PORT, baudrate=SERIAL_BAUDRATE, filter_window=FILTER_WINDOW)
 control = RobotControl(esp32)
 simulation = SimulationService(ROBOT_PROFILE_PATH)
 websocket_api = RobotWebSocket(control, PID_CONFIG_PATH)
@@ -87,8 +96,9 @@ async def lifespan(app):
     tasks = [
         asyncio.create_task(supervise("Control loop", control.run)),
         asyncio.create_task(supervise("Feedback broadcaster", websocket_api.broadcast_feedback)),
-        asyncio.create_task(supervise("ESP32 connection", maintain_serial)),
     ]
+    if not control.sequential_io:
+        tasks.append(asyncio.create_task(supervise("ESP32 connection", maintain_serial)))
     app.state.background_tasks = tasks
 
     try:
@@ -98,7 +108,10 @@ async def lifespan(app):
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
         control.stop_motors()
-        await asyncio.to_thread(esp32.close)
+        if control.sequential_io:
+            esp32.close()
+        else:
+            await asyncio.to_thread(esp32.close)
         await asyncio.to_thread(experiments.close)
         control.store = None
 
@@ -138,6 +151,15 @@ async def backend_health():
         "storage_error": experiments.error,
         "execution": control.execution_state(),
     }
+
+
+@app.get("/api/diagnostics/timing")
+async def loop_timing(
+    after: int | None = Query(None, ge=0), limit: int = Query(1000, ge=1, le=6000)
+):
+    snapshot = control.timing.snapshot(after=after, limit=limit)
+    snapshot["summary"] = await asyncio.to_thread(summarize_cycles, snapshot["samples"])
+    return snapshot
 
 
 @app.get("/assets/model/{asset_id}")

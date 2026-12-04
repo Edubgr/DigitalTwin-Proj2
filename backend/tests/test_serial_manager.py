@@ -10,6 +10,149 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from serial_manager import ESP32Serial, MovingAverage
 
+
+def test_proximity_frames_display_unknown_distance_and_expire():
+    now = [10.0]
+    esp = ESP32Serial(time_fn=lambda: now[0])
+    esp.running = True
+    esp.serial = MagicMock(is_open=True)
+    assert esp.get_feedback()["proximity"]["state"] == "unavailable"
+    esp._process_data("PROX1,0,1,-1,10")
+    assert esp.get_feedback()["proximity"]["state"] == "unknown"
+    assert esp.get_feedback()["proximity"]["distance_mm"] is None
+    esp._process_data("PROX1,2,1,150,5")
+    sensor = esp.get_feedback()["proximity"]
+    assert sensor["valid"] and sensor["distance_mm"] == 150 and sensor["latched"]
+    esp._process_data("PROX1,1,1,300,5")
+    assert esp.get_feedback()["proximity"]["state"] == "clear"
+    now[0] += 0.2
+    sensor = esp.get_feedback()["proximity"]
+    assert sensor["state"] == "stale" and sensor["distance_mm"] is None
+    esp._invalidate()
+    assert esp.get_feedback()["proximity"]["state"] == "unavailable"
+
+
+def test_infrared_telemetry_has_no_distance_and_requires_explicit_rearm():
+    esp = ESP32Serial(time_fn=lambda: 10.0)
+    esp.running = True
+    esp.serial = MagicMock(is_open=True)
+    esp.serial.write.return_value = 6
+    esp._process_data("FB2,1,100,2048,2048,2048,0,0,0,0,0")
+    esp._process_data("IR1,2,1,-1,0")
+    assert not esp.ready
+    assert esp.get_feedback()["proximity"]["kind"] == "infrared"
+    assert esp.get_feedback()["proximity"]["distance_mm"] is None
+    esp._process_data("IR1,1,1,-1,0")
+    assert esp.ready
+    esp.serial.write.assert_not_called()
+    esp.arm_control()
+    esp.serial.write.assert_called_once_with(b"REARM\n")
+    assert not esp.armed_confirmed
+    previous = esp.proximity.copy()
+    esp._process_data("IR1,1,0,300,0")
+    assert esp.proximity == previous
+
+
+def test_infrared_clearance_countdown_is_parsed_and_validated():
+    esp = ESP32Serial(time_fn=lambda: 10.0)
+    esp.running = True
+    esp.serial = MagicMock(is_open=True)
+    esp._process_data("FB2,1,100,2048,2048,2048,0,0,0,0,0")
+    esp._process_data("IR1,2,1,-1,0,1500")
+    sensor = esp.proximity_snapshot()
+    assert sensor["clear_remaining_ms"] == 1500
+    assert sensor["state"] == "blocked"
+    previous = esp.proximity.copy()
+    esp._process_data("IR1,1,1,-1,0,-1")
+    assert esp.proximity == previous
+    esp._process_data("IR1,1,1,-1,0,2001")
+    assert esp.proximity == previous
+    esp._process_data("IR1,1,1,-1,0,0")
+    assert esp.ready and esp.proximity_snapshot()["clear_remaining_ms"] == 0
+
+
+def test_proximity_rearm_only_on_explicit_arming_with_clear_fresh_sensor():
+    now = [10.0]
+    esp = ESP32Serial(time_fn=lambda: now[0])
+    esp.running = True
+    esp.serial = MagicMock(is_open=True)
+    esp.serial.write.return_value = 6
+    esp._process_data("FB2,1,100,2048,2048,2048,0,0,0,0,0")
+    esp._process_data("PROX1,0,1,-1,0")
+    assert not esp.ready
+    with pytest.raises(ConnectionError):
+        esp.arm_control()
+    esp.serial.write.assert_not_called()
+    esp._process_data("PROX1,1,1,300,0")
+    assert esp.ready
+    esp.serial.write.assert_not_called()
+    esp.arm_control()
+    esp.serial.write.assert_called_once_with(b"REARM\n")
+    esp._armed_samples = esp._sample_times.maxlen
+    assert not esp.armed_confirmed
+    esp._process_data("PROX1,1,0,300,0")
+    assert esp.armed_confirmed
+    now[0] += 0.2
+    assert not esp.ready
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "PROX1,3,1,100,0",
+        "PROX1,1,4,300,0",
+        "PROX1,1,1,-1,0",
+        "PROX1,0,1,10,0",
+        "PROX1,1,1,300,-1",
+        "PROX1,bad",
+    ],
+)
+def test_invalid_proximity_packets_are_not_shown_as_valid(line):
+    esp = ESP32Serial()
+    esp._process_data(line)
+    assert esp.invalid_frames == 1
+    assert not esp.get_feedback()["proximity"]["available"]
+
+
+def test_open_usb_port_without_bytes_triggers_reconnect():
+    now = [0.0]
+    esp = ESP32Serial(time_fn=lambda: now[0])
+    esp.running = True
+    esp.serial = MagicMock()
+    esp.serial.in_waiting = 0
+
+    def silent_read(size):
+        now[0] += 0.3
+        return b""
+
+    esp.serial.read.side_effect = silent_read
+    esp._try_reconnect = MagicMock(return_value=False)
+    esp._read_loop()
+    esp._try_reconnect.assert_called_once()
+    assert not esp.running
+    assert "stalled" in esp.last_error
+
+
+def test_continuing_serial_bytes_refresh_idle_deadline():
+    now = [0.0]
+    esp = ESP32Serial(time_fn=lambda: now[0])
+    esp.running = True
+    esp.serial = MagicMock()
+    esp.serial.in_waiting = 1
+
+    def live_read(size):
+        now[0] += 0.6
+        if now[0] >= 2.4:
+            esp.running = False
+        return b"FB,2048,2048,2048\n"
+
+    esp.serial.read.side_effect = live_read
+    esp._try_reconnect = MagicMock()
+    esp._read_loop()
+    esp._try_reconnect.assert_not_called()
+    assert esp.received_at == pytest.approx(2.4)
+
+
 # ============================================================
 # MOVING AVERAGE
 # ============================================================

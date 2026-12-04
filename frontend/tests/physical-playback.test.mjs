@@ -12,12 +12,13 @@ function fixture() {
     jointNames: ["joint"],
     onReference: () => {},
   });
-  function feedback(run_id, phase, request_id) {
+  function feedback(run_id, phase, request_id, proximity_paused = false) {
     playback.handleMessage({
       type: request_id ? "physical_ack" : "feedback",
       request_id,
       execution: {
         real_running: true,
+        proximity_paused,
         trajectory: { run_id, phase, joint_reference: [0] },
       },
     });
@@ -92,4 +93,62 @@ test("nominal deadline releases the UI even without settling feedback", async ()
   } finally {
     globalThis.window = previousWindow;
   }
+});
+
+test("presence pause freezes nominal Path timer until resume", async () => {
+  const previousWindow = globalThis.window;
+  const timers = new Map();
+  let sequence = 0;
+  globalThis.window = {
+    setTimeout(fn, delay) { const id = ++sequence; timers.set(id, {fn, delay}); return id; },
+    clearTimeout(id) { timers.delete(id); },
+  };
+  try {
+    const { sent, playback, feedback } = fixture();
+    const promise = playback.start([{t: 0, q: [0]}, {t: 10, q: [1]}], false);
+    feedback("paused-run", "playing", sent.at(-1).request_id);
+    feedback("paused-run", "paused", undefined, true);
+    assert.equal(timers.size, 0);
+    feedback("paused-run", "paused", undefined, true);
+    assert.equal(timers.size, 0);
+    feedback("paused-run", "playing");
+    assert.equal(timers.size, 1);
+    feedback("paused-run", "complete");
+    assert.equal((await promise).arrived, true);
+  } finally { globalThis.window = previousWindow; }
+});
+
+test("a Path step finishing planning during presence waits and repeating cycles continue", async () => {
+  const { sent, playback, feedback } = fixture();
+  for (let cycle = 0; cycle < 3; cycle++) {
+    const promise = playback.start([{t: 0, q: [0]}, {t: 10, q: [1]}], true);
+    const request = sent.at(-1);
+    playback.handleMessage({type: "physical_deferred", request_id: request.request_id,
+      execution: {real_running: true, proximity_paused: true}});
+    let settled = false;
+    promise.finally(() => { settled = true; });
+    const before = sent.length;
+    feedback("previous-step", "paused", undefined, true);
+    await Promise.resolve();
+    assert.equal(settled, false);
+    assert.equal(sent.length, before);
+    feedback("previous-step", "holding");
+    assert.equal(sent.length, before + 1);
+    assert.deepEqual(sent.at(-1), request); // Retry the same saved step, not a new cycle.
+    feedback(`cycle-${cycle}`, "playing", request.request_id);
+    feedback(`cycle-${cycle}`, "complete");
+    assert.equal((await promise).arrived, true);
+  }
+});
+
+test("STOP discards a deferred Path step and later clearance cannot submit it", async () => {
+  const { sent, playback } = fixture();
+  const promise = playback.start([{t: 0, q: [0]}], false);
+  const rejected = assert.rejects(promise, /interrupted/);
+  playback.handleMessage({type: "physical_deferred", request_id: sent.at(-1).request_id,
+    execution: {real_running: true, proximity_paused: true}});
+  playback.handleMessage({execution: {real_running: false, proximity_paused: false}});
+  await rejected;
+  playback.handleMessage({execution: {real_running: true, proximity_paused: false}});
+  assert.equal(sent.length, 1);
 });

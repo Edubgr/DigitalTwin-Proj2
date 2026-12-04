@@ -36,6 +36,7 @@ function connect() {
     send({ type: "get_simulation" });
   };
   socket.onclose = function () {
+    window.renderProximity(null);
     connected = false;
     gripperRobotAvailable = false;
     dashboardGripper.cancel("Execution connection lost");

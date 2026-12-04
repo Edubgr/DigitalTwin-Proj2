@@ -79,6 +79,8 @@ class RobotWebSocket:
         def allowed():
             return (
                 self.control.control_enabled
+                and not self.control.proximity_paused
+                and not self.control.arming
                 and self.control.activation_epoch == activation
                 and self.owner is operator
             )
@@ -89,14 +91,24 @@ class RobotWebSocket:
             "ok": False,
             "motion_complete": False,
         }
+        submitted = False
         try:
             if type(data.get("closed")) is not bool:
                 raise ValueError("closed must be a boolean")
             if data.get("mode") != "run" or not self.control.control_enabled:
                 raise RuntimeError("The physical gripper requires active RUN")
+            if self.control.proximity_paused:
+                result["deferred"] = True
+                await self.send(websocket, result)
+                return
             if not allowed():
                 raise RuntimeError("RUN interrupted")
             await asyncio.to_thread(self.control.esp32.wait_armed)
+            if self.control.proximity_paused:
+                result["deferred"] = True
+                await self.send(websocket, result)
+                return
+            submitted = True
             closed = await asyncio.to_thread(
                 self.control.esp32.set_servo,
                 data["closed"],
@@ -106,7 +118,10 @@ class RobotWebSocket:
                 raise RuntimeError("RUN interrupted")
             result.update(ok=True, closed=closed)
         except Exception as exc:
-            result["error"] = str(exc)
+            if not submitted and self.control.control_enabled and self.control.proximity_paused:
+                result["deferred"] = True
+            else:
+                result["error"] = str(exc)
         await self.send(websocket, result)
 
     async def set_pid(self, websocket, data):
@@ -234,6 +249,18 @@ class RobotWebSocket:
                 websocket, {"type": "execution_ack", "execution": control.execution_state()}
             )
         elif kind == "start_real_trajectory":
+            if control.control_enabled and control.proximity_paused:
+                # A browser Path may finish planning just as presence pauses RUN.
+                # Do not turn this temporary pause into a failed sequence step.
+                await self.send(
+                    websocket,
+                    {
+                        "type": "physical_deferred",
+                        "request_id": data.get("request_id"),
+                        "execution": control.execution_state(),
+                    },
+                )
+                return
             control.start_physical_trajectory(data)
             await self.send(
                 websocket,

@@ -1,0 +1,893 @@
+{
+  "schema": "passive-architecture-comparison-v1",
+  "scenario": "Idle; RUN/simulation off; clear IR; no browser on test backend",
+  "duration_s": 60.0,
+  "warmup_s": 10.0,
+  "repetitions": 5,
+  "order": [
+    [
+      1,
+      "sequential"
+    ],
+    [
+      1,
+      "concurrent"
+    ],
+    [
+      2,
+      "concurrent"
+    ],
+    [
+      2,
+      "sequential"
+    ],
+    [
+      3,
+      "sequential"
+    ],
+    [
+      3,
+      "concurrent"
+    ],
+    [
+      4,
+      "concurrent"
+    ],
+    [
+      4,
+      "sequential"
+    ],
+    [
+      5,
+      "sequential"
+    ],
+    [
+      5,
+      "concurrent"
+    ]
+  ],
+  "serial_port": "/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0",
+  "clock_ticks_per_second": 100,
+  "cpu_count": 4,
+  "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "python": "3.13.5",
+  "sources": {
+    "backend/pid_config.py": "402eae1bdbbcdcce646b35168e11249cb971b3fc5474aef501e1349bb04d0ae7",
+    "backend/moveit_api.py": "7a050e83ad56fc1f6b6d0dd6cbdfe679f397920d37dbebb5d933bc5517d523fd",
+    "backend/scene_config.py": "c116f8d2dc8866cc4247dd5e25f90823bafa5da58a97e4afdf39941269256a19",
+    "backend/control.py": "2a031f0e996df9d4fa045bef6e404544ccd3742f05a3318defdc9b12d680cd95",
+    "backend/experiments.py": "9445f1a32ec35ff9de09770f6cbfec72160802c53e6708baace8697dd7256a72",
+    "backend/process_serial.py": "53ff182cbda039cc5e08159b2e830dc65576e18af6b3874cab5ba89429c0d1b1",
+    "backend/sequential_serial.py": "28e6d9aaa49597b29ae2ffc461745f0763e1ae4ba35b752482831b9013bdced4",
+    "backend/execution.py": "f05ab8cf7aaf114d5bc08d4f23867577dadc05d16878d681d5e103be52e981b6",
+    "backend/websocket_api.py": "8ba26625d8f7ee26c5c0102bf780d6ea7e98fe4ea4c41ecb7486211710777b98",
+    "backend/pid.py": "92abd20480f6d786bd3d926690445f87879b3c2c41a75d1a865d3123c459b5f7",
+    "backend/model_manifest.py": "fd9ca046074aa535d630e9dc065ce68fadce7969f4648383fb3c47ea8002d3ad",
+    "backend/timing.py": "d8f54cd9686037fcfce9e7fb448ebf34deb67830e55e3777d781da1056bcd65e",
+    "backend/config.py": "307f75b099a970c112906c931d60e168599b66ef6214a35387536f3ec71dcfc4",
+    "backend/serial_manager.py": "be242e3137dc1fadbf3645efa16f23312a996f2a0bdc161fd2283a0eb2ac9474",
+    "backend/motor_controller.py": "8c436450e014aa9e75e65f4ca831e51315d4ef594fe1480ba773febbd5746dcc",
+    "backend/test_profiles.py": "e37c626ea01996efa83d6860eb3c1a27193ba41d9814ed62f0c627407fe4503d",
+    "backend/main.py": "d0c2a8ecd4517a077602febb28d9a8a80ad93b72f4e0b62278b680fe4f9602e7",
+    "backend/replay.py": "6d25506ff60578736ab944b306b8283a24f24e3dbf3e555db79b8e17e14393c3",
+    "backend/tools/replay_experiment.py": "718bc6c4805fdafddb3ea18d583cf1049d2b156e6760e6bb1853e25e75520f92",
+    "backend/tools/audit_twin.py": "b10c01003098aa50a9ce190b0e5789d2eda428ca1ff24c30a761f5ec00252a4d",
+    "backend/tools/check_moveit_integration.py": "41cbc2732118988b77305484d5e6c10bbc39d3077af1b8b6a2a60e0bb67a2506",
+    "backend/tools/audit_stale_plan.py": "882eb068cf579782d14b99887271520c1ec20e51c98cdf7ef93f0ec676839b33",
+    "backend/tools/tune_pid.py": "d58f30a707282eb3f13fc6971b6f0dbcf09fb8eeae1736d86d43bc30c8fcebce",
+    "backend/tools/analyze_comparison.py": "92aef3bc5c123b19a7593097510a3372e69a343b143cf1e433facfd557f15367",
+    "backend/tools/compare_architectures.py": "3b0fce90728bec116494b249542964e1adc7a2b06659202001c9f26fe95198f5",
+    "backend/simulation/model_loader.py": "b61a34f7fb0ea0ce540eed9451510d2eb5257dbe32c1cee85b93f80b2ff01e49",
+    "backend/simulation/engine.py": "f9a0475722c6e640cdd3c3b46cef053851999b34d343af7a51aee17920e81ce9",
+    "backend/simulation/service.py": "756b63ae23192c04130d7fe7b215cadcc1c42010823fe1da8ad50b7293a36a42",
+    "backend/simulation/xacro_expand.py": "d1d7e58766a52284398938b2cab9adadccf7390bd3e04fe0a17407d764b69d24",
+    "backend/simulation/actuators.py": "f9e2027e3885724d8923c93da343e57c9d423e851d6061b6bb47043760d2e3c8",
+    "backend/simulation/__init__.py": "4097240b4c562874a8ef26f67582fcdf5a6a7d2edabafb533adfb72ef856ca82",
+    "backend/simulation/trajectory.py": "850c420fb9844872814f7559e33ffe83ecce1f74a63a6c14e5c06670ed9e67c7",
+    "espcontrol.ino": "83eded4a826c401f24bb4357dfadf3e6f3f3cc51a725742b920fac8711922c21",
+    "proximity_guard.h": "5540562b0a48808383f5e04bba38b518f8644f6f14d54b2c09de6cff3ca0f4b5",
+    "backend/robot_profile.yaml": "9482c73b95d2ffb39215732bc9b68bbf31131cd1f749a788f7ddd32f24048777",
+    "backend/physical_pid_config.json": "5b9d8b9b9f750de08a189952bf65e1d4bfce1ff241ee57f8960de37d2d48ae76"
+  },
+  "dependencies": {
+    "fastapi": "0.141.1",
+    "uvicorn": "0.52.4",
+    "numpy": "2.5.5",
+    "mujoco": "3.16.0",
+    "pyserial": "3.5"
+  },
+  "load_notes": "Same 1 Hz GET collection and resource sampling; MoveIt idle; uncontrolled OS background work remains",
+  "runs": [
+    {
+      "index": 1,
+      "pair": 1,
+      "architecture": "sequential",
+      "status": "completed",
+      "requested_duration_s": 60.0,
+      "warmup_s": 10.0,
+      "poll_interval_s": 1,
+      "collection_gaps": 0,
+      "backend_pid": 4407,
+      "session_id": "772ceb27-fcd8-41b5-b533-7ecf486f9b6c",
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "interval_ms": 10.0,
+      "serial_worker_pid": null,
+      "firmware_banner": null,
+      "throttled_start": 0,
+      "window_start_s": 10713.095884918,
+      "window_end_s": 10773.095884918,
+      "throttled_end": 0,
+      "collection_elapsed_s": 60.077439931999834,
+      "summary": {
+        "samples": 6000,
+        "deadline_misses": 65,
+        "deadline_miss_fraction": 0.010833333333333334,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 0.2947810007754015,
+            "median": 10.417294500257412,
+            "p95": 10.888855349730875,
+            "p99": 14.786288830582802,
+            "max_observed": 38.148008001371636
+          },
+          "release_jitter_ms": {
+            "min": 0.06695317642879672,
+            "median": 1.0547258798396797,
+            "p95": 2.1217431683908217,
+            "p99": 9.849907011630432,
+            "max_observed": 33.71553001670691
+          },
+          "execution_ms": {
+            "min": 0.13085399950796273,
+            "median": 0.331605499923171,
+            "p95": 0.6130125496383698,
+            "p99": 0.8316731787999746,
+            "max_observed": 4.7264990007533925
+          },
+          "response_ms": {
+            "min": 0.2792572595353704,
+            "median": 1.388135088745912,
+            "p95": 2.5190357610881624,
+            "p99": 10.311848834717239,
+            "max_observed": 34.63900451424706
+          },
+          "feedback_age_ms": {
+            "min": 0.02948200017272029,
+            "median": 8.039652499064687,
+            "p95": 9.114019600201573,
+            "p99": 9.449377551609361,
+            "max_observed": 12.220818000059808
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "pair": 1,
+      "architecture": "concurrent",
+      "status": "completed",
+      "requested_duration_s": 60.0,
+      "warmup_s": 10.0,
+      "poll_interval_s": 1,
+      "collection_gaps": 0,
+      "backend_pid": 4420,
+      "session_id": "8a8775d0-50d4-4556-b2f5-3179a8b80dcc",
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "interval_ms": 10.0,
+      "serial_worker_pid": 4430,
+      "firmware_banner": null,
+      "throttled_start": 0,
+      "window_start_s": 10787.146200238,
+      "window_end_s": 10847.146200238,
+      "throttled_end": 0,
+      "collection_elapsed_s": 60.100724556001296,
+      "summary": {
+        "samples": 6000,
+        "deadline_misses": 64,
+        "deadline_miss_fraction": 0.010666666666666666,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 0.3203369997208938,
+            "median": 10.375270500844636,
+            "p95": 10.675361349967716,
+            "p99": 12.377430769793145,
+            "max_observed": 39.539826999316574
+          },
+          "release_jitter_ms": {
+            "min": 0.07533355892519467,
+            "median": 1.1197716548849712,
+            "p95": 2.1532160543756618,
+            "p99": 9.907431971441918,
+            "max_observed": 30.949041380154085
+          },
+          "execution_ms": {
+            "min": 0.12424200031091459,
+            "median": 0.16605749988229945,
+            "p95": 0.3110252492660948,
+            "p99": 0.46204293043047073,
+            "max_observed": 1.8207979992439505
+          },
+          "response_ms": {
+            "min": 0.2460827581671765,
+            "median": 1.3093033330733306,
+            "p95": 2.35426804256349,
+            "p99": 10.152549712966064,
+            "max_observed": 31.26702638110146
+          },
+          "feedback_age_ms": {
+            "min": 0.5019330019422341,
+            "median": 10.581481001281645,
+            "p95": 11.669687650100968,
+            "p99": 16.870899220793945,
+            "max_observed": 27.479252999910386
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "pair": 2,
+      "architecture": "concurrent",
+      "status": "completed",
+      "requested_duration_s": 60.0,
+      "warmup_s": 10.0,
+      "poll_interval_s": 1,
+      "collection_gaps": 0,
+      "backend_pid": 4447,
+      "session_id": "e8e3b809-2004-4ba9-b8dc-7fe6fba5eaed",
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "interval_ms": 10.0,
+      "serial_worker_pid": 4457,
+      "firmware_banner": null,
+      "throttled_start": 0,
+      "window_start_s": 10861.545315576,
+      "window_end_s": 10921.545315576,
+      "throttled_end": 0,
+      "collection_elapsed_s": 60.135840981,
+      "summary": {
+        "samples": 6000,
+        "deadline_misses": 81,
+        "deadline_miss_fraction": 0.0135,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 0.40196700138039887,
+            "median": 10.363758499806863,
+            "p95": 10.61630455096747,
+            "p99": 12.551290019509937,
+            "max_observed": 45.38212999977986
+          },
+          "release_jitter_ms": {
+            "min": 0.09480704648012761,
+            "median": 1.109824891500466,
+            "p95": 2.1242855026684992,
+            "p99": 12.99292806961604,
+            "max_observed": 36.7866558553942
+          },
+          "execution_ms": {
+            "min": 0.12588999925355893,
+            "median": 0.1578169994900236,
+            "p95": 0.26681985045797774,
+            "p99": 0.3328005602452322,
+            "max_observed": 3.505869999571587
+          },
+          "response_ms": {
+            "min": 0.24099304573610425,
+            "median": 1.28705465249368,
+            "p95": 2.295797214628692,
+            "p99": 13.277077499205918,
+            "max_observed": 37.163918856094824
+          },
+          "feedback_age_ms": {
+            "min": 3.262275000452064,
+            "median": 4.3947234998995555,
+            "p95": 5.408993301716691,
+            "p99": 16.665017299383187,
+            "max_observed": 28.51686899884953
+          }
+        }
+      }
+    },
+    {
+      "index": 4,
+      "pair": 2,
+      "architecture": "sequential",
+      "status": "completed",
+      "requested_duration_s": 60.0,
+      "warmup_s": 10.0,
+      "poll_interval_s": 1,
+      "collection_gaps": 0,
+      "backend_pid": 4468,
+      "session_id": "4913761b-d971-4eed-b867-05e06ce1f513",
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "interval_ms": 10.0,
+      "serial_worker_pid": null,
+      "firmware_banner": null,
+      "throttled_start": 0,
+      "window_start_s": 10935.725036344,
+      "window_end_s": 10995.725036344,
+      "throttled_end": 0,
+      "collection_elapsed_s": 60.12860920800085,
+      "summary": {
+        "samples": 6000,
+        "deadline_misses": 76,
+        "deadline_miss_fraction": 0.012666666666666666,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 0.43594899943855125,
+            "median": 10.423320499285182,
+            "p95": 10.85915380044753,
+            "p99": 14.167489611336945,
+            "max_observed": 39.45894800017413
+          },
+          "release_jitter_ms": {
+            "min": 0.10092262164107524,
+            "median": 1.047494637532509,
+            "p95": 2.1262215065689816,
+            "p99": 15.980794537063058,
+            "max_observed": 32.74158751264622
+          },
+          "execution_ms": {
+            "min": 0.09162999958789442,
+            "median": 0.2970309997181175,
+            "p95": 0.5986604999634437,
+            "p99": 0.6929780298014522,
+            "max_observed": 1.643221001359052
+          },
+          "response_ms": {
+            "min": 0.32061075762612745,
+            "median": 1.38904674895457,
+            "p95": 2.5497586633719043,
+            "p99": 16.45930027127179,
+            "max_observed": 33.74715351310442
+          },
+          "feedback_age_ms": {
+            "min": 1.017321001199889,
+            "median": 8.539602500604815,
+            "p95": 9.599093549331883,
+            "p99": 9.847548780126091,
+            "max_observed": 11.519289999341709
+          }
+        }
+      }
+    },
+    {
+      "index": 5,
+      "pair": 3,
+      "architecture": "sequential",
+      "status": "completed",
+      "requested_duration_s": 60.0,
+      "warmup_s": 10.0,
+      "poll_interval_s": 1,
+      "collection_gaps": 0,
+      "backend_pid": 4484,
+      "session_id": "af76341d-ad4f-4048-acf1-3cdff3f460d3",
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "interval_ms": 10.0,
+      "serial_worker_pid": null,
+      "firmware_banner": null,
+      "throttled_start": 0,
+      "window_start_s": 11009.83823339,
+      "window_end_s": 11069.83823339,
+      "throttled_end": 0,
+      "collection_elapsed_s": 60.07809334999911,
+      "summary": {
+        "samples": 6000,
+        "deadline_misses": 79,
+        "deadline_miss_fraction": 0.013166666666666667,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 0.38937399949645624,
+            "median": 10.433003501020721,
+            "p95": 10.840560449560144,
+            "p99": 12.707106829930227,
+            "max_observed": 44.33024399986607
+          },
+          "release_jitter_ms": {
+            "min": 0.05526574022951536,
+            "median": 1.0738827631939785,
+            "p95": 2.139379105756234,
+            "p99": 10.74860224600343,
+            "max_observed": 34.93414810327522
+          },
+          "execution_ms": {
+            "min": 0.1647059998504119,
+            "median": 0.29724400064878864,
+            "p95": 0.6119709005361074,
+            "p99": 0.8317060402259815,
+            "max_observed": 1.9007410010090098
+          },
+          "response_ms": {
+            "min": 0.3062067426071735,
+            "median": 1.4045562702449388,
+            "p95": 2.553533677382802,
+            "p99": 11.158027245437554,
+            "max_observed": 36.10686410320341
+          },
+          "feedback_age_ms": {
+            "min": 0.0693340007273946,
+            "median": 7.463698501851468,
+            "p95": 8.544093999989855,
+            "p99": 9.081746090196257,
+            "max_observed": 11.1547780015826
+          }
+        }
+      }
+    },
+    {
+      "index": 6,
+      "pair": 3,
+      "architecture": "concurrent",
+      "status": "completed",
+      "requested_duration_s": 60.0,
+      "warmup_s": 10.0,
+      "poll_interval_s": 1,
+      "collection_gaps": 0,
+      "backend_pid": 4496,
+      "session_id": "89793306-98f7-4b78-a267-2f3341bc530f",
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "interval_ms": 10.0,
+      "serial_worker_pid": 4506,
+      "firmware_banner": null,
+      "throttled_start": 0,
+      "window_start_s": 11084.111059803,
+      "window_end_s": 11144.111059803,
+      "throttled_end": 0,
+      "collection_elapsed_s": 60.090288933999545,
+      "summary": {
+        "samples": 6000,
+        "deadline_misses": 77,
+        "deadline_miss_fraction": 0.012833333333333334,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 0.4110409990971675,
+            "median": 10.379741001088405,
+            "p95": 10.678463549811568,
+            "p99": 13.285585809808303,
+            "max_observed": 42.970757000148296
+          },
+          "release_jitter_ms": {
+            "min": 0.0902367592061637,
+            "median": 1.0818699456649483,
+            "p95": 2.150923028966645,
+            "p99": 13.201801681952945,
+            "max_observed": 33.869663853693055
+          },
+          "execution_ms": {
+            "min": 0.13303900050232187,
+            "median": 0.17011300042213406,
+            "p95": 0.30959970008552773,
+            "p99": 0.42999426885216985,
+            "max_observed": 1.7330169994238531
+          },
+          "response_ms": {
+            "min": 0.2642567578732269,
+            "median": 1.276198097912129,
+            "p95": 2.3572920096739836,
+            "p99": 13.437770192485923,
+            "max_observed": 34.24142685435072
+          },
+          "feedback_age_ms": {
+            "min": 2.402766001978307,
+            "median": 9.107014000619529,
+            "p95": 10.171201199227653,
+            "p99": 13.780390860683848,
+            "max_observed": 33.09653799988155
+          }
+        }
+      }
+    },
+    {
+      "index": 7,
+      "pair": 4,
+      "architecture": "concurrent",
+      "status": "completed",
+      "requested_duration_s": 60.0,
+      "warmup_s": 10.0,
+      "poll_interval_s": 1,
+      "collection_gaps": 0,
+      "backend_pid": 4519,
+      "session_id": "63a42ec2-2f3a-4078-be62-c84aac8c079d",
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "interval_ms": 10.0,
+      "serial_worker_pid": 4529,
+      "firmware_banner": null,
+      "throttled_start": 0,
+      "window_start_s": 11158.496715776,
+      "window_end_s": 11218.496715776,
+      "throttled_end": 0,
+      "collection_elapsed_s": 60.13013574800061,
+      "summary": {
+        "samples": 6000,
+        "deadline_misses": 76,
+        "deadline_miss_fraction": 0.012666666666666666,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 0.36500399983196985,
+            "median": 10.365239500970347,
+            "p95": 10.633457800031465,
+            "p99": 13.706801860662395,
+            "max_observed": 43.156879999514786
+          },
+          "release_jitter_ms": {
+            "min": 0.08274334140878636,
+            "median": 1.1046976069337688,
+            "p95": 2.135183785321715,
+            "p99": 11.013108423721896,
+            "max_observed": 33.560002859303495
+          },
+          "execution_ms": {
+            "min": 0.1274639998882776,
+            "median": 0.15761299982841592,
+            "p95": 0.2796944515466748,
+            "p99": 0.3604881507635583,
+            "max_observed": 2.1113540005899267
+          },
+          "response_ms": {
+            "min": 0.23255934138433076,
+            "median": 1.278444141462387,
+            "p95": 2.317751462760498,
+            "p99": 11.198206206936485,
+            "max_observed": 33.885690858369344
+          },
+          "feedback_age_ms": {
+            "min": 3.0778370000916766,
+            "median": 4.994837001504493,
+            "p95": 6.034121950779081,
+            "p99": 16.258008751465244,
+            "max_observed": 34.13476900095702
+          }
+        }
+      }
+    },
+    {
+      "index": 8,
+      "pair": 4,
+      "architecture": "sequential",
+      "status": "completed",
+      "requested_duration_s": 60.0,
+      "warmup_s": 10.0,
+      "poll_interval_s": 1,
+      "collection_gaps": 0,
+      "backend_pid": 4539,
+      "session_id": "c47bdd1c-9e36-4c84-95c2-b3e08210ae43",
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "interval_ms": 10.0,
+      "serial_worker_pid": null,
+      "firmware_banner": null,
+      "throttled_start": 0,
+      "window_start_s": 11232.665361301,
+      "window_end_s": 11292.665361301,
+      "throttled_end": 0,
+      "collection_elapsed_s": 60.130455778000396,
+      "summary": {
+        "samples": 6000,
+        "deadline_misses": 78,
+        "deadline_miss_fraction": 0.013,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 0.30544800029019825,
+            "median": 10.414562500045577,
+            "p95": 10.887716849629214,
+            "p99": 13.09159238900978,
+            "max_observed": 44.76983399945311
+          },
+          "release_jitter_ms": {
+            "min": 0.09001367470773403,
+            "median": 1.0622435293043964,
+            "p95": 2.1280856895828038,
+            "p99": 10.936185635710043,
+            "max_observed": 35.40689524925256
+          },
+          "execution_ms": {
+            "min": 0.14244600060919765,
+            "median": 0.30153050010994775,
+            "p95": 0.6200809499205207,
+            "p99": 0.82000659986079,
+            "max_observed": 2.6427290013089078
+          },
+          "response_ms": {
+            "min": 0.3197105779690901,
+            "median": 1.4059789646125864,
+            "p95": 2.546365974922083,
+            "p99": 11.39185751626433,
+            "max_observed": 36.53594324896403
+          },
+          "feedback_age_ms": {
+            "min": 0.14479800120170694,
+            "median": 2.1502350000446313,
+            "p95": 3.227256301761372,
+            "p99": 4.429763780244689,
+            "max_observed": 9.682793001047685
+          }
+        }
+      }
+    },
+    {
+      "index": 9,
+      "pair": 5,
+      "architecture": "sequential",
+      "status": "completed",
+      "requested_duration_s": 60.0,
+      "warmup_s": 10.0,
+      "poll_interval_s": 1,
+      "collection_gaps": 0,
+      "backend_pid": 4551,
+      "session_id": "8fe4e662-4537-45cc-a4b7-b22ef13e1216",
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "interval_ms": 10.0,
+      "serial_worker_pid": null,
+      "firmware_banner": null,
+      "throttled_start": 0,
+      "window_start_s": 11306.729459963,
+      "window_end_s": 11366.729459963,
+      "throttled_end": 0,
+      "collection_elapsed_s": 60.07677031999992,
+      "summary": {
+        "samples": 6000,
+        "deadline_misses": 74,
+        "deadline_miss_fraction": 0.012333333333333333,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 0.48642999900039285,
+            "median": 10.41649599937955,
+            "p95": 10.852831449847145,
+            "p99": 12.675763499501075,
+            "max_observed": 38.91879299953871
+          },
+          "release_jitter_ms": {
+            "min": 0.08807298399915453,
+            "median": 1.0275156500938465,
+            "p95": 2.132781741238432,
+            "p99": 15.238222375573985,
+            "max_observed": 29.817310534781427
+          },
+          "execution_ms": {
+            "min": 0.1206680008181138,
+            "median": 0.30420599978242535,
+            "p95": 0.6066359496799123,
+            "p99": 0.7659692197194093,
+            "max_observed": 3.4771620012179483
+          },
+          "response_ms": {
+            "min": 0.24914798450481612,
+            "median": 1.3826491658619489,
+            "p95": 2.5830169500295597,
+            "p99": 15.647682532944623,
+            "max_observed": 30.83283853447938
+          },
+          "feedback_age_ms": {
+            "min": 0.03316700167488307,
+            "median": 1.7399310008840985,
+            "p95": 10.768970101617015,
+            "p99": 11.054318341521139,
+            "max_observed": 11.582944000110729
+          }
+        }
+      }
+    },
+    {
+      "index": 10,
+      "pair": 5,
+      "architecture": "concurrent",
+      "status": "completed",
+      "requested_duration_s": 60.0,
+      "warmup_s": 10.0,
+      "poll_interval_s": 1,
+      "collection_gaps": 0,
+      "backend_pid": 4563,
+      "session_id": "c3b6a4ac-93e1-4795-8528-a24184a7504d",
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      },
+      "interval_ms": 10.0,
+      "serial_worker_pid": 4573,
+      "firmware_banner": null,
+      "throttled_start": 0,
+      "window_start_s": 11380.813484039,
+      "window_end_s": 11440.813484039,
+      "throttled_end": 0,
+      "collection_elapsed_s": 60.130497792000824,
+      "summary": {
+        "samples": 6000,
+        "deadline_misses": 75,
+        "deadline_miss_fraction": 0.0125,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 0.4404299997986527,
+            "median": 10.37308699960704,
+            "p95": 10.726819249794062,
+            "p99": 13.643660539528499,
+            "max_observed": 41.863034000925836
+          },
+          "release_jitter_ms": {
+            "min": 0.10478228068677709,
+            "median": 1.128586926824937,
+            "p95": 2.156042461137986,
+            "p99": 11.322019743474819,
+            "max_observed": 37.3850155974651
+          },
+          "execution_ms": {
+            "min": 0.12476000119931996,
+            "median": 0.16439049977634568,
+            "p95": 0.32194884997807094,
+            "p99": 0.5469779305713033,
+            "max_observed": 2.3490959993068827
+          },
+          "response_ms": {
+            "min": 0.2645992808538722,
+            "median": 1.3175017820685753,
+            "p95": 2.3620775023118767,
+            "p99": 11.538772684307338,
+            "max_observed": 37.76072259643115
+          },
+          "feedback_age_ms": {
+            "min": 0.5393669980549021,
+            "median": 10.628805999658653,
+            "p95": 11.902484800975799,
+            "p99": 14.321603859716587,
+            "max_observed": 28.75393999966036
+          }
+        }
+      }
+    }
+  ],
+  "status": "completed"
+}

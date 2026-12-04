@@ -14,6 +14,42 @@ from simulation.service import SimulationService
 from websocket_api import RobotWebSocket
 
 
+def test_proximity_inhibition_stops_execution_without_automatic_restart():
+    async def scenario():
+        esp = MagicMock()
+        sensor = {"available": True, "valid": True, "state": "blocked", "latched": True}
+        esp.get_feedback.return_value = {"position": [2048] * 3, "proximity": sensor}
+        control = RobotControl(esp)
+        control.control_enabled = True
+        task = asyncio.create_task(control.run())
+        try:
+            await asyncio.sleep(0.025)
+            assert not control.control_enabled
+            assert control.physical.phase == "cancelled"
+            assert "Proximity:proximity_stop" in control.warnings
+            esp.request_stop.assert_called()
+            sensor.update(state="clear", latched=True)
+            await asyncio.sleep(0.025)
+            assert not control.control_enabled
+            esp.arm_control.assert_not_called()
+        finally:
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+
+    asyncio.run(scenario())
+
+
+def test_real_run_rejects_unknown_echo_before_arming():
+    esp = MagicMock()
+    esp.get_feedback.return_value = {
+        "proximity": {"available": True, "valid": False, "state": "unknown", "latched": True}
+    }
+    control = RobotControl(esp)
+    with pytest.raises(ValueError, match="Presence sensor"):
+        control.enable()
+    esp.arm_control.assert_not_called()
+
+
 def test_dashboard_run_holds_measured_pose_instead_of_previous_targets(tmp_path):
     async def scenario():
         esp = MagicMock()

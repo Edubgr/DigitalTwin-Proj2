@@ -167,7 +167,10 @@ def test_real_scope_preserves_trajectory_and_dashboard_targets_take_control(simu
 def test_pose_reset_uses_profile_mapping_not_operational_slider_window(simulation):
     simulation.reset_reference({"joint_names": NAMES, "points": [{"t": 0, "q": [0.2, 1.0, -0.1]}]})
     assert simulation.snapshot()["joint_position"] == pytest.approx([0.2, 1.0, -0.1])
-    assert simulation.snapshot()["position"][0] == pytest.approx(90 + np.rad2deg(0.2))
+    joint = simulation.description.joints[0]
+    assert simulation.snapshot()["position"][0] == pytest.approx(
+        joint.zero_degrees + joint.direction * np.rad2deg(0.2)
+    )
     assert not simulation.running
 
 

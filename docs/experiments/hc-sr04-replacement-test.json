@@ -1,0 +1,1085 @@
+{
+  "test": "replacement_sensor_live_telemetry",
+  "samples": [
+    {
+      "elapsed_s": 0.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 51.82404899696121
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 0.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 20.047644998441683
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 0.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 45.19849100196734
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 0.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 10.569816000090213
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 0.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 35.65860600140877
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 1.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 61.72888199976296
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 1.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 27.73851299850503
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 1.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 52.9110410012363
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 1.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 18.16614599857712
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 1.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 44.54352200136054
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 2.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 8.902366000053007
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 2.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 33.9279519985721
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 2.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 60.25658100095461
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 2.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 25.216555000311928
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 2.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 50.44015699860756
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 3.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 15.338650000136113
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 3.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 40.551138999086106
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 3.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 5.396816999360453
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 3.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 31.405869001260726
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 3.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 57.16672099931748
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 4.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 22.38035999974818
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 4.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 47.111238999437774
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 4.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 12.833459999033948
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 4.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 39.48612999834586
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 4.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 8.840123998903437
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 5.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 37.740243999956874
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 5.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 66.64989199867705
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 5.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 36.028349002008326
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 5.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 68.22147899816628
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 5.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 37.66497500080732
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 6.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 66.54994700016687
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 6.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 43.8786639997852
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 6.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 11.788942001439864
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 6.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 40.56285200320417
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 6.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 69.09587699788972
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 7.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 42.89343300028122
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 7.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 71.78645499749109
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 7.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 42.16583400106174
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 7.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 14.945395001414
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 7.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 45.144173999724444
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 8.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 13.8151079970703
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 8.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 42.9653599995072
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 8.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 17.851105998270214
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 8.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 46.72748500073794
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 8.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 14.586707000271417
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 9.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 42.49161399915465
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 9.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 71.84588099931716
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 9.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 41.75773200156982
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 9.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 69.83236400134047
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 9.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 41.81423799949698
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 10.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 71.15204199959408
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 10.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 40.08030999946641
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 10.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 13.694939998240443
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 10.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 42.044970999326324
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 10.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 10.765089997206815
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 11.0,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 43.46276100046816
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 11.2,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 17.184424001228763
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 11.4,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 46.249619000504026
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 11.6,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 19.417350997158792
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    },
+    {
+      "elapsed_s": 11.8,
+      "proximity": {
+        "available": true,
+        "valid": false,
+        "state": "unknown",
+        "distance_mm": null,
+        "latched": true,
+        "age_ms": 51.08777200008626
+      },
+      "telemetry_valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "run": false
+    }
+  ]
+}

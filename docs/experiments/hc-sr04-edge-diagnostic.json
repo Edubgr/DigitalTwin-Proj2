@@ -1,0 +1,144 @@
+{
+  "diagnostics": [
+    {
+      "pings": 14,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 14,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 31,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 30,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 48,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 47,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 64,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 64,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 81,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 80,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 98,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 97,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 114,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 114,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 131,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 130,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 148,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 147,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 164,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 164,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 181,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 180,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 198,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 197,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 214,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 214,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 231,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 230,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    },
+    {
+      "pings": 248,
+      "rises": 0,
+      "falls": 0,
+      "timeouts": 247,
+      "pulse_us": 0,
+      "max_trigger_us": 1873,
+      "echo_level": 0
+    }
+  ],
+  "states": {
+    "0": 1566
+  },
+  "feedback_frames": 1567,
+  "duration_s": 16
+}

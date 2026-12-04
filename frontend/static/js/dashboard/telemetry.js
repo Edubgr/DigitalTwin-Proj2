@@ -1,4 +1,5 @@
 function updateFeedback(data) {
+  window.renderProximity(data.telemetry?.proximity, data.execution);
   window.renderExecutionWarnings(
     document.getElementById("executionWarnings"),
     data.execution?.warnings,

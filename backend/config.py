@@ -28,4 +28,7 @@ PHYSICAL_PID_CONFIG_PATH = BASE_DIR / "physical_pid_config.json"
 FEEDBACK_TIMEOUT = 0.25
 COMMAND_ACK_TIMEOUT = 0.25
 EXECUTION_LEASE_TIMEOUT = 3.0
+HOST_ARCHITECTURE = os.getenv("HOST_ARCHITECTURE", "current_asyncio_backend")
+if HOST_ARCHITECTURE not in ("current_asyncio_backend", "sequential", "concurrent"):
+    raise ValueError("HOST_ARCHITECTURE must be current_asyncio_backend, sequential or concurrent")
 EXPERIMENT_DB = os.getenv("EXPERIMENT_DB", str(BASE_DIR / "data" / "experiments.sqlite"))

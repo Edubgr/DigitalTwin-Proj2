@@ -24,8 +24,11 @@ class PhysicalExecution:
         self.stall_since = []
         self.stall_position = []
         self.warnings = []
+        self.paused_at = None
+        self.phase_before_pause = None
 
     def arm(self, positions):
+        self.paused_at = None
         self.path = None
         self.phase = "holding"
         self.error = None
@@ -58,12 +61,38 @@ class PhysicalExecution:
         return path
 
     def cancel(self, reason="Execution interrupted"):
+        self.paused_at = None
         self.path = None
         self.velocity = [0.0] * len(self.reference)
         self.phase = "cancelled"
         self.error = reason
 
+    def pause(self, now):
+        if self.paused_at is not None:
+            return
+        self.paused_at = now
+        self.phase_before_pause = self.phase
+        self.phase = "paused"
+        self.velocity = [0.0] * len(self.reference)
+
+    def resume(self, now, positions):
+        if self.paused_at is None:
+            return
+        self.started_at += now - self.paused_at
+        self.paused_at = None
+        self.phase = self.phase_before_pause
+        self.reference = list(positions)
+        self.velocity = [0.0] * len(positions)
+        self.previous_measurement = None
+        self.previous_measurement_at = None
+        self.measured_speed = None
+        self.settled = 0
+        self.stall_since = [None] * len(positions)
+        self.stall_position = list(positions)
+
     def update(self, now, interval, desired, positions, telemetry, model):
+        if self.paused_at is not None:
+            return self.reference
         self.warnings = []
         elapsed = now - self.started_at
         target = self.path.sample(elapsed) if self.path is not None else list(desired)

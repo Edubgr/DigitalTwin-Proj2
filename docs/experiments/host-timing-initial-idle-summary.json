@@ -1,0 +1,94 @@
+{
+  "schema": "host-loop-collection-v1",
+  "source": "http://eduardo.local:8000",
+  "architecture": "current_asyncio_backend",
+  "software": {
+    "source_sha256": "8eb8b19aa5d29850ed139a2cf59fd028ddd925648c65988e1bd599fedfbad613",
+    "source_files": [
+      "timing.py",
+      "control.py",
+      "serial_manager.py",
+      "execution.py",
+      "pid.py",
+      "motor_controller.py",
+      "config.py"
+    ],
+    "python": "3.13.5",
+    "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+  },
+  "session_id": "18f2c532-960f-4474-8897-9151daf300e6",
+  "requested_duration_s": 15.0,
+  "elapsed_s": 15.115821299841627,
+  "poll_interval_s": 1.0,
+  "interval_ms": 10.0,
+  "collection_gaps": 0,
+  "error": null,
+  "scenario": "Initial passive validation: physical RUN off; collector sends no motion commands; browser and background load uncontrolled",
+  "summary": {
+    "samples": 1504,
+    "deadline_misses": 27,
+    "deadline_miss_fraction": 0.01795212765957447,
+    "schedule_resets": 0,
+    "metrics_ms": {
+      "period_ms": {
+        "min": 0.27024199971492635,
+        "median": 10.34563650000564,
+        "p95": 12.259248949976605,
+        "p99": 15.498687179542689,
+        "max_observed": 40.545337000367
+      },
+      "release_jitter_ms": {
+        "min": 0.14125356665317668,
+        "median": 1.1860221043207275,
+        "p95": 4.476686762018286,
+        "p99": 18.295821592937504,
+        "max_observed": 31.62261070610839
+      },
+      "execution_ms": {
+        "min": 0.06042600034561474,
+        "median": 0.1315654999416438,
+        "p95": 0.19565910010896911,
+        "p99": 0.22619892008151515,
+        "max_observed": 0.2742420001595747
+      },
+      "response_ms": {
+        "min": 0.21557653872150695,
+        "median": 1.3216390775596665,
+        "p95": 4.62614300668065,
+        "p99": 18.437470162707545,
+        "max_observed": 31.77796270665567
+      },
+      "feedback_age_ms": {
+        "min": 0.7638109991603415,
+        "median": 6.186614999478479,
+        "p95": 8.443831850172494,
+        "p99": 10.591719918875242,
+        "max_observed": 27.02485799909482
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/experiments/host-timing-initial-idle-cycles.csv.gz",
+      "sha256": "c964ab962b4ef3e852859ebbf69bf893d278c2f046909f93867e6904dbfdfb5e"
+    },
+    {
+      "path": "docs/experiments/host-timing-initial-idle-cycles.jsonl.gz",
+      "sha256": "a3dacb3297d42629d4bb1535b9dbc7819bf8ddb0b591a64c1ab20e1d43c1cbfe"
+    }
+  ],
+  "observed_states": {
+    "real_running": [
+      false
+    ],
+    "simulation_running": [
+      false
+    ],
+    "feedback_valid": [
+      true
+    ],
+    "proximity_state": [
+      "clear"
+    ]
+  }
+}

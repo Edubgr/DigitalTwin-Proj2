@@ -13,6 +13,7 @@ from motor_controller import MotorController
 from pid import PID
 from pid_config import finite_number, pid_snapshot
 from test_profiles import PROFILE_DURATIONS, evaluate_profile
+from timing import LoopTiming
 
 
 def adc_to_degree(adc):
@@ -23,6 +24,16 @@ def adc_to_degree(adc):
 class RobotControl:
     def __init__(self, esp32):
         self.esp32 = esp32
+        self.sequential_io = getattr(esp32, "sequential_io", False) is True
+        self.architecture = (
+            "sequential"
+            if self.sequential_io
+            else (
+                "concurrent"
+                if getattr(esp32, "architecture", None) == "concurrent"
+                else "current_asyncio_backend"
+            )
+        )
         self.pid = [PID(**DEFAULT_PID_GAINS) for _ in range(MOTOR_COUNT)]
         self.physical_pid = [PID(**DEFAULT_PHYSICAL_PID_GAINS) for _ in range(MOTOR_COUNT)]
         self.targets = [0.0] * MOTOR_COUNT
@@ -44,6 +55,7 @@ class RobotControl:
         self.test_profile_start = None
         self.timestamp = time.perf_counter()
         self.overruns = 0
+        self.timing = LoopTiming(CONTROL_INTERVAL, architecture=self.architecture)
         self.physical = PhysicalExecution()
         self.warnings = {}
         self.owner_id = None
@@ -52,6 +64,11 @@ class RobotControl:
         self.recording_active = False
         self.recent_simulation = deque(maxlen=100)
         self._last_real_sample = None
+        self.proximity_paused = False
+        self.proximity_resuming = False
+        self._proximity_started_at = None
+        self._proximity_sim_running = False
+        self._proximity_boot_id = None
 
     def _build_controller(self):
         self.controller = MotorController(self.physical_pid)
@@ -115,6 +132,13 @@ class RobotControl:
         """Legacy viewer command: enable the physical controller only."""
         if self.control_enabled:
             return
+        sensor = self.esp32.get_feedback().get("proximity")
+        if (
+            isinstance(sensor, dict)
+            and sensor.get("available")
+            and (not sensor.get("valid") or sensor.get("state") != "clear")
+        ):
+            raise ValueError("Presence sensor inhibits motion: check sensor status and clearance")
         if len(self.pid) != MOTOR_COUNT:
             raise ValueError("The current hardware has exactly 3 motors")
         if not self.hardware_available:
@@ -131,6 +155,7 @@ class RobotControl:
         self.targets[:] = positions
         self.physical.arm(positions)
         self.warnings.pop("Robot connection:communication_lost", None)
+        self.warnings.pop("Proximity:proximity_stop", None)
         if self.simulation is not None:
             self.simulation.pause()
             self.simulation.use_external_targets()
@@ -147,6 +172,14 @@ class RobotControl:
     def start_execution(self, mode, *, hold_current=False):
         if type(hold_current) is not bool:
             raise ValueError("hold_current must be a boolean")
+        sensor = self.esp32.get_feedback().get("proximity")
+        if (
+            mode != "simulation"
+            and isinstance(sensor, dict)
+            and sensor.get("available")
+            and (not sensor.get("valid") or sensor.get("state") != "clear")
+        ):
+            raise ValueError("Presence sensor inhibits motion: check sensor status and clearance")
         if mode not in ("simulation", "both", "real"):
             raise ValueError("Invalid execution mode")
         if mode != "real":
@@ -154,9 +187,7 @@ class RobotControl:
                 raise ValueError("Simulator unavailable")
             self.simulation.require_ready()
         if mode != "simulation" and not self.hardware_available:
-            raise ValueError(
-                "Real mode requires current FB2 firmware, recent telemetry and a 3-motor profile"
-            )
+            raise ValueError("Robot unavailable: check ESP32 USB connection and recent telemetry")
         self.stop_motors()
         desired = self.targets.copy()
         if hold_current:
@@ -181,6 +212,20 @@ class RobotControl:
         if not self.control_enabled or not self.hardware_available:
             raise ValueError("Arming interrupted by unavailable telemetry")
         positions = self._positions(self.esp32.get_feedback())
+        if self.proximity_resuming:
+            now = time.perf_counter()
+            self.physical.resume(now, positions)
+            if self.test_profile_start is not None:
+                self.test_profile_start += now - self._proximity_started_at
+            self.controller.reset(enabled=True)
+            self.proximity_paused = self.proximity_resuming = False
+            self._proximity_started_at = None
+            self.arming = False
+            if self._proximity_sim_running and self.simulation is not None:
+                self.simulation.start()
+            self.warnings.pop("Proximity:proximity_pause", None)
+            self.record_event("proximity_resume")
+            return
         self.physical.arm(positions)
         if hold_current:
             self.targets[:] = positions
@@ -191,6 +236,10 @@ class RobotControl:
         self.arming = False
 
     def stop_motors(self, reason="Execution interrupted", *, communication_error=False):
+        self.proximity_paused = self.proximity_resuming = False
+        self._proximity_started_at = None
+        self._proximity_sim_running = False
+        self.warnings.pop("Proximity:proximity_pause", None)
         self.activation_epoch += 1
         self.control_enabled = False
         self.arming = False
@@ -211,7 +260,79 @@ class RobotControl:
         )
         self.recording_active = False
 
+    def update_proximity_interlock(self, telemetry, now):
+        """Pause an active IR run; only firmware-confirmed 2 s clearance permits resume."""
+        if not self.control_enabled:
+            return
+        sensor = telemetry.get("proximity")
+        if self.proximity_paused and (
+            not telemetry.get("valid")
+            or not isinstance(sensor, dict)
+            or not sensor.get("available")
+            or not sensor.get("valid")
+            or telemetry.get("boot_id") != self._proximity_boot_id
+        ):
+            self.stop_motors("Telemetry lost during presence pause", communication_error=True)
+            return
+        if not isinstance(sensor, dict) or not sensor.get("available"):
+            return
+        blocked = sensor.get("state") != "clear"
+        interrupted = blocked or sensor.get("latched") and not self.arming
+        if not sensor.get("valid") or (interrupted and sensor.get("kind") != "infrared"):
+            self.stop_motors("Presence interlock: execution stopped")
+            self.warn(
+                "Proximity", "Check sensor status before restarting RUN", code="proximity_stop"
+            )
+            return
+        if sensor.get("kind") != "infrared":
+            return
+        if interrupted and not self.proximity_paused:
+            self.proximity_paused = True
+            self._proximity_started_at = now
+            self._proximity_boot_id = telemetry.get("boot_id")
+            self.physical.pause(now)
+            self._proximity_sim_running = bool(self.simulation and self.simulation.running)
+            if self._proximity_sim_running:
+                self.simulation.pause(preserve_reference=True)
+            self.controller.reset()
+            self._joint_control_revision += 1
+            self.esp32.request_stop()
+            self.arming = False
+            self.warn(
+                "Proximity",
+                "Motion paused; automatic resume after 2 seconds clear",
+                code="proximity_pause",
+            )
+            self.record_event("proximity_pause")
+        if not self.proximity_paused:
+            return
+        if blocked:
+            if self.proximity_resuming:
+                self.esp32.request_stop()
+            self.proximity_resuming = self.arming = False
+            return
+        # Six-field IR telemetry proves the deployed firmware enforces the delay.
+        if sensor.get("clear_remaining_ms") != 0:
+            self.stop_motors("Infrared firmware requires the 2-second clearance protocol")
+            return
+        if not self.proximity_resuming:
+            if not self.hardware_available:
+                self.stop_motors(
+                    "Invalid telemetry during presence resume", communication_error=True
+                )
+                return
+            try:
+                self.esp32.arm_control()
+            except (ConnectionError, OSError) as exc:
+                self.stop_motors(str(exc), communication_error=True)
+                return
+            self.proximity_resuming = self.arming = True
+            self.arm_started_at = now
+            self.arm_hold_current = False
+
     def start_physical_trajectory(self, data):
+        if self.proximity_paused:
+            raise ValueError("Execution paused by presence sensor")
         if self.arming:
             raise ValueError("Wait for the ESP32 arming acknowledgement")
         if not self.control_enabled or not self.hardware_available or self.simulation is None:
@@ -261,6 +382,8 @@ class RobotControl:
         self._update_profile(self.test_profile_start)
 
     def _update_profile(self, now):
+        if self.proximity_paused:
+            return
         if not self.test_profile_active or self.test_profile_name is None:
             return
         elapsed = max(0, now - self.test_profile_start)
@@ -276,9 +399,12 @@ class RobotControl:
 
     def execution_state(self):
         return {
+            "architecture": self.architecture,
             "mode": self.execution_mode,
             "joint_enabled": self.joint_enabled.copy(),
             "real_running": self.control_enabled,
+            "proximity_paused": self.proximity_paused,
+            "proximity_resuming": self.proximity_resuming,
             "running": self.control_enabled
             or (self.simulation is not None and self.simulation.running),
             "test_running": self.test_running,
@@ -364,6 +490,7 @@ class RobotControl:
             allowed=lambda: (
                 self.control_enabled
                 and self.hardware_available
+                and (not self.proximity_paused or self.proximity_resuming)
                 and revision == self._joint_control_revision
             ),
         )
@@ -446,6 +573,7 @@ class RobotControl:
                     for name in ("mujoco", "numpy", "pyserial", "xacro", "fastapi")
                 },
                 "mode": self.execution_mode,
+                "host_architecture": self.architecture,
                 "test_profile": {
                     "name": self.test_profile_name,
                     "motor": self.test_profile_motor,
@@ -534,16 +662,23 @@ class RobotControl:
     async def run(self):
         deadline = time.perf_counter()
         while True:
+            cycle_release = deadline
+            cycle_started = time.perf_counter()
+            if self.sequential_io:
+                self.esp32.poll_input()
             self._update_profile(time.perf_counter())
             telemetry = self.esp32.get_feedback()
+            self.update_proximity_interlock(telemetry, time.perf_counter())
             positions = self._positions(telemetry)
             if self.control_enabled and self.arming:
                 if self.esp32.armed_confirmed:
                     self.finish_arming(hold_current=self.arm_hold_current)
                 elif time.perf_counter() - self.arm_started_at > 0.3:
                     self.stop_motors("ESP32 did not acknowledge arming", communication_error=True)
-            if self.control_enabled and (
-                not self.hardware_available or not self.esp32.commands_healthy
+            if (
+                self.control_enabled
+                and not self.proximity_paused
+                and (not self.hardware_available or not self.esp32.commands_healthy)
             ):
                 self.stop_motors(
                     "Invalid telemetry, serial transmission or acknowledgement",
@@ -552,6 +687,7 @@ class RobotControl:
             if (
                 self.control_enabled
                 and not self.arming
+                and not self.proximity_paused
                 and self.simulation
                 and self.simulation.description
             ):
@@ -564,11 +700,15 @@ class RobotControl:
                     self.simulation.description,
                 )
             commands = [
-                self.motor_command(i, position) if self.control_enabled and not self.arming else 0
+                self.motor_command(i, position)
+                if self.control_enabled and not self.arming and not self.proximity_paused
+                else 0
                 for i, position in enumerate(positions)
             ]
-            if self.control_enabled:
+            if self.control_enabled and (not self.proximity_paused or self.proximity_resuming):
                 self.queue_real_command(commands)
+            if self.sequential_io:
+                self.esp32.flush_output()
             if self.simulation is not None and self.simulation.running:
                 if self.control_enabled and self.simulation.reference_mode == "viewer_stream":
                     self.simulation.set_reference(self.physical.reference)
@@ -593,7 +733,18 @@ class RobotControl:
             self.record_sample(positions, commands, control_telemetry=telemetry)
             deadline += CONTROL_INTERVAL
             now = time.perf_counter()
-            if now - deadline > 5 * CONTROL_INTERVAL:
+            schedule_reset = now - deadline > 5 * CONTROL_INTERVAL
+            self.timing.record(
+                cycle_release,
+                cycle_started,
+                now,
+                telemetry,
+                real_running=self.control_enabled,
+                proximity_paused=self.proximity_paused,
+                simulation_running=bool(self.simulation and self.simulation.running),
+                schedule_reset=schedule_reset,
+            )
+            if schedule_reset:
                 self.overruns += 1
                 if self.control_enabled:
                     self.warn(

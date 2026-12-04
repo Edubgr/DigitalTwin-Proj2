@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+.pio
+wheelhouse
+**/__pycache__
+**/.pytest_cache
+backend/data
+backend/pid_config.json
+backend/physical_pid_config.json
+**/runtime.env
+*.zip
+*.log

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Control Arm Digital Twin</title>
     <link rel="stylesheet" href="/static/css/index.css?v=gripper-state-2" />
+    <link rel="stylesheet" href="/static/css/proximity.css" />
   </head>
   <body>
     <header>
@@ -139,6 +140,14 @@
             PAUSED
           </div>
           <div id="dashboardError" class="dashboard-error" role="alert"></div>
+          <div class="proximity-panel">
+            <h2>Presence sensor</h2>
+            <p id="proximityStatus" role="status">
+              Not available — sensor telemetry not received
+            </p>
+            <p>Distance: <strong id="proximityDistance">--</strong></p>
+            <p>Interlock: <span id="proximityInterlock">--</span></p>
+          </div>
           <div
             id="executionWarnings"
             class="execution-warnings"
@@ -202,6 +211,7 @@
         </section>
       </div>
     </main>
+    <script src="/static/js/proximity.js"></script>
     <script src="/static/js/warnings.js?v=clean-ui-1"></script>
     <script src="/static/js/dashboard/state.js?v=gripper-state-2"></script>
     <script src="/static/js/dashboard/simulation.js?v=clean-ui-1"></script>

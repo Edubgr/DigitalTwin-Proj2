@@ -26,8 +26,10 @@ class MovingAverage:
 
 
 class ESP32Serial:
+    BOOT_WAIT_SECONDS = 2
     RECONNECT_DELAY = 2.0
     MAX_RECONNECT_ATTEMPTS = 10
+    RECEIVE_IDLE_TIMEOUT = 1.0
 
     def __init__(self, port="COM7", baudrate=115200, filter_window=8, time_fn=None):
         self.port, self.baudrate = port, baudrate
@@ -74,6 +76,8 @@ class ESP32Serial:
         self._armed_samples = 0
         self.invalid_frames = 0
         self.coalesced_commands = 0
+        self.proximity = None
+        self.proximity_received_at = None
 
     def _invalidate(self):
         with self.lock:
@@ -87,6 +91,8 @@ class ESP32Serial:
             self._device_elapsed_ms = None
             self._device_offset = None
             self.protocol = 0
+            self.proximity = None
+            self.proximity_received_at = None
             self.applied_command = None
             self.servo_state = None
             self._servo_uncertain = False
@@ -104,8 +110,8 @@ class ESP32Serial:
     def connect(self):
         self._closing.clear()
         self._invalidate()
-        self.serial = serial.Serial(self.port, self.baudrate, timeout=0.05, write_timeout=0.15)
-        if self._closing.wait(2):
+        self.serial = self._open_serial()
+        if self._closing.wait(self.BOOT_WAIT_SECONDS):
             self.serial.close()
             return
         self.last_error = None
@@ -123,10 +129,8 @@ class ESP32Serial:
             try:
                 if self.serial is not None:
                     self.serial.close()
-                self.serial = serial.Serial(
-                    self.port, self.baudrate, timeout=0.05, write_timeout=0.15
-                )
-                if self._closing.wait(2):
+                self.serial = self._open_serial()
+                if self._closing.wait(self.BOOT_WAIT_SECONDS):
                     self.serial.close()
                     return False
                 self.last_error = None
@@ -139,14 +143,27 @@ class ESP32Serial:
                     return False
         return False
 
+    def _open_serial(self):
+        return serial.Serial(self.port, self.baudrate, timeout=0.05, write_timeout=0.15)
+
+    def _write_payload(self, payload, generation=None):
+        return self.serial.write(payload)
+
     def _read_loop(self):
         buffer = bytearray()
+        last_byte_at = self._clock()
         while self.running and not self._closing.is_set():
             try:
                 if self.serial is None:
                     break
                 epoch = self.boot_id
                 fragment = self.serial.read(min(max(self.serial.in_waiting, 1), 256))
+                if fragment:
+                    last_byte_at = self._clock()
+                elif self._clock() - last_byte_at > self.RECEIVE_IDLE_TIMEOUT:
+                    raise serial.SerialException(
+                        "ESP32 telemetry stream stalled; reconnecting USB serial"
+                    )
                 if epoch != self.boot_id:
                     buffer.clear()
                     continue
@@ -166,15 +183,54 @@ class ESP32Serial:
                     self.invalid_frames += 1
             except (serial.SerialException, OSError) as exc:
                 self.last_error = str(exc)
+                logger.warning("Serial communication interrupted: %s", exc)
                 self.running = False
                 if self._try_reconnect():
                     buffer.clear()
+                    last_byte_at = self._clock()
                     self.running = True
                 else:
                     break
 
-    def _process_data(self, line, epoch=None):
+    def _process_data(self, line, epoch=None, received_at=None):
         if epoch is not None and epoch != self.boot_id:
+            return
+        if line.startswith(("PROX1,", "IR1,")):
+            try:
+                parts = line.split(",")
+                infrared = parts[0] == "IR1"
+                if len(parts) != 5 and not (infrared and len(parts) == 6):
+                    raise ValueError("Invalid proximity frame")
+                state, latched, distance, age_ms = map(int, parts[1:5])
+                clear_remaining = int(parts[5]) if len(parts) == 6 else None
+                if clear_remaining is not None and not 0 <= clear_remaining <= 2000:
+                    raise ValueError("Invalid clearance countdown")
+                if state not in (0, 1, 2) or latched not in (0, 1) or not 0 <= age_ms <= 0xFFFFFFFF:
+                    raise ValueError("Invalid proximity status")
+                if (infrared and distance != -1) or (
+                    not infrared
+                    and (
+                        (state == 0 and distance != -1)
+                        or (state != 0 and not 20 <= distance <= 4288)
+                    )
+                ):
+                    raise ValueError("Invalid proximity distance")
+                with self.lock:
+                    if epoch is not None and epoch != self.boot_id:
+                        return
+                    self.proximity = {
+                        "state": state,
+                        "latched": bool(latched),
+                        "distance_mm": None if infrared else distance,
+                        "kind": "infrared" if infrared else "ultrasonic",
+                        "clear_remaining_ms": clear_remaining,
+                        "age_ms": age_ms,
+                    }
+                    self.proximity_received_at = (
+                        self._clock() if received_at is None else received_at
+                    )
+            except ValueError:
+                self.invalid_frames += 1
             return
         if line.startswith("READY"):
             with self.lock:
@@ -222,7 +278,7 @@ class ESP32Serial:
                     if not 0 < delta < 0x80000000:
                         self.invalid_frames += 1
                         return
-                now = self._clock()
+                now = self._clock() if received_at is None else received_at
                 if modern:
                     delta_ms = (
                         (device_ms - self.device_time_ms) & 0xFFFFFFFF
@@ -303,7 +359,13 @@ class ESP32Serial:
 
     @property
     def ready(self):
-        return self.telemetry_valid and self.protocol == 2 and not self.last_error
+        sensor = self.proximity_snapshot()
+        return (
+            self.telemetry_valid
+            and self.protocol == 2
+            and not self.last_error
+            and (not sensor["available"] or sensor["valid"] and sensor["state"] == "clear")
+        )
 
     @property
     def commands_healthy(self):
@@ -315,6 +377,12 @@ class ESP32Serial:
     def arm_control(self):
         if not self.ready:
             raise ConnectionError("ESP32 requires recent FB2 telemetry; update the firmware")
+        sensor = self.proximity_snapshot()
+        if sensor["available"]:
+            # Initial RUN or controlled resume of an already active IR-paused run.
+            with self.write_lock:
+                if self._write_payload(b"REARM\n", self._stop_generation) != 6:
+                    raise ConnectionError("ESP32 did not accept proximity rearm request")
         self._ack_progress_at = self._clock()
         self._arm_ack_id = (self.last_command_id + 1) & 0xFFFFFFFF
         self._armed_samples = 0
@@ -331,7 +399,12 @@ class ESP32Serial:
 
     @property
     def armed_confirmed(self):
-        return self.ready and self._armed_samples >= self._sample_times.maxlen
+        sensor = self.proximity_snapshot()
+        return (
+            self.ready
+            and self._armed_samples >= self._sample_times.maxlen
+            and (not sensor["available"] or not sensor["latched"])
+        )
 
     def send_command(self, m1, m2, m3, *, allowed=None):
         if self.serial is None:
@@ -339,6 +412,7 @@ class ESP32Serial:
         commands = [max(-255, min(255, int(value))) for value in (m1, m2, m3)]
         try:
             with self.write_lock:
+                generation = self._stop_generation
                 authorized = allowed is None or allowed()
                 if not authorized:
                     commands = [0, 0, 0]
@@ -353,7 +427,7 @@ class ESP32Serial:
                     payload = "CMD," + ",".join(map(str, commands)) + "\n"
                 encoded = payload.encode("ascii")
                 self._inflight_id = command_id
-                if self.serial.write(encoded) != len(encoded):
+                if self._write_payload(encoded, generation) != len(encoded):
                     raise ConnectionError("Incomplete serial write")
                 with self.lock:
                     if self.last_command_id == 0:
@@ -421,6 +495,7 @@ class ESP32Serial:
             raise RuntimeError("Gripper command already in progress")
         try:
             with self.write_lock:
+                generation = self._stop_generation
                 if allowed is not None and not allowed():
                     raise RuntimeError("RUN is not active")
                 if not self.connected:
@@ -434,7 +509,7 @@ class ESP32Serial:
                     self._servo_event.clear()
                 try:
                     payload = f"SERVO,{int(closed)}\n".encode("ascii")
-                    if self.serial.write(payload) != len(payload):
+                    if self._write_payload(payload, generation) != len(payload):
                         raise ConnectionError("Incomplete serial write")
                 except Exception:
                     self._servo_uncertain = True
@@ -485,6 +560,33 @@ class ESP32Serial:
                 "device_status": self.device_status,
                 "invalid_frames": self.invalid_frames,
                 "coalesced_commands": self.coalesced_commands,
+                "proximity": self.proximity_snapshot(now),
+            }
+
+    def proximity_snapshot(self, now=None):
+        with self.lock:
+            if self.proximity is None or self.proximity_received_at is None:
+                return {
+                    "available": False,
+                    "valid": False,
+                    "state": "unavailable",
+                    "distance_mm": None,
+                    "latched": None,
+                }
+            elapsed = max(0, (self._clock() if now is None else now) - self.proximity_received_at)
+            age_ms = self.proximity["age_ms"] + elapsed * 1000
+            fresh = self.connected and elapsed <= FEEDBACK_TIMEOUT and age_ms <= 150
+            state = ("unknown", "clear", "blocked")[self.proximity["state"]] if fresh else "stale"
+            valid = fresh and state != "unknown"
+            return {
+                "available": True,
+                "valid": valid,
+                "state": state,
+                "distance_mm": self.proximity["distance_mm"] if valid else None,
+                "latched": self.proximity["latched"],
+                "age_ms": age_ms,
+                "kind": self.proximity.get("kind", "ultrasonic"),
+                "clear_remaining_ms": self.proximity.get("clear_remaining_ms") if fresh else None,
             }
 
     def stop(self):

@@ -1,0 +1,11 @@
+{
+  "backend": true,
+  "architecture": "current_asyncio_backend",
+  "run": false,
+  "valid": true,
+  "pwm": [
+    0,
+    0,
+    0
+  ]
+}

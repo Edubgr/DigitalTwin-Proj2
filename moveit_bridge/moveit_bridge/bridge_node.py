@@ -226,6 +226,18 @@ class MoveItBridge(Node):
         response = self.call(self.scene_client, request)
         if response is None or not response.success:
             raise RuntimeError("MoveIt did not confirm the environment/payload scene")
+        if not payload:
+            # Detaching an object can return it to the world. Remove it in a
+            # second diff, after detachment, so a cleared payload is truly gone.
+            cleanup = ApplyPlanningScene.Request()
+            cleanup.scene.is_diff = True
+            cleanup.scene.robot_state.is_diff = True
+            removed = CollisionObject()
+            removed.id, removed.operation = "twin-payload", CollisionObject.REMOVE
+            cleanup.scene.world.collision_objects = [removed]
+            confirmed = self.call(self.scene_client, cleanup)
+            if confirmed is None or not confirmed.success:
+                raise RuntimeError("MoveIt did not confirm payload removal")
         self.environment_ids = current
         self.scene_hash = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
         return {"ok": True, "scene_hash": self.scene_hash}

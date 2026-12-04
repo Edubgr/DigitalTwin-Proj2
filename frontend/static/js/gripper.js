@@ -12,6 +12,21 @@ window.createGripperControl = function ({
   let sequence = 0;
   let pending = null;
   let error = "";
+  let proximityPaused = false;
+
+  function submitPending() {
+    if (!pending || pending.sent || proximityPaused) return;
+    const task = pending;
+    task.sent = true;
+    task.timer = window.setTimeout(() => {
+      if (pending !== task) return;
+      closed = null;
+      finish({ error: "Timeout waiting for gripper confirmation" });
+    }, 2500);
+    try {
+      send({ type: "set_gripper", request_id: task.request_id, closed: task.closed, mode: "run" });
+    } catch (err) { finish({ error: err.message }); }
+  }
 
   function unavailable() {
     const context = getContext();
@@ -81,19 +96,11 @@ window.createGripperControl = function ({
       );
     return new Promise((resolve, reject) => {
       const request_id = `gripper-${++sequence}`;
-      const timer = window.setTimeout(() => {
-        closed = null;
-        finish({ error: "Timeout waiting for gripper confirmation" });
-      }, 2500);
-      pending = { request_id, closed: target, resolve, reject, timer };
+      pending = { request_id, closed: target, resolve, reject, timer: null, sent: false };
       onPending(true);
       error = "";
       render();
-      try {
-        send({ type: "set_gripper", request_id, closed: target, mode: "run" });
-      } catch (err) {
-        finish({ error: err.message });
-      }
+      submitPending();
     });
   }
 
@@ -109,16 +116,25 @@ window.createGripperControl = function ({
       (message.type === "gripper_ack" ||
         (message.type === "error" && message.command === "set_gripper"))
     ) {
+      if (message.deferred === true) {
+        window.clearTimeout(pending.timer);
+        pending.timer = null;
+        pending.sent = false;
+        proximityPaused = true;
+        return true;
+      }
       finish(message);
       return true;
     }
     if (message.type === "feedback") {
+      proximityPaused = Boolean(message.execution?.proximity_paused);
       closed =
         typeof message.gripper_closed === "boolean"
           ? message.gripper_closed
           : null;
       if (closed !== null) onState(closed);
       if (pending && unavailable()) cancel("RUN interrupted or ESP32 unavailable");
+      if (pending && !pending.sent) submitPending();
       render();
     }
     return false;

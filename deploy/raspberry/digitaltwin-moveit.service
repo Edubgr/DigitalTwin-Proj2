@@ -1,0 +1,20 @@
+[Unit]
+Description=Headless ARM64 MoveIt planning bridge
+Requires=docker.service
+After=docker.service network.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+# This Pi boots with cgroup_disable=memory; do not claim a memory cap.
+# Prefer terminating the planner rather than the control service under OOM.
+ExecStart=/usr/bin/docker run --rm --name digitaltwin-moveit --oom-score-adj=500 --cpus=2 --pids-limit=256 --shm-size=128m -p 127.0.0.1:8081:8081 -e RVIZ=false digitaltwin-moveit:pi4
+ExecStop=/usr/bin/docker stop -t 15 digitaltwin-moveit
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=180
+TimeoutStopSec=40
+
+[Install]
+WantedBy=multi-user.target

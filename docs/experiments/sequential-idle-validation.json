@@ -1,0 +1,466 @@
+{
+  "test": "sequential_backend_passive_validation",
+  "duration_s": 10.583586980000291,
+  "health_checks": [
+    {
+      "elapsed_s": 0.005161604999557312,
+      "sequence": 585032,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 11.001827000640333,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 0.5103029609999794,
+      "sequence": 585082,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 16.100321000507392,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 1.0153375930003676,
+      "sequence": 585133,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 21.333588000510645,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 1.5224107200001527,
+      "sequence": 585183,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 26.44608300010441,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 2.03145524699994,
+      "sequence": 585234,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 14.599830000392103,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 2.540567385999566,
+      "sequence": 585285,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 24.66168200020911,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 3.0492110400000456,
+      "sequence": 585336,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 12.804746000241721,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 3.5585164570002235,
+      "sequence": 585387,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 21.625774999614805,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 4.064208056000098,
+      "sequence": 585438,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 9.594965999880515,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 4.569367430000057,
+      "sequence": 585488,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 15.094538000070315,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 5.074741692999851,
+      "sequence": 585539,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 20.557638999656774,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 5.579708342999766,
+      "sequence": 585589,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 26.07602499915083,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 6.085026734999701,
+      "sequence": 585640,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 10.446917000066605,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 6.5899100879996695,
+      "sequence": 585690,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 16.42036000065127,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 7.095362889000171,
+      "sequence": 585741,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 20.486602000113635,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 7.601819565999904,
+      "sequence": 585791,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 27.10614199963311,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 8.106914308000341,
+      "sequence": 585842,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 12.819522999947367,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 8.612331755999548,
+      "sequence": 585892,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 16.550454000011086,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 9.12423146600031,
+      "sequence": 585943,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 25.975376000809774,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    },
+    {
+      "elapsed_s": 9.636390826000024,
+      "sequence": 585994,
+      "valid": true,
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "proximity": {
+        "available": true,
+        "valid": true,
+        "state": "clear",
+        "distance_mm": null,
+        "latched": false,
+        "age_ms": 16.03570999939984,
+        "kind": "infrared",
+        "clear_remaining_ms": 0
+      }
+    }
+  ],
+  "architecture": "sequential",
+  "software": {
+    "source_sha256": "e9bdbaaf6f714d716901300c23be14a21c7c241a816a96599174decce832e991",
+    "source_files": [
+      "timing.py",
+      "control.py",
+      "serial_manager.py",
+      "execution.py",
+      "pid.py",
+      "motor_controller.py",
+      "config.py",
+      "sequential_serial.py"
+    ],
+    "python": "3.13.5",
+    "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+  },
+  "timing_summary": {
+    "samples": 1014,
+    "deadline_misses": 0,
+    "deadline_miss_fraction": 0.0,
+    "schedule_resets": 0,
+    "metrics_ms": {
+      "period_ms": {
+        "min": 7.475489999706042,
+        "median": 10.415192999971623,
+        "p95": 10.891467700685098,
+        "p99": 11.13677137029299,
+        "max_observed": 11.550681999324297
+      },
+      "release_jitter_ms": {
+        "min": 0.12923880967719015,
+        "median": 1.030036405154533,
+        "p95": 2.0695112125849837,
+        "p99": 2.229876740366308,
+        "max_observed": 2.8141607972429483
+      },
+      "execution_ms": {
+        "min": 0.18366800031799357,
+        "median": 0.3676779997476842,
+        "p95": 0.6273393498759106,
+        "p99": 0.7797726105582115,
+        "max_observed": 1.2009890006083879
+      },
+      "response_ms": {
+        "min": 0.3422198697080603,
+        "median": 1.4344899554998847,
+        "p95": 2.5444804195103643,
+        "p99": 2.8400033794332558,
+        "max_observed": 3.526159785906202
+      },
+      "feedback_age_ms": {
+        "min": 1.33765900045546,
+        "median": 2.368873499563051,
+        "p95": 3.4446756496436137,
+        "p99": 3.719851329387893,
+        "max_observed": 4.396374999487307
+      }
+    }
+  },
+  "note": "No RUN/REARM or motion commands requested. Current backend stopped before exclusive serial ownership. Not an A/B comparison."
+}

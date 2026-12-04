@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "backend_ready": true,
+  "hardware_ready": true,
+  "telemetry": {
+    "position": [
+      2059,
+      1492,
+      240
+    ],
+    "raw_position": [
+      2057,
+      1490,
+      241
+    ],
+    "command": [
+      0,
+      0,
+      0
+    ],
+    "servo": null,
+    "applied_command": [
+      0,
+      0,
+      0
+    ],
+    "valid": true,
+    "ready": true,
+    "received_at": 1556.841475254,
+    "acquired_at": 1556.838800123,
+    "measurement_at": 1556.828800123,
+    "age": 0.0045416769999064854,
+    "time_quality": "device_clock_estimated",
+    "sequence": 529,
+    "device_time_ms": 5456,
+    "protocol": 2,
+    "boot_id": 1,
+    "firmware": null,
+    "last_command_id": 0,
+    "ack_command_id": 0,
+    "error": null,
+    "device_status": 0,
+    "invalid_frames": 1,
+    "coalesced_commands": 0,
+    "proximity": {
+      "available": true,
+      "valid": true,
+      "state": "clear",
+      "distance_mm": null,
+      "latched": true,
+      "age_ms": 21.79469399995469,
+      "kind": "infrared",
+      "clear_remaining_ms": 0
+    }
+  },
+  "simulation_ready": true,
+  "storage_error": null,
+  "execution": {
+    "mode": "simulation",
+    "joint_enabled": [
+      true,
+      true,
+      true
+    ],
+    "real_running": false,
+    "proximity_paused": false,
+    "proximity_resuming": false,
+    "running": false,
+    "test_running": false,
+    "profile_active": false,
+    "overruns": 0,
+    "owner_id": null,
+    "warnings": [],
+    "arming": false,
+    "activation_epoch": 0,
+    "trajectory": {
+      "run_id": null,
+      "phase": "idle",
+      "error": null,
+      "warnings": [],
+      "reference": [],
+      "velocity": [],
+      "joint_reference": [],
+      "measured_speed": null
+    },
+    "experiment_id": null
+  }
+}

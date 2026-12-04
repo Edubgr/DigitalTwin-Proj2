@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "backend_ready": true,
+  "hardware_ready": true,
+  "telemetry": {
+    "position": [
+      135,
+      2854,
+      2084
+    ],
+    "raw_position": [
+      132,
+      2851,
+      2090
+    ],
+    "command": [
+      0,
+      0,
+      0
+    ],
+    "servo": null,
+    "applied_command": [
+      0,
+      0,
+      0
+    ],
+    "valid": true,
+    "ready": true,
+    "received_at": 13257.012206445,
+    "acquired_at": 13257.006686589999,
+    "measurement_at": 13256.99668659,
+    "age": 0.006817603001763928,
+    "time_quality": "device_clock_estimated",
+    "sequence": 1170541,
+    "device_time_ms": 11705576,
+    "protocol": 2,
+    "boot_id": 1,
+    "firmware": null,
+    "last_command_id": 2124,
+    "ack_command_id": 2124,
+    "error": null,
+    "device_status": 0,
+    "invalid_frames": 0,
+    "coalesced_commands": 2,
+    "proximity": {
+      "available": true,
+      "valid": true,
+      "state": "clear",
+      "distance_mm": null,
+      "latched": false,
+      "age_ms": 18.76042399997823,
+      "kind": "infrared",
+      "clear_remaining_ms": 0
+    }
+  },
+  "simulation_ready": true,
+  "storage_error": null,
+  "execution": {
+    "architecture": "current_asyncio_backend",
+    "mode": "real",
+    "joint_enabled": [
+      true,
+      true,
+      true
+    ],
+    "real_running": false,
+    "proximity_paused": false,
+    "proximity_resuming": false,
+    "running": false,
+    "test_running": false,
+    "profile_active": false,
+    "overruns": 0,
+    "owner_id": null,
+    "warnings": [
+      {
+        "component": "Physical trajectory",
+        "code": "arrival_timeout",
+        "message": "Arrival not confirmed within the expected time; still waiting for the target",
+        "severity": "warning"
+      }
+    ],
+    "arming": false,
+    "activation_epoch": 3,
+    "trajectory": {
+      "run_id": "f4538aa3-1d3c-4403-8aa7-2a449f5f2760",
+      "phase": "cancelled",
+      "error": "Execution interrupted",
+      "warnings": [
+        {
+          "component": "Physical trajectory",
+          "code": "arrival_timeout",
+          "message": "Arrival not confirmed within the expected time; still waiting for the target",
+          "severity": "warning"
+        }
+      ],
+      "reference": [
+        268.9678825990905,
+        98.66684129586986,
+        136.82970856236892
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint_reference": [
+        2.338180643279348,
+        0.6341332470367073,
+        0.0319344387652697
+      ],
+      "measured_speed": [
+        -13.186813188925388,
+        -39.560439566771905,
+        -6.593406594462694
+      ]
+    },
+    "experiment_id": null
+  }
+}

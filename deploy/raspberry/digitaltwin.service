@@ -1,0 +1,22 @@
+[Unit]
+Description=Robot digital twin backend
+After=network.target
+
+[Service]
+Type=simple
+User=digitaltwin
+Group=digitaltwin
+SupplementaryGroups=dialout
+WorkingDirectory=/opt/digitaltwin
+EnvironmentFile=/etc/digitaltwin.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/bin/bash /opt/digitaltwin/deploy/raspberry/run-backend.sh
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=15
+NoNewPrivileges=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

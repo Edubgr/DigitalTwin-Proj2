@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>URDF Viewer</title>
     <link rel="stylesheet" href="/static/css/urdf.css?v=gripper-state-2" />
+    <link rel="stylesheet" href="/static/css/proximity.css" />
   </head>
   <body>
     <div class="shell">
@@ -158,6 +159,14 @@
                 >PWM <span id="pwmMetric">--</span></span
               >
             </div>
+          </div>
+          <div class="proximity-panel">
+            <h2>Presence sensor</h2>
+            <p id="proximityStatus" role="status">
+              Not available — sensor telemetry not received
+            </p>
+            <p>Distance: <strong id="proximityDistance">--</strong></p>
+            <p>Interlock: <span id="proximityInterlock">--</span></p>
           </div>
           <div class="control-list">
             <div class="joint-card">
@@ -423,15 +432,16 @@
         </section>
       </main>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="/static/vendor/chartjs/chart.umd.js"></script>
     <script type="importmap">
       {
         "imports": {
-          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+          "three": "/static/vendor/three/three.module.js",
+          "three/addons/": "/static/vendor/three/examples/jsm/"
         }
       }
     </script>
+    <script src="/static/js/proximity.js"></script>
     <script src="/static/js/warnings.js?v=clean-ui-1"></script>
     <script src="/static/js/gripper.js?v=gripper-state-2"></script>
     <script
