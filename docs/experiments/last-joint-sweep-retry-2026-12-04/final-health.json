@@ -1,0 +1,21 @@
+{
+  "backend_ready": true,
+  "architecture": "current_asyncio_backend",
+  "running": false,
+  "telemetry_valid": true,
+  "pwm": [
+    0,
+    0,
+    0
+  ],
+  "proximity": {
+    "available": true,
+    "valid": true,
+    "state": "clear",
+    "distance_mm": null,
+    "latched": false,
+    "age_ms": 24.42974799827789,
+    "kind": "infrared",
+    "clear_remaining_ms": 0
+  }
+}

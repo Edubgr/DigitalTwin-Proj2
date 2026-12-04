@@ -1,0 +1,58 @@
+{
+  "status": "stopped_early_with_confirmed_STOP",
+  "archive": "docs/experiments/last-joint-sweep-retry-2026-12-04.zip",
+  "bytes": 744733,
+  "sha256": "c0b8ecee197bf0af38a3f0f4724f8af68d0e838904b9a0f4285a2ce649c8149f",
+  "artifacts": [
+    {
+      "path": "analysis.json",
+      "bytes": 4132,
+      "sha256": "24d7d5492ca2b62c160f9f55fc7dc8cc12263bfeeab02592517702e1a9a0397b"
+    },
+    {
+      "path": "approved-plan.json",
+      "bytes": 109250,
+      "sha256": "ebe850b401bb2effc85370f8e77ce6cd96183963d2fec5f0649114809a04b830"
+    },
+    {
+      "path": "final-health.json",
+      "bytes": 393,
+      "sha256": "684dfc4377c1ff0d3b45b88122fda7b3dc947fb1d96195cf88f1e8d0cd715f13"
+    },
+    {
+      "path": "motion.json.gz",
+      "bytes": 180077,
+      "sha256": "f792b58cbdd04f2911fe8e4c38cfb606e469b0b8e83bd7dae6d9981cfce7dda8"
+    },
+    {
+      "path": "planning-precheck.json",
+      "bytes": 118186,
+      "sha256": "6133047eb1aa173c279f2b1fa2c795618907d11e07e29ac2662f1828921fa8a2"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 95004,
+      "sha256": "cac2a3b1d2c356763a9dc942dc315da1c8dffd68431709e79e188aeafab306bd"
+    },
+    {
+      "path": "protocol.json",
+      "bytes": 1051,
+      "sha256": "a4602307d413643c4e0e3c0d814764b97971c712938953b9fe9d9ad95208b67e"
+    },
+    {
+      "path": "runner-output.log",
+      "bytes": 2453,
+      "sha256": "8792943f1e07e3dfc050076c394e5651bf466009b70f785091525a44816ecae0"
+    },
+    {
+      "path": "runner-stderr.log",
+      "bytes": 907,
+      "sha256": "4d680f662aa8dbf314d9e89cdd815be96702ff6cfd8fc7040906da456f5f4b09"
+    },
+    {
+      "path": "timing.json",
+      "bytes": 3446651,
+      "sha256": "f12eb44b60cf897c8169639b28fe5011b0e675b89c8a2050849e5f9f56fec8ab"
+    }
+  ]
+}

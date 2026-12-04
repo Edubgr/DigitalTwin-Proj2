@@ -1537,6 +1537,202 @@ documentada; não atende sozinho à meta de operação totalmente autônoma.
   validação sensor/falhas/boot e revisão/congelamento final do repositório. Roteiro
   não equivale a slides finais ensaiados nem a apresentação já validada.
 
+### 04/12/2026 — Nova aquisição com gate de posição inicial; concorrente abortado na preparação
+
+- Usuário pediu nova coleta com a mesma posição inicial e escolheu retorno
+  automático. Implementado modo opcional `--matched-start` no comparador e
+  preparação no executor, sem modificar PID/PWM/firmware/limites/STOP.
+- Protocolo escrito antes do movimento: um ciclo por modo, alvos anteriores e
+  escalas 0,1, sem garra, aquecimento em repouso 10 s/modo. Mediana de 30 frames
+  definiu referência [81,198°,52,846°,−37,451°] no visualizador. Uma checagem
+  curta anterior não satisfez estabilidade; janela de 30 frames preservada.
+- Exigidos dez frames novos em ≥0,4 s, amplitude ≤1° por junta e desvio ≤2°
+  da referência comum e da partida medida do primeiro ensaio. Checagem repetida
+  antes de enviar primeiro plano. Preparação fora da janela; mesmo primeiro
+  plano reservado, passos seguintes replanejados do feedback. Não é igualdade
+  angular exata ou aferição externa. Não relaxar gate quando o motor não converge.
+- Antes da execução, 40 testes direcionados passaram (executor/qualificação,
+  presença e transportes). Não foi rodada novamente a suíte completa.
+- Sequencial: preparação aprovada em 0,570 s; partida medida
+  [81,264°,52,846°,−37,418°]. Dois passos aproximados concluídos; janela medida
+  21,352 s, 2136 ciclos/4 misses (0,187%), jitter p99 6,193 ms. Erros terminais:
+  passo 1 [4,285°,5,971°,3,490°], passo 2 [−4,453°,3,022°,0,398°].
+- Concorrente: preparação com plano de 0,991 s, interrompida após ~9,122 s por
+  advertência nativa arrival_timeout, sem iniciar passo medido. Ombro em várias
+  leituras perto de 56–57°, fora do gate em torno de 52,846°. STOP respeitado;
+  nenhuma tentativa de forçar chegada/ignorar advertência. Causa não atribuída à
+  arquitetura. **Não há novo par A/B com posições iniciais equivalentes.**
+- STOP confirmado nos dois modos. Serviço padrão restaurado com telemetria
+  válida, IR livre, RUN falso/PWM zero. Queda após retirar torque continua
+  comportamento aceito; não foi adicionada retenção automática ao STOP.
+- Relato em `docs/matched-start-results.md`; protocolo, pré-check, análise e
+  manifestos em `docs/experiments/matched-start-2026-12-04/`. ZIP bruto
+  `matched-start-2026-12-04.zip`, 327715 bytes, SHA-256
+  230beb55479aa5db478e74a8a88b731e043c0169bc75afabb837acbdc941258f.
+  Hashes dos executores locais registrados na análise; fonte central temporal
+  permanece identificada nos manifestos. Sem nova gravação de firmware.
+- Não atualizar tabelas anteriores como se esta tentativa fosse comparação
+  completa. Novo par exige pose inicial/preparação mais reproduzível sob
+  supervisão; não repetir acionamento automaticamente após a falha.
+
+### 04/12/2026 — Conferência de ganhos após pergunta do usuário
+
+- Sem RUN/movimento, lidos o arquivo físico persistido na Pi e o feedback atual:
+  Kp [16,18,16], Ki [0,1;0;0,1], Kd [0,02;0,02;0,02], iguais ao pré-check
+  de 30 frames da nova tentativa. Ki=12 é do domínio de simulação, não físico.
+- Ambos os backends carregam o mesmo `backend/physical_pid_config.json` no
+  startup. Não foram alterados ganhos ou executado novo ensaio nesta conferência.
+- Identificada lacuna: amostras compactadas do executor não preservaram o campo
+  physical_pid; SQLite de teste tem tabelas runs vazias. Não afirmar snapshot
+  independente dos ganhos em execução em cada modo; a evidência disponível é
+  arquivo persistido, pré-check e estado atual. Próxima coleta deve preservar
+  ganhos efetivos e validar igualdade antes de RUN para auditoria direta.
+- Resultado em `docs/experiments/matched-start-2026-12-04/pid-verification.json`
+  e nota em `docs/matched-start-results.md`. Ganhos corretos em relação ao arquivo
+  não significam sintonia/chegada estabilizada comprovadas para a carga atual.
+
+### 04/12/2026 — Extremos da última junta com margem: planejamento bloqueado
+
+- Usuário autorizou testar `relink2` em 5° e 265° no atuador (−130°/+130° no
+  visualizador), a partir da referência [81,198°,52,846°,−37,451°], mantendo
+  referências de base/ombro e proteções. Nenhum ganho foi alterado.
+- Executado somente pré-check via HTTP/MoveIt, com escalas 0,1. Preparação da
+  pose atual à referência aceita pelo planner, nominal 10,246 s, não executada.
+  Referência→mínimo rejeitado (99999); mínimo→máximo rejeitado (−2).
+- Logs confirmaram colisão modelada base_link/gripper_1 no objetivo mínimo e
+  no início do trecho seguinte. Tentativa interna de ajuste do start pelo
+  MoveIt não gerou plano válido. Não se aceitou nem enviou plano rejeitado.
+- Não inferir contato físico confirmado nem inacessibilidade do máximo isolado:
+  o trecho ao máximo foi solicitado a partir do mínimo inválido; trajetória
+  direta referência→máximo não foi validada independentemente nesta tentativa.
+- Nenhum RUN, PWM, movimento, reinício, troca de modo ou flash. Estado final do
+  serviço padrão: telemetria válida, IR livre, RUN falso e PWM [0,0,0]. Não há
+  dados temporais de atuação/precisão nem novo par A/B deste pedido.
+- Evidências em `docs/experiments/last-joint-sweep-2026-12-04/` e ZIP de mesmo
+  nome, incluindo diagnóstico ROS. Relato `docs/last-joint-sweep-results.md`.
+  Próxima tentativa exige faixa ou pose inicial livre de colisão, sem ignorar
+  a checagem. Discrepância real/modelo exige conferir geometria/calibração.
+
+### 04/12/2026 — Nova pose permite varredura; STOP por desvio do ombro
+
+- Usuário pediu testar novamente. Pré-check constatou nova pose no visualizador
+  [82,879°,−4,154°,−96,099°], com IR livre, feedback válido, PWM zero e sem
+  operador/RUN. Usada como referência desta tentativa; não é a pose anterior
+  [81,198°,52,846°,−37,451°] nem nova comparação A/B de partidas equivalentes.
+- Planejados dois alvos relink2 de 5° e 265° (atuador), mantendo base/ombro no
+  corredor ±0,5° da referência. Ambos aceitos pelo MoveIt, nominais
+  6,330/45,790 s, escalas 0,1. Sem garra ou replanejamento durante movimento.
+- Executor ganhou validação opcional de varredura, verificação dos ganhos antes
+  de RUN e durante feedback, snapshots physical_pid nas amostras, guard de
+  base/ombro >2° por 0,5 s e faixa medida da última junta 2°–268°. Planejamento
+  validado em 5°–265° com tolerância numérica 0,01°. Sem alterar PID, mínimo de
+  PWM, firmware ou proteções. 42 testes direcionados passaram antes da execução.
+- Ensaio funcional no serviço atual current_asyncio_backend, sem reinício/troca
+  de arquitetura. Passo mínimo aceito por aproximação em 7,335 s: endpoint do
+  plano 5,499°, feedback 7,978°, não chegada exata. Durante trecho ao máximo,
+  STOP pelo guard de base/ombro. Última amostra ativa indica ombro −6,297° vs
+  −4,154° (−2,143°), base com +0,099°. Causa não atribuída sem investigação.
+- Varredura incompleta: faixa ativa estimada da última junta 7,648°–217,582°;
+  alvo máximo 265° não atingido. Duração total incluindo STOP 46,454 s, não
+  duração de ciclo concluído. Picos absolutos PWM [0,64,151].
+- 896 feedbacks, todos com ganhos físicos esperados: Kp [16,18,16],
+  Ki [0,1;0;0,1], Kd [0,02;0,02;0,02]. Nenhuma pausa de presença. Janela temporal
+  completa de 4620 ciclos/12 misses (0,260%), jitter p99 7,211 ms; sem CPU/PSS.
+- STOP confirmado. Serviço padrão permaneceu ativo, feedback válido, IR livre,
+  RUN falso e PWM zero. Nenhum ganho aumentado/guard relaxado, novo flash ou
+  repetição automática após a falha. Descida por gravidade segue aceita no STOP.
+- Relato `docs/last-joint-sweep-retry-results.md`; dados em
+  `docs/experiments/last-joint-sweep-retry-2026-12-04/`; ZIP bruto 744733 bytes,
+  SHA-256 c0b8ecee197bf0af38a3f0f4724f8af68d0e838904b9a0f4285a2ce649c8149f.
+  Não rotular como par A/B, chegada exata ou validação de curso mecânico total.
+
+### 04/12/2026 — Solicitação de reproduzir Path real; passagem a 50% concluída
+
+- Usuário criticou lentidão e pediu executar como o Path, fornecendo imagem de
+  três poses [0,5°,0°,−122,2°], [0,5°,0°,0,8°], [0,5°,0°,125,3°] e autorizando
+  velocidade 50%. Anunciados intervalo padrão 1 s, uma passagem e movimento
+  inicial também da base para 0,5°. Números copiados da imagem arredondada,
+  não exportação dos valores completos do navegador original.
+- Criado `backend/tools/run_browser_path.py`: Chrome real acessa /urdf da Pi,
+  contexto novo sem alterar armazenamento do usuário, cadastra Path/velocidade,
+  pré-valida planos e clica nos próprios botões RUN e Path. Captura WebSocket
+  passiva e planos HTTP reais; sem mocks nem envio Python de trajetórias.
+  Protegido por --execute. Onze testes JS direcionados de playback/pausa e
+  configurações passaram antes do ensaio; não é suíte completa.
+- Pedidos nativos confirmados com velocidade e aceleração 0,5. Fluxo nativo
+  replaneja cada ponto e avança no nominal com delay 1 s; não foram adicionados
+  os critérios externos de nominal+1 s, erro ≤8° ou guard de desvio do executor
+  anterior. Proteções nativas, PID, limites, watchdog e IR inalterados.
+- Serviço current_asyncio_backend, sem troca/reinício. Simulação simultânea
+  padrão ligada. Cinco módulos de frontend consultados após o ensaio têm bytes
+  iguais às fontes locais. Três ACKs físicos e indicação sequence finished;
+  tempo de cliente clique-Path→fim 21,064 s; planos nominais 8,860/4,770/4,867 s.
+- Nenhum estado complete observado nas trajetórias ativas; últimos estados
+  settling. Última terceira junta estimada −122,143°/−0,297°/+117,857° no
+  visualizador; último erro da terceira vs plano +7,341°. Desvios de base
+  também preservados nas tabelas. Sequência concluída não significa chegada
+  exata, precisão externa ou percurso real igual ao plano.
+- 415 feedbacks, todos com physical_pid esperado: Kp [16,18,16], Ki [0,1;0;0,1],
+  Kd [0,02;0,02;0,02]. Picos PWM [87,60,193], nenhuma pausa de presença.
+- Resultado temporal negativo: janela do host com 1799 ciclos/1736 misses
+  (96,498%) e 53 resets de agenda; jitter p99 48,967 ms, execução mediana
+  11,593 ms. Carga com simulação é diferente da comparação em repouso; não
+  atribuir causalidade sem perfilamento nem confundir rapidez com deadline.
+  Sem CPU/PSS ou subtração de clocks absolutos Pi/navegador.
+- STOP pelo botão RUN ao fim e confirmado em feedback posterior; saúde final
+  válida, RUN falso/PWM zero. Sem flash, ajuste de ganhos ou retenção no STOP.
+- Evidências `docs/experiments/browser-path-50pct-2026-12-04/`, relato em
+  `docs/browser-path-50pct-results.md`. ZIP 1377031 bytes, SHA-256
+  af9c7b4e13ea362ed900b53701ab803f91ff4f34a77f6fa9e05194331eac5514.
+  Ensaio funcional de uma passagem, não novo par sequencial/concorrente.
+
+### 04/12/2026 — Par A/B com Path real a 50% e partidas equivalentes concluído
+
+- Usuário autorizou repetir nas arquiteturas sequential e concurrent. Mesmo
+  Path da imagem [0,5°,0°,−122,2°]→[0,5°,0°,0,8°]→[0,5°,0°,125,3°], escalas
+  0,5, intervalo 1 s, uma passagem por modo, sem garra/repetição. Contextos novos
+  de Chrome clicam RUN/Execute Sequence reais, sem mocks ou timers substitutos.
+- Preparação pelo botão individual Position 1, excluída da medida. Gate de dez
+  frames novos/≥0,4 s/amplitude≤2° por junta, vizinhança≤8° do alvo de preparo;
+  no segundo modo também ≤2° da partida do primeiro. Posição revalidada antes
+  do clique. Sem guard externo de desvio/nominal+1 s durante o Path nativo.
+- Primeiro modo partiu de [4,846°,1,681°,−122,407°]; segundo de
+  [5,044°,1,286°,−121,615°]. Diferenças [+0,198°,−0,396°,+0,791°], também
+  presentes nos primeiros pontos dos planos nativos. Máximo 0,791°<2°:
+  equivalência aproximada pelo ADC, não igualdade angular exata/calibrada.
+- Ganhos físicos iguais em todos os feedbacks e entre modos, Kp [16,18,16],
+  Ki [0,1;0;0,1], Kd [0,02;0,02;0,02]. Modelo e hash central
+  dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b iguais.
+  Aquecimento 10 s/modo, simulação simultânea ligada em ambos, sem flash/PID novo.
+- Unidade transitória systemd com único dono USB, supervisão via stdin do cliente
+  de navegador, encerramento do grupo e restauração do serviço em trap. Código
+  `serve_browser_comparison.py`; cliente `run_browser_path.py` recebeu opções
+  de arquitetura/preparo/referência. Onze testes JS direcionados passaram e
+  scripts compilaram sintaticamente; sem alegação de nova suíte completa.
+- Sequencial: lista temporizada 12,720 s, 3 ACKs; concorrente 12,897 s, 3 ACKs.
+  Primeiro passo curto pois preparação já se aproximou de Position 1; não usar
+  redução frente aos 21,064 s do modo padrão como ganho de arquitetura.
+- Não observado complete em nenhum dos seis passos; últimos estados settling.
+  Erro final da última junta vs plano +6,659°/+6,846°, base com erro residual
+  próximo de 4–5°. Equivalência das partidas não prova precisão dos alvos.
+  Nenhuma pausa de presença; não é teste físico de IR.
+- Janela temporal medida completa, excluindo preparo: A 1251 ciclos/994 misses
+  (79,456%), 3 resets; B 923/906 (98,158%), 66 resets. Jitter p99
+  38,881/49,661 ms; execução mediana 8,228/13,973 ms. Menos misses absolutos
+  em B não é melhora, pois há menos ciclos e fração maior. Sem CPU/PSS.
+  Carga com simulação difere do repouso; causas exatas exigem perfilamento.
+- Um par sequencial→concorrente, não série contrabalançada nem ranking universal.
+  Replanejamento nativo significa planos não inteiramente idênticos. Duração
+  do cliente e ciclos do host usam relógios próprios, sem subtração entre clocks.
+- STOP confirmado nos dois; padrão restaurado pronto/telemetria válida/IR livre,
+  RUN falso/PWM zero. Nenhum ajuste de retenção: queda no STOP continua aceita.
+- Resultados `docs/browser-path-ab-50pct-results.md`; dados/protocolo/CSV/gráfico
+  em `docs/experiments/browser-path-ab-50pct-2026-12-04/`. ZIP 2576263 bytes,
+  SHA-256 bd7e7f9f089fbb76154f8d7ab56de2add8c4227d50c324f0122c9fc3feea8043.
+  Analisador offline `backend/tools/analyze_browser_path.py` registra próprio
+  hash e verifica gates/ganhos/fonte/STOP. Relatório-base atualizado; anexo PDF
+  anterior explicitamente histórico, não refeito como se incluísse novos dados.
+
 ### Modelo para as próximas entradas
 
 ```text

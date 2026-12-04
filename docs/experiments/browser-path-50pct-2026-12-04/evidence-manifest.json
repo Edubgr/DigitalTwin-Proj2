@@ -1,0 +1,42 @@
+{
+  "archive": "docs/experiments/browser-path-50pct-2026-12-04.zip",
+  "bytes": 1377031,
+  "sha256": "af9c7b4e13ea362ed900b53701ab803f91ff4f34a77f6fa9e05194331eac5514",
+  "artifacts": [
+    {
+      "path": "after-stop.png",
+      "bytes": 310137,
+      "sha256": "c7b5fe943b5ed541450cd104691f73d6c38b7dd25aa58f4655d021333e3d020b"
+    },
+    {
+      "path": "analysis.json",
+      "bytes": 5640,
+      "sha256": "d966af449d62224f2762b2f7720a1bd7cffb2d8c1fb4d5aef9ac78b59f17c136"
+    },
+    {
+      "path": "before-run.png",
+      "bytes": 314322,
+      "sha256": "83aaa7db10d497358d404806f767dd78c5529ab9f802c30d05c3b96c1ddf6bdb"
+    },
+    {
+      "path": "browser-trace.json.gz",
+      "bytes": 222700,
+      "sha256": "6b76430c2a22c9556fc9e1299afeb3c1041eeca904b71bb5b49b6bd98a350bc8"
+    },
+    {
+      "path": "frontend-source-manifest.json",
+      "bytes": 1095,
+      "sha256": "df59cf87dc1ca09f7bde6e0497cfc6bbdfc7b6f38021ea296bcc5cd88d49ad8c"
+    },
+    {
+      "path": "result.json",
+      "bytes": 127728,
+      "sha256": "2f474795794964560f0b1476f72fcf45c1d472c72b6ad15073671c02f2f7934a"
+    },
+    {
+      "path": "timing.json.gz",
+      "bytes": 520637,
+      "sha256": "9d6bcca50cb00805b29ab6d5b84c1f7356b82f4c6ddf15ca1c1edb91f3d96d99"
+    }
+  ]
+}

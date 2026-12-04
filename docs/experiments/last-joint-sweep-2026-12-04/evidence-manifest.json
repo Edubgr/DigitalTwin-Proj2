@@ -1,0 +1,23 @@
+{
+  "status": "planning_rejected_no_motion",
+  "archive": "docs/experiments/last-joint-sweep-2026-12-04.zip",
+  "bytes": 9528,
+  "sha256": "bfb6ba875ea991ca03a7abea42e5a0680baa764f13f54b94672783f695bc1326",
+  "artifacts": [
+    {
+      "path": "final-health.json",
+      "bytes": 393,
+      "sha256": "189e70cbae3f8e179b9ba387451f090fb50df0f71c87079c18464c39c9dc69db"
+    },
+    {
+      "path": "moveit-diagnostic.log",
+      "bytes": 28733,
+      "sha256": "887dfa00c2a91833d90b08d55d92dabce21b94c46b25ee4c97e8d5886f44760b"
+    },
+    {
+      "path": "planning-precheck.json",
+      "bytes": 38610,
+      "sha256": "f4b0eccf112fda64b82f37e3132494fa621fa20eae9c63ae78303f89cbc648f7"
+    }
+  ]
+}

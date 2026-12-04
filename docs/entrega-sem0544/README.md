@@ -36,6 +36,24 @@ manter a terminologia da aplicação e a acessibilidade da página `lang="en"`.
 
 ## Confirmações ainda necessárias antes da entrega
 
+**Atualização de 04/12/2026:** houve uma
+[nova tentativa com retorno automático à mesma posição inicial](../matched-start-results.md).
+O sequencial completou o ciclo, mas a preparação concorrente foi interrompida
+por `arrival_timeout`. **Não há novo par físico comparável**; os resultados
+anteriores deste pacote continuam identificados como históricos.
+
+Também foi realizada uma [passagem pelo Path nativo a 50%](../browser-path-50pct-results.md),
+concluída em 21,064 s pela progressão temporizada da interface. Não confirma
+chegada exata nem constitui par A/B; a carga com simulação simultânea apresentou
+alto número de misses, documentado no resultado. Não substituir tabelas históricas
+por essa condição de carga diferente.
+
+**Resultado posterior:** [Path nativo a 50% em A e B, com partidas equivalentes](../browser-path-ab-50pct-results.md).
+Um par concluído: 12,720 s / 12,897 s, diferença inicial máxima 0,791°.
+Não há confirmação de chegada exata nem ranking estatístico. Frações de misses
+sob essa carga: 79,456% / 98,158%; resultado negativo preservado. Esse novo par
+não torna bem-sucedida a tentativa anterior que abortou na preparação.
+
 1. Nome completo, identificação acadêmica, turma, docente e formato exigido.
 2. Modelos dos três motores modificados, drivers e servo da garra.
 3. Tensões/correntes e identificação das fontes, proteções e fiação de potência.

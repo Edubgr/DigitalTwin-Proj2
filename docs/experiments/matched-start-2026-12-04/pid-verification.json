@@ -1,0 +1,123 @@
+{
+  "persisted_physical_pid": {
+    "motor_0": {
+      "kp": 16.0,
+      "ki": 0.1,
+      "kd": 0.02
+    },
+    "motor_1": {
+      "kp": 18.0,
+      "ki": 0.0,
+      "kd": 0.02
+    },
+    "motor_2": {
+      "kp": 16.0,
+      "ki": 0.1,
+      "kd": 0.02
+    }
+  },
+  "config_sha256": "5b9d8b9b9f750de08a189952bf65e1d4bfce1ff241ee57f8960de37d2d48ae76",
+  "config_mtime": 1796308515.8824112,
+  "feedback_fields": [
+    "type",
+    "timestamp",
+    "robot",
+    "hardware_ready",
+    "telemetry",
+    "position",
+    "target",
+    "error",
+    "pwm",
+    "requested_pwm",
+    "joint_position",
+    "gripper_closed",
+    "pid",
+    "physical_pid",
+    "joint_enabled",
+    "execution",
+    "simulation"
+  ],
+  "runtime_pid_fields": {
+    "pid": {
+      "motor_0": {
+        "kp": 16.0,
+        "ki": 12.0,
+        "kd": 0.0
+      },
+      "motor_1": {
+        "kp": 16.0,
+        "ki": 12.0,
+        "kd": 0.0
+      },
+      "motor_2": {
+        "kp": 16.0,
+        "ki": 12.0,
+        "kd": 0.0
+      }
+    },
+    "physical_pid": {
+      "motor_0": {
+        "kp": 16.0,
+        "ki": 0.1,
+        "kd": 0.02
+      },
+      "motor_1": {
+        "kp": 18.0,
+        "ki": 0.0,
+        "kd": 0.02
+      },
+      "motor_2": {
+        "kp": 16.0,
+        "ki": 0.1,
+        "kd": 0.02
+      }
+    }
+  },
+  "execution": {
+    "architecture": "current_asyncio_backend",
+    "mode": "simulation",
+    "joint_enabled": [
+      true,
+      true,
+      true
+    ],
+    "real_running": false,
+    "proximity_paused": false,
+    "proximity_resuming": false,
+    "running": false,
+    "test_running": false,
+    "profile_active": false,
+    "overruns": 1,
+    "owner_id": null,
+    "warnings": [],
+    "arming": false,
+    "activation_epoch": 0,
+    "trajectory": {
+      "run_id": null,
+      "phase": "idle",
+      "error": null,
+      "warnings": [],
+      "reference": [],
+      "velocity": [],
+      "joint_reference": [],
+      "measured_speed": null
+    },
+    "experiment_id": null
+  },
+  "pwm": [
+    0,
+    0,
+    0
+  ],
+  "telemetry_valid": true,
+  "recorded_test_manifests": {
+    "sequential": {
+      "database": "/home/eduardo/digitaltwin/backend/data/timing/matched-start-2026-12-04/sequential/experiment.sqlite",
+      "runs": []
+    },
+    "concurrent": {
+      "database": "/home/eduardo/digitaltwin/backend/data/timing/matched-start-2026-12-04/concurrent/experiment.sqlite",
+      "runs": []
+    }
+  }
+}

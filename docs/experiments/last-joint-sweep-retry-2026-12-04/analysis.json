@@ -1,0 +1,146 @@
+{
+  "status": "stopped_early",
+  "error": "Base or shoulder drift exceeded 2 degrees for 0.5 seconds",
+  "stop_confirmed": true,
+  "architecture": "current_asyncio_backend",
+  "elapsed_total_including_stop_s": 46.45433718899949,
+  "initial_viewer_degrees": [
+    82.879,
+    -4.154,
+    -96.099
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "run_id": "75cf89ee-44cd-4ad9-8f64-6567d0231684",
+      "planned_duration_s": 6.3297257770015465,
+      "started_s": 24040.376370226,
+      "arrived": false,
+      "start_measured_position": [
+        217.58241758241758,
+        139.3846153846154,
+        39.032967032967036
+      ],
+      "termination": "bounded_approximation_not_exact_arrival",
+      "finished_s": 24047.7110564,
+      "measured_position": [
+        217.71428571428572,
+        139.1208791208791,
+        7.978021978021978
+      ],
+      "planned_target_position": [
+        218.20482030212509,
+        138.67694696262106,
+        5.499131720601582
+      ],
+      "terminal_error_degrees": [
+        0.4905345878393632,
+        -0.4439321582580362,
+        -2.478890257420396
+      ],
+      "planned_target_actuator_degrees": [
+        218.20482030212509,
+        138.67694696262106,
+        5.499131720601582
+      ],
+      "elapsed_step_s": 7.334686173999216
+    },
+    {
+      "index": 2,
+      "run_id": "cb812935-a1d7-4ddc-a06d-be559ae76580",
+      "planned_duration_s": 45.79014043709313,
+      "started_s": 24048.74914551,
+      "arrived": false,
+      "start_measured_position": [
+        217.7802197802198,
+        138.65934065934064,
+        8.637362637362637
+      ],
+      "planned_target_actuator_degrees": [
+        217.87095565772245,
+        139.33468667477928,
+        264.4933900638913
+      ]
+    }
+  ],
+  "last_active_viewer_degrees": [
+    82.978021978022,
+    -6.296703296703299,
+    82.25274725274727
+  ],
+  "last_active_fixed_joint_deviations_degrees": [
+    0.09902197802199453,
+    -2.1427032967032993
+  ],
+  "active_actuator_range_degrees": [
+    [
+      216.85714285714286,
+      218.9010989010989
+    ],
+    [
+      137.93406593406593,
+      142.87912087912088
+    ],
+    [
+      7.648351648351649,
+      217.58241758241758
+    ]
+  ],
+  "peak_absolute_pwm": [
+    0,
+    64,
+    151
+  ],
+  "physical_pid_verified_all_recorded_frames": true,
+  "feedback_samples": 896,
+  "presence_pause_frames": 0,
+  "limitation": "Incomplete functional sweep on default backend, NOT an architecture comparison. First endpoint approximate; second endpoint not reached.",
+  "timing_window": {
+    "start_host_s": 24040.376370226,
+    "end_last_active_feedback_host_s": 24086.581538638,
+    "complete": true,
+    "summary": {
+      "samples": 4620,
+      "deadline_misses": 12,
+      "deadline_miss_fraction": 0.0025974025974025974,
+      "schedule_resets": 0,
+      "metrics_ms": {
+        "period_ms": {
+          "min": 0.5075039989606012,
+          "median": 10.544328501055134,
+          "p95": 13.798523248078716,
+          "p99": 15.982759930739128,
+          "max_observed": 28.195920000143815
+        },
+        "release_jitter_ms": {
+          "min": 0.14611977894674055,
+          "median": 1.2519131960289087,
+          "p95": 5.16130082669406,
+          "p99": 7.2107361213056755,
+          "max_observed": 19.44801588979317
+        },
+        "execution_ms": {
+          "min": 0.21787299920106307,
+          "median": 0.4597630013449816,
+          "p95": 0.5803768492114614,
+          "p99": 0.6330064196299647,
+          "max_observed": 0.754283999413019
+        },
+        "response_ms": {
+          "min": 0.4083546700712759,
+          "median": 1.721970375001547,
+          "p95": 5.703520663882956,
+          "p99": 7.748416165195524,
+          "max_observed": 19.943111889006104
+        },
+        "feedback_age_ms": {
+          "min": 7.107803001417778,
+          "median": 13.596652001069742,
+          "p95": 15.827292451467658,
+          "p99": 17.713389549244322,
+          "max_observed": 20.911067000270123
+        }
+      }
+    }
+  }
+}

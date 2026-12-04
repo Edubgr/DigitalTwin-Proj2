@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">Native Path comparison at 50 percent, one matched-start pair</title>
+<desc id="desc">Sequential and concurrent modes used the same three goals and equivalent initial feedback poses. One ordered pair is descriptive, not a statistical ranking. Both modes missed many 10 ms deadlines with simultaneous simulation enabled.</desc>
+<rect width="1200" height="800" fill="#f5f8fc"/>
+<style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:25px;font-weight:bold}.label{font-size:18px}.note{font-size:16px}</style>
+<text x="35" y="45" class="title">Native browser Path / 50% / one matched-start pair</text>
+<text x="35" y="110" class="label">Path elapsed (s), preparation excluded</text>
+<text x="35" y="167" class="note">sequential</text>
+<rect x="145" y="145" width="260.3709964396619" height="32" rx="3" fill="#2264a1"/>
+<text x="415.3709964396619" y="168" class="label">12.720</text>
+<text x="35" y="237" class="note">concurrent</text>
+<rect x="145" y="215" width="264.0" height="32" rx="3" fill="#c16b22"/>
+<text x="419.0" y="238" class="label">12.897</text>
+<text x="35" y="305" class="note">Linear axis starts at zero.</text>
+<text x="625" y="110" class="label">Missed 10 ms deadlines (%)</text>
+<text x="625" y="167" class="note">sequential</text>
+<rect x="735" y="145" width="262.2062350119904" height="32" rx="3" fill="#2264a1"/>
+<text x="1007.2062350119904" y="168" class="label">79.456</text>
+<text x="625" y="237" class="note">concurrent</text>
+<rect x="735" y="215" width="323.92199349945827" height="32" rx="3" fill="#c16b22"/>
+<text x="1068.9219934994583" y="238" class="label">98.158</text>
+<text x="625" y="305" class="note">Linear axis starts at zero.</text>
+<text x="35" y="380" class="label">Release jitter p99 (ms)</text>
+<text x="35" y="437" class="note">sequential</text>
+<rect x="145" y="415" width="206.69111358669514" height="32" rx="3" fill="#2264a1"/>
+<text x="361.6911135866951" y="438" class="label">38.881</text>
+<text x="35" y="507" class="note">concurrent</text>
+<rect x="145" y="485" width="264.0" height="32" rx="3" fill="#c16b22"/>
+<text x="419.0" y="508" class="label">49.661</text>
+<text x="35" y="575" class="note">Linear axis starts at zero.</text>
+<text x="625" y="380" class="label">Cycle execution median (ms)</text>
+<text x="625" y="437" class="note">sequential</text>
+<rect x="735" y="415" width="155.45379715747933" height="32" rx="3" fill="#2264a1"/>
+<text x="900.4537971574794" y="438" class="label">8.228</text>
+<text x="625" y="507" class="note">concurrent</text>
+<rect x="735" y="485" width="264.0" height="32" rx="3" fill="#c16b22"/>
+<text x="1009.0" y="508" class="label">13.973</text>
+<text x="625" y="575" class="note">Linear axis starts at zero.</text>
+<text x="35" y="705" class="note">Both sequences finished by native nominal-time progression, not confirmed settled arrival.</text>
+<text x="35" y="735" class="note">Simultaneous simulation ON. One pair, fixed order; no CPU/PSS sampling or physical IR pause events.</text>
+<text x="35" y="765" class="note">Different native replans and small initial-pose differences remain; do not infer universal superiority.</text>
+</svg>

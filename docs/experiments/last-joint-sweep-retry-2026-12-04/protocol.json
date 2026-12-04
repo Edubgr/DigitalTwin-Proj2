@@ -1,0 +1,42 @@
+{
+  "scenario": "Single functional last-joint sweep on current_asyncio_backend; NOT A/B comparison",
+  "start_viewer_degrees": [
+    82.879,
+    -4.154,
+    -96.099
+  ],
+  "actuator_endpoints_degrees": [
+    5,
+    265
+  ],
+  "stationary_reference_corridor_degrees": 0.5,
+  "stationary_measured_drift_stop": "More than 2 degrees for 0.5 seconds",
+  "last_joint_measured_guard_degrees": [
+    2,
+    268
+  ],
+  "planning_scales": 0.1,
+  "approximate_endpoint_limit_degrees": 8,
+  "expected_physical_pid": {
+    "motor_0": {
+      "kp": 16.0,
+      "ki": 0.1,
+      "kd": 0.02
+    },
+    "motor_1": {
+      "kp": 18.0,
+      "ki": 0.0,
+      "kd": 0.02
+    },
+    "motor_2": {
+      "kp": 16.0,
+      "ki": 0.1,
+      "kd": 0.02
+    }
+  },
+  "gains_must_match_before_RUN_and_during_test": true,
+  "runner_sha256": "432fc3979a7422f7c69bb1747d6d9308d6f8d3a2d26ca7dd49dc09abf38c228b",
+  "tests_passed_before_execution": 42,
+  "replanning_during_movement": false,
+  "STOP": "Mandatory; zero PWM, no holding torque"
+}

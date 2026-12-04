@@ -21,7 +21,10 @@ MOVEIT_GOAL_TOLERANCE_RAD = 0.01
 
 def validate_plan(plan, degrees, model):
     if not plan.get("ok") or not plan.get("points"):
-        raise ValueError("Plan was not accepted by MoveIt: " + str(plan.get("error", "No valid trajectory returned")))
+        raise ValueError(
+            "Plan was not accepted by MoveIt: "
+            + str(plan.get("error", "No valid trajectory returned"))
+        )
     end = plan["points"][-1]["q"]
     if any(
         abs(q - math.radians(v)) > MOVEIT_GOAL_TOLERANCE_RAD + 1e-6
@@ -68,10 +71,54 @@ def approximate_finish_allowed(elapsed, duration, target, measured, tolerance):
     )
 
 
+def matched_start_window(samples, target, reference, tolerance=2.0):
+    """Ten fresh frames over >=0.4 s, <=1 degree range, <=2 degree offsets."""
+    if len(samples) < 10:
+        return False
+    window = samples[-10:]
+    if window[-1]["host_s"] - window[0]["host_s"] < 0.4:
+        return False
+    for i in range(len(target)):
+        values = [s["viewer_degrees"][i] for s in window]
+        if not all(math.isfinite(v) for v in values):
+            return False
+        if max(values) - min(values) > 1.0:
+            return False
+        if any(abs(v - target[i]) > tolerance or abs(v - reference[i]) > tolerance for v in values):
+            return False
+    return True
+
+
+def validate_sweep_bundle(bundle):
+    guard = bundle.get("sweep_guard")
+    if not guard:
+        return
+    initial = guard["initial_viewer_degrees"]
+    if len(initial) != 3 or bundle["model"]["joints"][-1]["name"] != "relink2":
+        raise ValueError("Last-joint sweep requires the approved three-joint robot")
+    if not bundle.get("expected_physical_pid"):
+        raise ValueError("Last-joint sweep requires explicit physical PID verification")
+    for goal, endpoint, plan in zip(
+        bundle["viewer_degrees"], (5, 265), bundle["plans"], strict=True
+    ):
+        if any(abs(goal[i] - initial[i]) > 1e-6 for i in (0, 1)):
+            raise ValueError("Sweep goals must keep base and shoulder references fixed")
+        joint = bundle["model"]["joints"][2]
+        if abs(joint["zero_degrees"] + joint["direction"] * goal[2] - endpoint) > 1e-6:
+            raise ValueError("Only the approved 5 and 265 degree endpoints are allowed")
+        for point in plan["points"]:
+            if any(abs(math.degrees(point["q"][i]) - initial[i]) > 0.5001 for i in (0, 1)):
+                raise ValueError("Sweep plan moves base or shoulder beyond the approved corridor")
+            theta = joint["zero_degrees"] + joint["direction"] * math.degrees(point["q"][2])
+            if not 5 - 0.01 <= theta <= 265 + 0.01:
+                raise ValueError("Sweep plan exceeds the approved last-joint range")
+
+
 async def execute(args):
     if not args.execute:
         raise ValueError("Physical movement requires explicit --execute authorization")
     bundle = json.loads(args.plan.read_text())
+    validate_sweep_bundle(bundle)
     model = bundle["model"]
     plans = bundle["plans"]
     approximate = getattr(args, "advance_on_nominal", False)
@@ -124,8 +171,15 @@ async def execute(args):
                                 "proximity_paused": message["execution"].get(
                                     "proximity_paused", False
                                 ),
+                                "physical_pid": message.get("physical_pid"),
                             }
                         )
+                        if (
+                            attempted_run
+                            and bundle.get("expected_physical_pid") is not None
+                            and message.get("physical_pid") != bundle["expected_physical_pid"]
+                        ):
+                            state["error"] = "Physical PID gains changed or are missing during test"
                     key = message.get("request_id") or (
                         "arming" if kind == "execution_ack" else None
                     )
@@ -184,6 +238,13 @@ async def execute(args):
                 raise RuntimeError("Hardware must be ready and idle with no other operator")
             if execution["architecture"] != args.architecture:
                 raise RuntimeError("Unexpected host architecture")
+            if bundle.get("expected_physical_pid") is not None:
+                result["expected_physical_pid"] = bundle["expected_physical_pid"]
+                result["initial_physical_pid"] = feedback.get("physical_pid")
+                if feedback.get("physical_pid") != bundle["expected_physical_pid"]:
+                    raise RuntimeError(
+                        "Physical PID gains do not match the approved test configuration"
+                    )
             if max(
                 abs(a - b)
                 for a, b in zip(feedback["joint_position"], bundle["start_q"], strict=True)
@@ -193,15 +254,114 @@ async def execute(args):
                 )
             for plan, degrees in zip(plans, bundle["viewer_degrees"], strict=True):
                 validate_plan(plan, degrees, model)
+            preparation = bundle.get("matched_start")
+            if preparation:
+                validate_plan(preparation["plan"], preparation["target_viewer_degrees"], model)
             attempted_run = True
             await request(
                 {"type": "start_execution", "mode": "real", "hold_current": True}, "arming", 4
             )
             result["status"] = "executing"
+            if preparation:
+                key = "matched-start-preparation"
+                prep = {
+                    "started_s": time.perf_counter(),
+                    "plan": preparation["plan"],
+                    "target_viewer_degrees": preparation["target_viewer_degrees"],
+                    "reference_viewer_degrees": preparation["reference_viewer_degrees"],
+                    "accepted": False,
+                    "window": [],
+                }
+                result["preparation"] = prep
+                ack = await request(
+                    {
+                        "type": "start_real_trajectory",
+                        "request_id": key,
+                        "joint_names": [j["name"] for j in model["joints"]],
+                        "points": preparation["plan"]["points"],
+                        "simulate": False,
+                        "model_id": model["fingerprint"],
+                    },
+                    key,
+                    5,
+                )
+                if ack["type"] != "physical_ack":
+                    raise RuntimeError("Matched-start preparation was not acknowledged")
+                prep_run_id = ack["execution"]["trajectory"]["run_id"]
+                duration = preparation["plan"]["points"][-1]["t"]
+                window = []
+                last_sequence = None
+                tracking_bad_at = None
+                while True:
+                    frame = await wait_frame()
+                    now = time.perf_counter()
+                    ex = frame["execution"]
+                    if not frame["telemetry"]["valid"] or not ex["real_running"]:
+                        raise RuntimeError("Valid physical feedback or RUN lost during preparation")
+                    if ex.get("proximity_paused") or ex.get("proximity_resuming"):
+                        raise RuntimeError("Presence interrupted matched-start preparation")
+                    if now - prep["started_s"] > duration + 10:
+                        raise TimeoutError(
+                            "Stable matched initial pose was not reached; no comparison collected"
+                        )
+                    trajectory = ex["trajectory"]
+                    if trajectory.get("run_id") != prep_run_id:
+                        continue
+                    if trajectory.get("phase") == "cancelled" or any(
+                        w.get("code") in ("motor_not_moving", "arrival_timeout")
+                        for w in ex["warnings"]
+                    ):
+                        raise RuntimeError("Preparation movement warning or cancellation")
+                    reference = trajectory.get("reference", [])
+                    if (
+                        len(reference) == len(frame["position"])
+                        and max(
+                            abs(a - b) for a, b in zip(reference, frame["position"], strict=True)
+                        )
+                        > 10
+                    ):
+                        if tracking_bad_at is None:
+                            tracking_bad_at = now
+                        elif now - tracking_bad_at > 0.5:
+                            raise RuntimeError(
+                                "Preparation tracking error exceeded 10 degrees for 0.5 seconds"
+                            )
+                    else:
+                        tracking_bad_at = None
+                    seq = frame["telemetry"]["sequence"]
+                    if seq == last_sequence:
+                        continue
+                    last_sequence = seq
+                    window.append(
+                        {
+                            "host_s": now,
+                            "sequence": seq,
+                            "viewer_degrees": list(map(math.degrees, frame["joint_position"])),
+                        }
+                    )
+                    window = window[-10:]
+                    prep["window"] = window
+                    if now - prep["started_s"] >= duration and matched_start_window(
+                        window, prep["target_viewer_degrees"], prep["reference_viewer_degrees"]
+                    ):
+                        prep.update(
+                            {
+                                "accepted": True,
+                                "finished_s": now,
+                                "measured_viewer_degrees": window[-1]["viewer_degrees"],
+                            }
+                        )
+                        print(
+                            "PREPARATION: stable matched initial pose accepted; measurement starts next",
+                            flush=True,
+                        )
+                        break
             for index, plan in enumerate(plans, 1):
                 while state["feedback"]["execution"].get("proximity_paused"):
                     await wait_frame()
-                if getattr(args, "replan_from_feedback", False):
+                if getattr(args, "replan_from_feedback", False) and not (
+                    preparation and index == 1
+                ):
                     plan = await asyncio.to_thread(
                         plan_from_feedback,
                         args.url,
@@ -211,6 +371,21 @@ async def execute(args):
                         bundle["velocity_scale"],
                     )
                 key = f"approved-step-{index}"
+                if preparation and index == 1:
+                    actual = list(map(math.degrees, state["feedback"]["joint_position"]))
+                    if any(
+                        abs(a - b) > 2 or abs(a - c) > 2
+                        for a, b, c in zip(
+                            actual,
+                            preparation["target_viewer_degrees"],
+                            preparation["reference_viewer_degrees"],
+                            strict=True,
+                        )
+                    ):
+                        raise RuntimeError(
+                            "Initial pose drifted before measured trajectory dispatch"
+                        )
+                    result["measurement_initial_viewer_degrees"] = actual
                 payload = {
                     "type": "start_real_trajectory",
                     "request_id": key,
@@ -241,6 +416,7 @@ async def execute(args):
                 active_elapsed = 0
                 previous = time.perf_counter()
                 tracking_bad_at = None
+                fixed_joint_bad_at = None
                 while True:
                     feedback = await wait_frame()
                     now = time.perf_counter()
@@ -250,6 +426,22 @@ async def execute(args):
                     previous = now
                     if not feedback["telemetry"]["valid"] or not execution["real_running"]:
                         raise RuntimeError("Physical RUN or valid feedback was lost")
+                    if bundle.get("sweep_guard"):
+                        initial = bundle["sweep_guard"]["initial_viewer_degrees"]
+                        actual = list(map(math.degrees, feedback["joint_position"]))
+                        if not 2 <= feedback["position"][2] <= 268:
+                            raise RuntimeError(
+                                "Last-joint measured position approached the physical range boundary"
+                            )
+                        if any(abs(actual[i] - initial[i]) > 2 for i in (0, 1)):
+                            if fixed_joint_bad_at is None:
+                                fixed_joint_bad_at = now
+                            elif now - fixed_joint_bad_at > 0.5:
+                                raise RuntimeError(
+                                    "Base or shoulder drift exceeded 2 degrees for 0.5 seconds"
+                                )
+                        else:
+                            fixed_joint_bad_at = None
                     if active_elapsed > step["planned_duration_s"] + (3 if approximate else 10):
                         raise TimeoutError(
                             "Physical arrival not confirmed; STOP instead of advancing"

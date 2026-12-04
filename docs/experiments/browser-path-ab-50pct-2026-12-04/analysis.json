@@ -1,0 +1,415 @@
+{
+  "status": "completed_one_matched_start_pair",
+  "analysis_source_sha256": "f65a5c8c07bf592dc33c2df9c0a955633a4b89243e8b5f2fe01da186a5fd5bd8",
+  "initial_pose_tolerance_degrees": 2,
+  "paired_initial_delta_degrees": [
+    0.19780219780219,
+    -0.3956043956044084,
+    0.7912087912087742
+  ],
+  "paired_first_plan_start_delta_degrees": [
+    0.19780219780219,
+    -0.3956043956044084,
+    0.7912087912087742
+  ],
+  "initial_pose_equivalence_verified": true,
+  "runs": [
+    {
+      "architecture": "sequential",
+      "status": "native_path_sequence_finished_not_proof_of_exact_arrival",
+      "initial_viewer_degrees": [
+        4.846153846153868,
+        1.681318681318686,
+        -122.4065934065934
+      ],
+      "preparation_accepted": true,
+      "paired_initial_delta_degrees": null,
+      "path_elapsed_s": 12.719788700109348,
+      "steps": [
+        {
+          "step": 1,
+          "goal_viewer_degrees": [
+            0.5,
+            0,
+            -122.2
+          ],
+          "run_id": "47382aa3-fcb2-4922-b0ac-eb16c9ecc13d",
+          "planned_duration_s": 0.5356722930000011,
+          "planned_start_viewer_degrees": [
+            4.846153846153868,
+            1.681318681318686,
+            -122.40659340659339
+          ],
+          "last_active_viewer_degrees": [
+            4.978021978021985,
+            2.076923076923066,
+            -122.20879120879121
+          ],
+          "last_active_error_vs_planned_endpoint_degrees": [
+            -4.2420497058824935,
+            1.782094426776581,
+            0.4875065259977145
+          ],
+          "native_complete_observed": false,
+          "last_active_phase": "settling",
+          "feedback_samples": 33,
+          "simulate": true
+        },
+        {
+          "step": 2,
+          "goal_viewer_degrees": [
+            0.5,
+            0,
+            0.8
+          ],
+          "run_id": "08d21ce0-587e-4177-aab6-299f5971457d",
+          "planned_duration_s": 4.781573868001585,
+          "planned_start_viewer_degrees": [
+            5.109890109890131,
+            2.80219780219781,
+            -121.74725274725273
+          ],
+          "last_active_viewer_degrees": [
+            4.846153846153868,
+            1.9450549450549488,
+            0.6923076923076792
+          ],
+          "last_active_error_vs_planned_endpoint_degrees": [
+            -4.433171972161659,
+            1.9613293096278994,
+            0.2184910550417669
+          ],
+          "native_complete_observed": false,
+          "last_active_phase": "settling",
+          "feedback_samples": 114,
+          "simulate": true
+        },
+        {
+          "step": 3,
+          "goal_viewer_degrees": [
+            0.5,
+            0,
+            125.3
+          ],
+          "run_id": "af4816a2-a86e-4163-9052-a7dbad4240e0",
+          "planned_duration_s": 4.872885351000973,
+          "planned_start_viewer_degrees": [
+            4.516483516483532,
+            -1.2857142857142776,
+            -0.36263736263737195
+          ],
+          "last_active_viewer_degrees": [
+            5.175824175824175,
+            -1.681318681318686,
+            118.25274725274726
+          ],
+          "last_active_error_vs_planned_endpoint_degrees": [
+            -4.935198463915526,
+            -1.4824563944149247,
+            6.65854679524594
+          ],
+          "native_complete_observed": false,
+          "last_active_phase": "settling",
+          "feedback_samples": 93,
+          "simulate": true
+        }
+      ],
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18,
+          "ki": 0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "physical_pid_equal_in_all_feedback": true,
+      "stop_confirmed": true,
+      "presence_pause_frames_measured": 0,
+      "total_feedback_including_preparation": 699,
+      "measured_active_feedback": 242,
+      "peak_absolute_pwm": [
+        83,
+        60,
+        175
+      ],
+      "timing_window": {
+        "start_host_s": 25493.541894329,
+        "end_host_s": 25506.163649095,
+        "complete": true,
+        "summary": {
+          "samples": 1251,
+          "deadline_misses": 994,
+          "deadline_miss_fraction": 0.7945643485211831,
+          "schedule_resets": 3,
+          "metrics_ms": {
+            "period_ms": {
+              "min": 6.405165000614943,
+              "median": 9.857127999566728,
+              "p95": 15.048823499455466,
+              "p99": 18.313276499611675,
+              "max_observed": 24.555097999837017
+            },
+            "release_jitter_ms": {
+              "min": 0.09953349945135415,
+              "median": 3.8602541826548986,
+              "p95": 22.79180182449636,
+              "p99": 38.88096035552735,
+              "max_observed": 48.85879128050874
+            },
+            "execution_ms": {
+              "min": 6.306405000941595,
+              "median": 8.227582999097649,
+              "p95": 14.670932499939227,
+              "p99": 17.76716299900727,
+              "max_observed": 22.44167799653951
+            },
+            "response_ms": {
+              "min": 6.582845431694295,
+              "median": 13.631872654514154,
+              "p95": 32.75695779120724,
+              "p99": 49.326681861202815,
+              "max_observed": 65.84909876983147
+            },
+            "feedback_age_ms": {
+              "min": 0.33810300010372885,
+              "median": 5.486001002282137,
+              "p95": 9.902252497340669,
+              "p99": 10.637698998834821,
+              "max_observed": 11.216372997296276
+            }
+          }
+        }
+      },
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      }
+    },
+    {
+      "architecture": "concurrent",
+      "status": "native_path_sequence_finished_not_proof_of_exact_arrival",
+      "initial_viewer_degrees": [
+        5.043956043956058,
+        1.2857142857142776,
+        -121.61538461538463
+      ],
+      "preparation_accepted": true,
+      "paired_initial_delta_degrees": [
+        0.19780219780219,
+        -0.3956043956044084,
+        0.7912087912087742
+      ],
+      "path_elapsed_s": 12.897074799984694,
+      "steps": [
+        {
+          "step": 1,
+          "goal_viewer_degrees": [
+            0.5,
+            0,
+            -122.2
+          ],
+          "run_id": "e35cce66-64ab-4971-b187-babef6bb9b77",
+          "planned_duration_s": 0.5748227390000002,
+          "planned_start_viewer_degrees": [
+            5.043956043956058,
+            1.2857142857142776,
+            -121.61538461538461
+          ],
+          "last_active_viewer_degrees": [
+            5.043956043956058,
+            0.956043956043942,
+            -121.87912087912086
+          ],
+          "last_active_error_vs_planned_endpoint_degrees": [
+            -4.732934787263474,
+            0.4308757899144382,
+            -0.2678167683326613
+          ],
+          "native_complete_observed": false,
+          "last_active_phase": "settling",
+          "feedback_samples": 34,
+          "simulate": true
+        },
+        {
+          "step": 2,
+          "goal_viewer_degrees": [
+            0.5,
+            0,
+            0.8
+          ],
+          "run_id": "180fa616-81df-4572-9875-411156e2f598",
+          "planned_duration_s": 4.758688458000736,
+          "planned_start_viewer_degrees": [
+            4.846153846153868,
+            1.2197802197802046,
+            -121.54945054945055
+          ],
+          "last_active_viewer_degrees": [
+            4.978021978021985,
+            0.758241758241752,
+            0.2307692307692264
+          ],
+          "last_active_error_vs_planned_endpoint_degrees": [
+            -4.720967468562009,
+            0.21780720497906714,
+            0.22221144861990183
+          ],
+          "native_complete_observed": false,
+          "last_active_phase": "settling",
+          "feedback_samples": 107,
+          "simulate": true
+        },
+        {
+          "step": 3,
+          "goal_viewer_degrees": [
+            0.5,
+            0,
+            125.3
+          ],
+          "run_id": "4a714ce1-524d-48b5-bd07-3b2fa3ce4122",
+          "planned_duration_s": 4.858721215000432,
+          "planned_start_viewer_degrees": [
+            5.043956043956058,
+            1.0219780219780148,
+            -0.09890109890110921
+          ],
+          "last_active_viewer_degrees": [
+            4.64835164835165,
+            -0.956043956043942,
+            117.92307692307693
+          ],
+          "last_active_error_vs_planned_endpoint_degrees": [
+            -4.225521330731709,
+            -0.44113105455019763,
+            6.846178343615151
+          ],
+          "native_complete_observed": false,
+          "last_active_phase": "settling",
+          "feedback_samples": 88,
+          "simulate": true
+        }
+      ],
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18,
+          "ki": 0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "physical_pid_equal_in_all_feedback": true,
+      "stop_confirmed": true,
+      "presence_pause_frames_measured": 0,
+      "total_feedback_including_preparation": 673,
+      "measured_active_feedback": 231,
+      "peak_absolute_pwm": [
+        81,
+        0,
+        160
+      ],
+      "timing_window": {
+        "start_host_s": 25550.963465085,
+        "end_host_s": 25563.721985729,
+        "complete": true,
+        "summary": {
+          "samples": 923,
+          "deadline_misses": 906,
+          "deadline_miss_fraction": 0.9815817984832069,
+          "schedule_resets": 66,
+          "metrics_ms": {
+            "period_ms": {
+              "min": 8.56241899964516,
+              "median": 14.228452000679681,
+              "p95": 19.517881399951875,
+              "p99": 24.45147795900993,
+              "max_observed": 33.32569000122021
+            },
+            "release_jitter_ms": {
+              "min": 0.10681500134523958,
+              "median": 23.160261021985207,
+              "p95": 47.460962714467314,
+              "p99": 49.66141676697589,
+              "max_observed": 55.34463701042114
+            },
+            "execution_ms": {
+              "min": 8.25241799975629,
+              "median": 13.97252400056459,
+              "p95": 18.820934798714006,
+              "p99": 23.442202398873626,
+              "max_observed": 31.265548001101706
+            },
+            "response_ms": {
+              "min": 8.680771999934223,
+              "median": 36.68675300650648,
+              "p95": 61.75227831481607,
+              "p99": 66.1844491030206,
+              "max_observed": 75.01995901475311
+            },
+            "feedback_age_ms": {
+              "min": 1.8992580007761717,
+              "median": 8.374479999474715,
+              "p95": 13.76126640207076,
+              "p99": 17.341944021754898,
+              "max_observed": 22.850977002235595
+            }
+          }
+        }
+      },
+      "software": {
+        "source_sha256": "dd7c8312d0c878705b75bfb902634cfbff1af3c3d0c335facf93eb23646d581b",
+        "source_files": [
+          "timing.py",
+          "control.py",
+          "serial_manager.py",
+          "execution.py",
+          "pid.py",
+          "motor_controller.py",
+          "config.py",
+          "sequential_serial.py",
+          "process_serial.py"
+        ],
+        "python": "3.13.5",
+        "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41"
+      }
+    }
+  ],
+  "limitations": [
+    "One sequential-then-concurrent pair, not a statistical ranking.",
+    "Preparation by native Position 1 is excluded from Path measurement.",
+    "Simultaneous simulation is enabled in both modes; this is not the idle workload.",
+    "Same goals and speed, but each native step replans from feedback; plans need not be identical.",
+    "Timed sequence completion is not proof of settled arrival; errors are mapped ADC estimates.",
+    "Timing scope: first host feedback after first Path ACK to last active feedback. Browser duration uses only the client monotonic clock.",
+    "No CPU/PSS acquisition or physical sensor pause in this pair."
+  ]
+}

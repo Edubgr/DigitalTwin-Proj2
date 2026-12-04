@@ -1,0 +1,3586 @@
+{
+  "status": "read_only_preflight",
+  "current_viewer_degrees": [
+    82.879,
+    -4.154,
+    -96.099
+  ],
+  "feedback_samples": [
+    {
+      "type": "feedback",
+      "timestamp": 23855.58495982,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          798,
+          1988,
+          3504
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23855.588355552,
+        "acquired_at": 23855.582075076,
+        "measurement_at": 23855.572075075997,
+        "age": 0.010157397002330981,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230394,
+        "device_time_ms": 22304106,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 11.788505000353325,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        217.58241758241758,
+        138.85714285714283,
+        39.032967032967036
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -217.58241758241758,
+        -138.85714285714283,
+        -39.032967032967036
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.4413350910700424,
+        -0.06731984257692371,
+        -1.674940698644668
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "feedback",
+      "timestamp": 23855.645326463,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          790,
+          1981,
+          3504
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23855.638302517,
+        "acquired_at": 23855.632075076,
+        "measurement_at": 23855.622075076,
+        "age": 0.015420553001604276,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230399,
+        "device_time_ms": 22304156,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 27.196474002033938,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        218.04395604395606,
+        139.5824175824176,
+        39.0989010989011
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -218.04395604395606,
+        -139.5824175824176,
+        -39.0989010989011
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.4493904568484781,
+        -0.07997827451446583,
+        -1.6737899321048915
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "feedback",
+      "timestamp": 23855.695962804,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          791,
+          1979,
+          3506
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23855.698356731,
+        "acquired_at": 23855.692075076,
+        "measurement_at": 23855.682075075998,
+        "age": 0.01012850099868956,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230405,
+        "device_time_ms": 22304216,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 21.903856999182608,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        217.9120879120879,
+        139.18681318681317,
+        38.7032967032967
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -217.9120879120879,
+        -139.18681318681317,
+        -38.7032967032967
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.4470889237689248,
+        -0.07307367527580623,
+        -1.6806945313435506
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "feedback",
+      "timestamp": 23855.756047537,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          795,
+          1981,
+          3511
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23855.748327807,
+        "acquired_at": 23855.742075076,
+        "measurement_at": 23855.732075075997,
+        "age": 0.015318343001126777,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230410,
+        "device_time_ms": 22304266,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 17.064270001341356,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        217.64835164835165,
+        139.3846153846154,
+        38.7032967032967
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -217.64835164835165,
+        -139.3846153846154,
+        -38.7032967032967
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.442485857609819,
+        -0.07652597489513603,
+        -1.6806945313435506
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "feedback",
+      "timestamp": 23855.805962761,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          789,
+          2000,
+          3501
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23855.808362707,
+        "acquired_at": 23855.802075076,
+        "measurement_at": 23855.792075076,
+        "age": 0.010194848000537604,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230416,
+        "device_time_ms": 22304326,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 11.949321002233773,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        217.97802197802199,
+        138.98901098901098,
+        39.0989010989011
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -217.97802197802199,
+        -138.98901098901098,
+        -39.0989010989011
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.4482396903087016,
+        -0.06962137565647691,
+        -1.6737899321048915
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "feedback",
+      "timestamp": 23855.866126828,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          790,
+          1987,
+          3505
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23855.858401728,
+        "acquired_at": 23855.852075076,
+        "measurement_at": 23855.842075076,
+        "age": 0.015266947000782238,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230421,
+        "device_time_ms": 22304376,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 27.00165799955721,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        217.9120879120879,
+        139.3846153846154,
+        38.76923076923077
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -217.9120879120879,
+        -139.3846153846154,
+        -38.76923076923077
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.4470889237689248,
+        -0.07652597489513603,
+        -1.6795437648037739
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "feedback",
+      "timestamp": 23855.914957543,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          790,
+          1985,
+          3504
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23855.918371923,
+        "acquired_at": 23855.912075076,
+        "measurement_at": 23855.902075076,
+        "age": 0.01012484099919675,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230427,
+        "device_time_ms": 22304436,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 21.864283000235446,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        217.84615384615384,
+        138.98901098901098,
+        39.032967032967036
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -217.84615384615384,
+        -138.98901098901098,
+        -39.032967032967036
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.4459381572291483,
+        -0.06962137565647691,
+        -1.674940698644668
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "feedback",
+      "timestamp": 23855.976616437,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          793,
+          1952,
+          3505
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23855.968381814,
+        "acquired_at": 23855.962075076,
+        "measurement_at": 23855.952075076,
+        "age": 0.015703814999142196,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230432,
+        "device_time_ms": 22304486,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 17.449810000456637,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        217.58241758241758,
+        139.71428571428572,
+        38.83516483516483
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -217.58241758241758,
+        -139.71428571428572,
+        -38.83516483516483
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.4413350910700424,
+        -0.08227980759401854,
+        -1.6783929982639976
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "feedback",
+      "timestamp": 23856.02541867,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          789,
+          1984,
+          3504
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23856.028390695,
+        "acquired_at": 23856.022075075998,
+        "measurement_at": 23856.012075076,
+        "age": 0.010560302001977107,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230438,
+        "device_time_ms": 22304546,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 12.259564000472892,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        218.04395604395606,
+        139.1208791208791,
+        38.967032967032964
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -218.04395604395606,
+        -139.1208791208791,
+        -38.967032967032964
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.4493904568484781,
+        -0.07192290873602962,
+        -1.6760914651844447
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "feedback",
+      "timestamp": 23856.086402392,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          790,
+          1988,
+          3516
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23856.078404086,
+        "acquired_at": 23856.072075076,
+        "measurement_at": 23856.062075076,
+        "age": 0.015498974000365706,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230443,
+        "device_time_ms": 22304596,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 27.2254560002184,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        217.97802197802199,
+        139.18681318681317,
+        38.637362637362635
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -217.97802197802199,
+        -139.18681318681317,
+        -38.637362637362635
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.4482396903087016,
+        -0.07307367527580623,
+        -1.6818452978833272
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "feedback",
+      "timestamp": 23856.135974947,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          791,
+          1993,
+          3510
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23856.13837167,
+        "acquired_at": 23856.132075076,
+        "measurement_at": 23856.122075076,
+        "age": 0.011107670001365477,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230449,
+        "device_time_ms": 22304656,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 22.799605001404416,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        217.71428571428572,
+        138.85714285714283,
+        38.83516483516483
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -217.71428571428572,
+        -138.85714285714283,
+        -38.83516483516483
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.4436366241495955,
+        -0.06731984257692371,
+        -1.6783929982639976
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "feedback",
+      "timestamp": 23856.196135162,
+      "robot": true,
+      "hardware_ready": true,
+      "telemetry": {
+        "raw_position": [
+          796,
+          1990,
+          3506
+        ],
+        "applied_command": [
+          0,
+          0,
+          0
+        ],
+        "valid": true,
+        "ready": true,
+        "received_at": 23856.188449802,
+        "acquired_at": 23856.182075075998,
+        "measurement_at": 23856.172075076,
+        "age": 0.01626527000189526,
+        "time_quality": "device_clock_estimated",
+        "sequence": 2230454,
+        "device_time_ms": 22304706,
+        "protocol": 2,
+        "boot_id": 1,
+        "firmware": null,
+        "last_command_id": 0,
+        "ack_command_id": 905,
+        "error": null,
+        "device_status": 0,
+        "invalid_frames": 0,
+        "coalesced_commands": 0,
+        "proximity": {
+          "available": true,
+          "valid": true,
+          "state": "clear",
+          "distance_mm": null,
+          "latched": false,
+          "age_ms": 17.83481300115818,
+          "kind": "infrared",
+          "clear_remaining_ms": 0
+        }
+      },
+      "position": [
+        217.7802197802198,
+        138.7912087912088,
+        39.032967032967036
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": [
+        -217.7802197802198,
+        -138.7912087912088,
+        -39.032967032967036
+      ],
+      "pwm": [
+        0,
+        0,
+        0
+      ],
+      "requested_pwm": [
+        0,
+        0,
+        0
+      ],
+      "joint_position": [
+        1.4447873906893722,
+        -0.06616907603714761,
+        -1.674940698644668
+      ],
+      "gripper_closed": null,
+      "pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_1": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 12.0,
+          "kd": 0.0
+        }
+      },
+      "physical_pid": {
+        "motor_0": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        },
+        "motor_1": {
+          "kp": 18.0,
+          "ki": 0.0,
+          "kd": 0.02
+        },
+        "motor_2": {
+          "kp": 16.0,
+          "ki": 0.1,
+          "kd": 0.02
+        }
+      },
+      "joint_enabled": [
+        true,
+        true,
+        true
+      ],
+      "execution": {
+        "architecture": "current_asyncio_backend",
+        "mode": "simulation",
+        "joint_enabled": [
+          true,
+          true,
+          true
+        ],
+        "real_running": false,
+        "proximity_paused": false,
+        "proximity_resuming": false,
+        "running": false,
+        "test_running": false,
+        "profile_active": false,
+        "overruns": 1,
+        "owner_id": null,
+        "warnings": [],
+        "arming": false,
+        "activation_epoch": 0,
+        "trajectory": {
+          "run_id": null,
+          "phase": "idle",
+          "error": null,
+          "warnings": [],
+          "reference": [],
+          "velocity": [],
+          "joint_reference": [],
+          "measured_speed": null
+        },
+        "experiment_id": null
+      },
+      "simulation": {
+        "available": true,
+        "running": false,
+        "status": "paused",
+        "error_message": null,
+        "gravity_enabled": true,
+        "compensation_enabled": false,
+        "compensation_active": false,
+        "time": 0.0,
+        "target": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "joint_position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_target": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "reference_mode": "external",
+        "real_time_factor": null,
+        "controller_mode": "ideal",
+        "contact_count": 0,
+        "contacts_enabled": false,
+        "trajectory": {
+          "generation": 0,
+          "phase": "idle",
+          "elapsed": 0,
+          "duration": 0,
+          "error": null,
+          "warning": null
+        },
+        "position": [
+          135.0,
+          135.0,
+          135.0
+        ],
+        "error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pid_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gravity_pwm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": {
+          "name": "FinalURDF Direct Drive",
+          "fingerprint": "a7a1bd3de0e319cb",
+          "actuators_calibrated": false,
+          "sensors_calibrated": false,
+          "physics_timestep": 0.001,
+          "coordinate_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "coordinate_convention": "independent_drive_radians",
+          "kinematic_hash": "c5410e0340b88c2650132a591fb221493c854bd156bf23a714e6e7a878a096cd",
+          "mesh_hashes": {
+            "base_link:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "base_link:collision:0": "1fa87a41f3f1f3d9c2a24f2aa197f1f17d6e6d11729d462abd4de8293950e934",
+            "link1_1:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link1_1:collision:0": "95500ed10e413d56b62b30b091ce13d93680f5c26aa499362dc0991fa857787c",
+            "link2_1:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link2_1:collision:0": "3dc7f0a7c5d3f1f6b79e5f447db77b23d09448700926cb231c33eef53e807899",
+            "link3_1:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "link3_1:collision:0": "d5e92e064dd7d83688b4fb3fcdedba29a0d90c7c33ffcb643e3efc27c9011630",
+            "gripper_1:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612",
+            "gripper_1:collision:0": "20e4ba79a78a8b8ec18083473485130edd334d56e831c55eb4b8482cf5f27612"
+          },
+          "scene_hash": "d18cd260be3122f5b2897bb8d13d4b5ae95d6684868c3369390d8aea780668e1",
+          "payload": null,
+          "joints": [
+            {
+              "name": "revbase",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "revlink1",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": -1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            },
+            {
+              "name": "relink2",
+              "min": 0.0,
+              "max": 270.0,
+              "initial": 135.0,
+              "zero_degrees": 135.0,
+              "direction": 1.0,
+              "adc_at_min": 4095.0,
+              "adc_at_max": 0.0,
+              "max_velocity": 1.0,
+              "max_acceleration": 2.0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

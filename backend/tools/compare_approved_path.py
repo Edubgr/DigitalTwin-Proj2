@@ -8,6 +8,7 @@ this runner and restore the production service after all test processes exit.
 import argparse
 import asyncio
 import gzip
+import hashlib
 import json
 import math
 import os
@@ -97,17 +98,49 @@ def run_mode(args, mode, approval):
                         raise RuntimeError("Test backend not ready")
                     time.sleep(0.25)
             worker = (health["telemetry"].get("transport") or {}).get("worker_pid")
+            if args.matched_start is not None:
+                time.sleep(10)
+                require_idle(get(args.port, "/api/health"), mode)
+                manifest["idle_warmup_s"] = 10
             model = get(args.port, "/api/model")
             validate_goals(approval, model)
             current = asyncio.run(measured_pose(args.port))
             plans = []
             start = current
-            for goal in approval["viewer_degrees"]:
-                plan = plan_from_feedback(
-                    f"ws://127.0.0.1:{args.port}/ws", current, goal, model, 0.1
+            preparation = None
+            if args.matched_start is not None:
+                for value, joint in zip(args.matched_start, model["joints"], strict=True):
+                    physical = joint["zero_degrees"] + joint["direction"] * value
+                    if (
+                        not math.isfinite(value)
+                        or not joint["min"] + 5 <= physical <= joint["max"] - 5
+                    ):
+                        raise ValueError(
+                            "Matched initial pose needs finite values and 5 degree limit margins"
+                        )
+                prep_plan = plan_from_feedback(
+                    f"ws://127.0.0.1:{args.port}/ws", current, args.matched_start, model, 0.1
                 )
-                plans.append(plan)
-                current = list(map(math.radians, goal))
+                preparation = {
+                    "plan": prep_plan,
+                    "target_viewer_degrees": args.matched_start,
+                    "reference_viewer_degrees": args.reference_start or args.matched_start,
+                }
+                current = list(map(math.radians, args.matched_start))
+            if args.shared_plans is not None:
+                if args.shared_model != model["fingerprint"]:
+                    raise RuntimeError("Robot model changed between matched-start runs")
+                plans = args.shared_plans
+            else:
+                for goal in approval["viewer_degrees"]:
+                    plan = plan_from_feedback(
+                        f"ws://127.0.0.1:{args.port}/ws", current, goal, model, 0.1
+                    )
+                    plans.append(plan)
+                    current = list(map(math.radians, goal))
+                if preparation:
+                    args.shared_plans = plans
+                    args.shared_model = model["fingerprint"]
             bundle = {
                 "source": "User-authorized nearby enlargement, bounded by approval envelope",
                 "viewer_degrees": approval["viewer_degrees"],
@@ -116,6 +149,21 @@ def run_mode(args, mode, approval):
                 "model": model,
                 "plans": plans,
             }
+            if preparation:
+                bundle["matched_start"] = preparation
+                manifest["initial_pose_policy"] = {
+                    "target_viewer_degrees": args.matched_start,
+                    "pair_reference_viewer_degrees": preparation["reference_viewer_degrees"],
+                    "tolerance_degrees": 2,
+                    "stable_frames": 10,
+                    "minimum_window_s": 0.4,
+                    "maximum_window_range_degrees": 1,
+                    "measurement_excludes_preparation": True,
+                    "shared_first_plan_sha256": hashlib.sha256(
+                        json.dumps(plans[0], sort_keys=True).encode()
+                    ).hexdigest(),
+                    "later_steps_replanned_from_feedback": True,
+                }
             plan_path = folder / "approved-plan.json"
             plan_path.write_text(json.dumps(bundle, indent=2))
             manifest.update(
@@ -142,6 +190,17 @@ def run_mode(args, mode, approval):
                 motion = json.load(stream)
             if motion["status"] != "completed" or not motion["stop_confirmed"]:
                 raise RuntimeError("Cycle incomplete or STOP unconfirmed")
+            if preparation:
+                actual = motion["measurement_initial_viewer_degrees"]
+                manifest["measurement_initial_viewer_degrees"] = actual
+                manifest["preparation"] = motion["preparation"]
+                if args.reference_start is None:
+                    args.reference_start = actual
+                else:
+                    delta = [a - b for a, b in zip(actual, args.reference_start, strict=True)]
+                    manifest["paired_initial_delta_degrees"] = delta
+                    if max(map(abs, delta)) > 2:
+                        raise RuntimeError("Measured initial poses differ by more than 2 degrees")
             final = get(args.port, "/api/health")
             if final["execution"]["running"] or final["telemetry"]["applied_command"] != [0, 0, 0]:
                 raise RuntimeError("STOP not confirmed before architecture switch")
@@ -188,6 +247,13 @@ def main():
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--exclusive-port-confirmed", action="store_true")
+    parser.add_argument(
+        "--matched-start",
+        type=float,
+        nargs=3,
+        metavar=("BASE", "SHOULDER", "THIRD"),
+        help="Explicitly authorized automatic preparation to common viewer angles, in degrees",
+    )
     args = parser.parse_args()
     if not args.execute or not args.exclusive_port_confirmed or sys.platform != "linux":
         parser.error("Requires Linux, explicit physical execution and exclusive-port confirmation")
@@ -201,12 +267,23 @@ def main():
     args.project = args.project.resolve()
     args.output = args.output.resolve()
     approval = json.loads(args.approval.read_text())
+    args.reference_start = None
+    args.shared_plans = None
+    args.shared_model = None
     args.output.mkdir(parents=True, exist_ok=False)
     result = {
         "scenario": "Powered functional test, one cycle per mode; approximate endpoints explicitly accepted",
         "initial_conditions_note": "Each mode starts from its measured pose, not an identical reset pose; not a controlled performance comparison",
         "runs": [],
     }
+    if args.matched_start is not None:
+        result["scenario"] = (
+            "Powered two-goal functional comparison with automatic matched-start preparation"
+        )
+        result["initial_conditions_note"] = (
+            "Initial poses gated within 2 degrees per joint; 10 fresh frames over >=0.4 s and <=1 degree range. Preparation excluded. Shared first plan; subsequent steps replan from actual feedback. One pair, not a statistical ranking."
+        )
+        result["matched_start_viewer_degrees"] = args.matched_start
     try:
         for mode in ("sequential", "concurrent"):
             result["runs"].append(run_mode(args, mode, approval))

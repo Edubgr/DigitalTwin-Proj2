@@ -1,0 +1,194 @@
+{
+  "status": "native_path_sequence_finished_not_proof_of_exact_arrival",
+  "method": "Actual urdf.html RUN and Path buttons; unmodified production Path implementation",
+  "stop_confirmed": true,
+  "architecture": "current_asyncio_backend",
+  "browser_path_elapsed_s": 21.06405710009858,
+  "velocity_scale": 0.5,
+  "acceleration_scale": 0.5,
+  "path_delay_s": 1,
+  "repeat": false,
+  "simultaneous_simulation": true,
+  "native_motion_requests": 3,
+  "steps": [
+    {
+      "step": 1,
+      "goal_viewer_degrees": [
+        0.5,
+        0,
+        -122.2
+      ],
+      "run_id": "7afb0494-e7d0-4f37-8f3e-4cbb86f7f3f3",
+      "browser_ack_ms": 1769.8999998569489,
+      "planned_duration_s": 8.860181805001952,
+      "feedback_samples": 186,
+      "native_arrival_complete_observed": false,
+      "last_active_phase": "settling",
+      "last_active_viewer_degrees": [
+        4.714285714285722,
+        2.6703296703296644,
+        -122.14285714285714
+      ],
+      "planned_target_actuator_degrees": [
+        134.95750548276118,
+        134.9924851540016,
+        13.3555833901722
+      ],
+      "last_active_error_vs_planned_endpoint_degrees": [
+        -4.756780231524544,
+        2.6628148243312637,
+        0.49844053302934377
+      ],
+      "last_sample_browser_ms": 11752.899999856949
+    },
+    {
+      "step": 2,
+      "goal_viewer_degrees": [
+        0.5,
+        0,
+        0.8
+      ],
+      "run_id": "e101e6d1-a560-4e0a-ac1c-d7d2dc7b9a82",
+      "browser_ack_ms": 11805.700000047684,
+      "planned_duration_s": 4.770158708001942,
+      "feedback_samples": 112,
+      "native_arrival_complete_observed": false,
+      "last_active_phase": "settling",
+      "last_active_viewer_degrees": [
+        4.714285714285722,
+        2.2087912087912116,
+        -0.2967032967032992
+      ],
+      "planned_target_actuator_degrees": [
+        135.76122286758442,
+        134.72978284903346,
+        135.3200416748091
+      ],
+      "last_active_error_vs_planned_endpoint_degrees": [
+        -3.9530628467013003,
+        1.9385740578246669,
+        0.6167449715123894
+      ],
+      "last_sample_browser_ms": 17748.200000047684
+    },
+    {
+      "step": 3,
+      "goal_viewer_degrees": [
+        0.5,
+        0,
+        125.3
+      ],
+      "run_id": "4fd4d271-fff7-4348-96a6-191cca311b95",
+      "browser_ack_ms": 17761.5,
+      "planned_duration_s": 4.866773504000713,
+      "feedback_samples": 91,
+      "native_arrival_complete_observed": false,
+      "last_active_phase": "settling",
+      "last_active_viewer_degrees": [
+        5.241758241758248,
+        -0.8241758241758248,
+        117.85714285714286
+      ],
+      "planned_target_actuator_degrees": [
+        135.6931687503346,
+        135.3672659545848,
+        260.1977449930094
+      ],
+      "last_active_error_vs_planned_endpoint_degrees": [
+        -4.548589491423655,
+        -0.45690986959101565,
+        7.340602135866533
+      ],
+      "last_sample_browser_ms": 22633.299999952316
+    }
+  ],
+  "physical_pid": {
+    "motor_0": {
+      "kp": 16,
+      "ki": 0.1,
+      "kd": 0.02
+    },
+    "motor_1": {
+      "kp": 18,
+      "ki": 0,
+      "kd": 0.02
+    },
+    "motor_2": {
+      "kp": 16,
+      "ki": 0.1,
+      "kd": 0.02
+    }
+  },
+  "physical_pid_equal_in_all_feedback": true,
+  "feedback_samples": 415,
+  "presence_pause_frames": 0,
+  "active_actuator_range_degrees": [
+    [
+      139.25274725274727,
+      140.76923076923077
+    ],
+    [
+      131.47252747252747,
+      136.6153846153846
+    ],
+    [
+      12.329670329670328,
+      253.12087912087912
+    ]
+  ],
+  "peak_absolute_pwm": [
+    87,
+    60,
+    193
+  ],
+  "limitation": "Native nominal-time Path advancement is not exact settled arrival. Last active samples are before next accepted trajectory or STOP, not a fixed-time external precision measurement. One functional run, not an A/B comparison.",
+  "timing_window": {
+    "note": "Host clock only: first feedback after first physical ACK to last active feedback; excludes uninstrumented browser/network intervals",
+    "start_host_s": 24904.325865886,
+    "end_host_s": 24925.182165556,
+    "complete": true,
+    "summary": {
+      "samples": 1799,
+      "deadline_misses": 1736,
+      "deadline_miss_fraction": 0.9649805447470817,
+      "schedule_resets": 53,
+      "metrics_ms": {
+        "period_ms": {
+          "min": 7.002215999818873,
+          "median": 11.91813300101785,
+          "p95": 16.186891297547845,
+          "p99": 20.69644537899876,
+          "max_observed": 97.08954600137076
+        },
+        "release_jitter_ms": {
+          "min": 0.09768499876372516,
+          "median": 24.36325700546149,
+          "p95": 46.69287425895163,
+          "p99": 48.96675230767869,
+          "max_observed": 50.73339406953892
+        },
+        "execution_ms": {
+          "min": 6.90138299978571,
+          "median": 11.592833998292917,
+          "p95": 15.891100199587527,
+          "p99": 19.852366099366918,
+          "max_observed": 96.94578600101522
+        },
+        "response_ms": {
+          "min": 7.412754999677418,
+          "median": 35.73251202396932,
+          "p95": 58.25494956407056,
+          "p99": 63.09609306699713,
+          "max_observed": 106.60865001409547
+        },
+        "feedback_age_ms": {
+          "min": 9.67707900053938,
+          "median": 16.809231998195173,
+          "p95": 21.882410698890453,
+          "p99": 23.73961578028684,
+          "max_observed": 103.46922399912728
+        }
+      }
+    }
+  }
+}

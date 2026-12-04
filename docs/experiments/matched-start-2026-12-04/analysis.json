@@ -1,0 +1,629 @@
+{
+  "status": "failed",
+  "comparison_valid": false,
+  "reason": "Concurrent preparation aborted before matched initial position qualification; no complete measured A/B pair",
+  "archive": {
+    "path": "docs/experiments/matched-start-2026-12-04.zip",
+    "bytes": 327715,
+    "sha256": "230beb55479aa5db478e74a8a88b731e043c0169bc75afabb837acbdc941258f"
+  },
+  "runs": [
+    {
+      "mode": "sequential",
+      "status": "completed",
+      "error": null,
+      "stop_confirmed": true,
+      "preparation_accepted": true,
+      "preparation_elapsed_s": 0.5697407890002069,
+      "measurement_initial_viewer_degrees": [
+        81.26373626373626,
+        52.84615384615386,
+        -37.41758241758242
+      ],
+      "last_preparation_window": [
+        {
+          "host_s": 22403.915252324,
+          "sequence": 2085226,
+          "viewer_degrees": [
+            81.26373626373626,
+            52.71428571428571,
+            -37.681318681318686
+          ]
+        },
+        {
+          "host_s": 22403.969685095,
+          "sequence": 2085231,
+          "viewer_degrees": [
+            81.19780219780222,
+            53.043956043956044,
+            -37.549450549450555
+          ]
+        },
+        {
+          "host_s": 22404.025234561,
+          "sequence": 2085237,
+          "viewer_degrees": [
+            81.19780219780222,
+            53.175824175824175,
+            -37.549450549450555
+          ]
+        },
+        {
+          "host_s": 22404.080110521,
+          "sequence": 2085242,
+          "viewer_degrees": [
+            81.26373626373626,
+            52.84615384615386,
+            -37.35164835164836
+          ]
+        },
+        {
+          "host_s": 22404.135067204,
+          "sequence": 2085248,
+          "viewer_degrees": [
+            81.19780219780222,
+            53.10989010989012,
+            -37.61538461538461
+          ]
+        },
+        {
+          "host_s": 22404.18987557,
+          "sequence": 2085253,
+          "viewer_degrees": [
+            81.19780219780222,
+            53.10989010989012,
+            -38.07692307692308
+          ]
+        },
+        {
+          "host_s": 22404.235659115,
+          "sequence": 2085258,
+          "viewer_degrees": [
+            81.32967032967034,
+            53.175824175824175,
+            -37.35164835164836
+          ]
+        },
+        {
+          "host_s": 22404.244490935,
+          "sequence": 2085259,
+          "viewer_degrees": [
+            81.26373626373626,
+            52.78021978021978,
+            -37.48351648351648
+          ]
+        },
+        {
+          "host_s": 22404.299114856,
+          "sequence": 2085264,
+          "viewer_degrees": [
+            81.32967032967034,
+            53.43956043956044,
+            -37.35164835164836
+          ]
+        },
+        {
+          "host_s": 22404.354313319,
+          "sequence": 2085270,
+          "viewer_degrees": [
+            81.26373626373626,
+            52.84615384615386,
+            -37.41758241758242
+          ]
+        }
+      ],
+      "last_sample": {
+        "host_s": 22425.829174719,
+        "timestamp": 22425.820513548,
+        "position": [
+          215.86813186813188,
+          84.1978021978022,
+          97.97802197802197
+        ],
+        "joint_position": [
+          1.4114151610358543,
+          0.8866656188977785,
+          -0.6461554120844942
+        ],
+        "pwm": [
+          0,
+          0,
+          0
+        ],
+        "telemetry": {
+          "raw_position": [
+            814,
+            2817,
+            2611
+          ],
+          "applied_command": [
+            0,
+            0,
+            0
+          ],
+          "valid": true,
+          "ready": true,
+          "received_at": 22425.820275823,
+          "acquired_at": 22425.812062982,
+          "measurement_at": 22425.802062982,
+          "age": 0.008602696998423198,
+          "time_quality": "device_clock_estimated",
+          "sequence": 2087417,
+          "device_time_ms": 20874336,
+          "protocol": 2,
+          "boot_id": 1,
+          "firmware": null,
+          "last_command_id": 2198,
+          "ack_command_id": 2198,
+          "error": null,
+          "device_status": 0,
+          "invalid_frames": 0,
+          "coalesced_commands": 1,
+          "proximity": {
+            "available": true,
+            "valid": true,
+            "state": "clear",
+            "distance_mm": null,
+            "latched": false,
+            "age_ms": 19.293965997116175,
+            "kind": "infrared",
+            "clear_remaining_ms": 0
+          }
+        },
+        "trajectory": {
+          "run_id": "67055a24-7e02-43ef-a7de-a92ae189b8ed",
+          "phase": "cancelled",
+          "error": "Execution interrupted",
+          "warnings": [],
+          "reference": [
+            211.21771971176486,
+            87.22007062514564,
+            97.91479718659085
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_reference": [
+            1.3302501573324803,
+            0.8339170839615646,
+            -0.6472588928638541
+          ],
+          "measured_speed": [
+            0.0,
+            -6.593406594462694,
+            13.186813188923967
+          ]
+        },
+        "real_running": false,
+        "proximity_paused": false
+      },
+      "steps": [
+        {
+          "index": 1,
+          "run_id": "b43a4237-4f8b-4c73-bf8b-46a3b11ccbcb",
+          "planned_duration_s": 8.957911878001433,
+          "started_s": 22404.360567394,
+          "arrived": false,
+          "start_measured_position": [
+            216.26373626373626,
+            82.15384615384615,
+            97.58241758241758
+          ],
+          "termination": "bounded_approximation_not_exact_arrival",
+          "finished_s": 22414.358851717,
+          "measured_position": [
+            260.3736263736264,
+            94.68131868131867,
+            136.35164835164835
+          ],
+          "planned_target_position": [
+            264.658265410727,
+            100.65227020306011,
+            139.84170957506495
+          ],
+          "terminal_error_degrees": [
+            4.28463903710059,
+            5.970951521741441,
+            3.4900612234166033
+          ]
+        },
+        {
+          "index": 2,
+          "run_id": "67055a24-7e02-43ef-a7de-a92ae189b8ed",
+          "planned_duration_s": 9.136862507001258,
+          "started_s": 22415.563864502,
+          "arrived": false,
+          "start_measured_position": [
+            260.83516483516485,
+            95.34065934065934,
+            136.54945054945054
+          ],
+          "termination": "bounded_approximation_not_exact_arrival",
+          "finished_s": 22425.712468236,
+          "measured_position": [
+            215.6703296703297,
+            84.1978021978022,
+            97.51648351648352
+          ],
+          "planned_target_position": [
+            211.21771971176486,
+            87.22007062514564,
+            97.91479718659085
+          ],
+          "terminal_error_degrees": [
+            -4.452609958564835,
+            3.022268427343434,
+            0.39831367010732777
+          ]
+        }
+      ],
+      "feedback_samples_including_preparation": 438,
+      "timing": {
+        "samples": 2136,
+        "deadline_misses": 4,
+        "deadline_miss_fraction": 0.0018726591760299626,
+        "schedule_resets": 0,
+        "metrics_ms": {
+          "period_ms": {
+            "min": 1.4618090026488062,
+            "median": 9.942405002220767,
+            "p95": 13.345477499569824,
+            "p99": 15.208859250014942,
+            "max_observed": 20.93131899891887
+          },
+          "release_jitter_ms": {
+            "min": 0.09254817996406928,
+            "median": 1.1247423681197688,
+            "p95": 4.18310727673088,
+            "p99": 6.193159535177987,
+            "max_observed": 12.691592910414329
+          },
+          "execution_ms": {
+            "min": 0.4670039998018183,
+            "median": 0.8694059997651493,
+            "p95": 1.2975397494301433,
+            "p99": 1.5170876489719376,
+            "max_observed": 2.9421199978969526
+          },
+          "response_ms": {
+            "min": 0.6457390081777703,
+            "median": 1.977021966013126,
+            "p95": 5.375619554797595,
+            "p99": 7.439239057566746,
+            "max_observed": 14.015604909218382
+          },
+          "feedback_age_ms": {
+            "min": 0.5306040002324153,
+            "median": 7.593235997774173,
+            "p95": 8.888787247997243,
+            "p99": 10.486983697046528,
+            "max_observed": 11.339802997099468
+          }
+        }
+      },
+      "measurement_window_s": 21.35190084200076,
+      "preparation_planned_duration_s": 0.0
+    },
+    {
+      "mode": "concurrent",
+      "status": "stopped_early",
+      "error": "Preparation movement warning or cancellation",
+      "stop_confirmed": true,
+      "preparation_accepted": false,
+      "preparation_elapsed_s": 9.121781338999426,
+      "measurement_initial_viewer_degrees": null,
+      "last_preparation_window": [
+        {
+          "host_s": 22449.29559631,
+          "sequence": 2089764,
+          "viewer_degrees": [
+            80.53846153846155,
+            56.670329670329664,
+            -37.02197802197803
+          ]
+        },
+        {
+          "host_s": 22449.354032599,
+          "sequence": 2089770,
+          "viewer_degrees": [
+            80.67032967032969,
+            56.93406593406593,
+            -37.61538461538461
+          ]
+        },
+        {
+          "host_s": 22449.412512778,
+          "sequence": 2089775,
+          "viewer_degrees": [
+            80.86813186813188,
+            57.000000000000014,
+            -36.8901098901099
+          ]
+        },
+        {
+          "host_s": 22449.472206504,
+          "sequence": 2089781,
+          "viewer_degrees": [
+            80.86813186813188,
+            57.26373626373628,
+            -37.21978021978022
+          ]
+        },
+        {
+          "host_s": 22449.529740859,
+          "sequence": 2089787,
+          "viewer_degrees": [
+            80.73626373626374,
+            56.73626373626372,
+            -37.02197802197803
+          ]
+        },
+        {
+          "host_s": 22449.587900294,
+          "sequence": 2089793,
+          "viewer_degrees": [
+            80.80219780219781,
+            56.670329670329664,
+            -37.41758241758242
+          ]
+        },
+        {
+          "host_s": 22449.646787309,
+          "sequence": 2089799,
+          "viewer_degrees": [
+            81.0,
+            56.4065934065934,
+            -37.41758241758242
+          ]
+        },
+        {
+          "host_s": 22449.705404748,
+          "sequence": 2089805,
+          "viewer_degrees": [
+            80.80219780219781,
+            57.131868131868146,
+            -37.21978021978022
+          ]
+        },
+        {
+          "host_s": 22449.763626646,
+          "sequence": 2089811,
+          "viewer_degrees": [
+            80.80219780219781,
+            56.868131868131854,
+            -37.41758241758242
+          ]
+        },
+        {
+          "host_s": 22449.792496352,
+          "sequence": 2089814,
+          "viewer_degrees": [
+            80.73626373626374,
+            67.68131868131869,
+            -37.48351648351648
+          ]
+        }
+      ],
+      "last_sample": {
+        "host_s": 22449.93745637,
+        "timestamp": 22449.922419401,
+        "position": [
+          216.19780219780222,
+          79.71428571428572,
+          97.78021978021978
+        ],
+        "joint_position": [
+          1.4171689937347367,
+          0.9649177436025792,
+          -0.6496077117038235
+        ],
+        "pwm": [
+          0,
+          0,
+          0
+        ],
+        "telemetry": {
+          "raw_position": [
+            826,
+            2889,
+            2615
+          ],
+          "applied_command": [
+            0,
+            0,
+            0
+          ],
+          "valid": true,
+          "ready": true,
+          "received_at": 22449.923742876,
+          "acquired_at": 22449.921991642,
+          "measurement_at": 22449.911991642002,
+          "age": 0.007845510997867677,
+          "time_quality": "device_clock_estimated",
+          "sequence": 2089828,
+          "device_time_ms": 20898446,
+          "protocol": 2,
+          "boot_id": 1,
+          "firmware": null,
+          "last_command_id": 905,
+          "ack_command_id": 905,
+          "error": null,
+          "device_status": 0,
+          "invalid_frames": 0,
+          "coalesced_commands": 1,
+          "proximity": {
+            "available": true,
+            "valid": true,
+            "state": "clear",
+            "distance_mm": null,
+            "latched": false,
+            "age_ms": 15.094276999647263,
+            "kind": "infrared",
+            "clear_remaining_ms": 0
+          },
+          "transport": {
+            "worker_pid": 5416,
+            "worker_alive": true,
+            "rx_dropped_chunks": 0,
+            "last_rx_at": 22449.928841311
+          }
+        },
+        "trajectory": {
+          "run_id": "8b386434-5c62-4886-9518-8cbf22e28866",
+          "phase": "cancelled",
+          "error": "Execution interrupted",
+          "warnings": [
+            {
+              "component": "Physical trajectory",
+              "code": "arrival_timeout",
+              "message": "Arrival not confirmed within the expected time; still waiting for the target",
+              "severity": "warning"
+            }
+          ],
+          "reference": [
+            215.9400240061114,
+            82.30735419775093,
+            97.80162189104071
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_reference": [
+            1.412669915549895,
+            0.9196601608364152,
+            -0.6492341744031216
+          ],
+          "measured_speed": [
+            6.593406594462694,
+            13.186813188923967,
+            32.967032972309205
+          ]
+        },
+        "real_running": false,
+        "proximity_paused": false
+      },
+      "steps": [],
+      "feedback_samples_including_preparation": 182,
+      "timing": null,
+      "preparation_planned_duration_s": 0.9910123460000281,
+      "last_active_sample": {
+        "host_s": 22449.822391512,
+        "timestamp": 22449.813923491,
+        "position": [
+          216.13186813186815,
+          77.53846153846153,
+          97.64835164835165
+        ],
+        "joint_position": [
+          1.4160182271949602,
+          1.0028930394152034,
+          -0.6519092447833765
+        ],
+        "pwm": [
+          0,
+          255,
+          0
+        ],
+        "telemetry": {
+          "raw_position": [
+            815,
+            2917,
+            2618
+          ],
+          "applied_command": [
+            0,
+            255,
+            0
+          ],
+          "valid": true,
+          "ready": true,
+          "received_at": 22449.802807168,
+          "acquired_at": 22449.801991642,
+          "measurement_at": 22449.791991642003,
+          "age": 0.012051386998791713,
+          "time_quality": "device_clock_estimated",
+          "sequence": 2089816,
+          "device_time_ms": 20898326,
+          "protocol": 2,
+          "boot_id": 1,
+          "firmware": null,
+          "last_command_id": 904,
+          "ack_command_id": 902,
+          "error": null,
+          "device_status": 0,
+          "invalid_frames": 0,
+          "coalesced_commands": 1,
+          "proximity": {
+            "available": true,
+            "valid": true,
+            "state": "clear",
+            "distance_mm": null,
+            "latched": false,
+            "age_ms": 18.85405200117384,
+            "kind": "infrared",
+            "clear_remaining_ms": 0
+          },
+          "transport": {
+            "worker_pid": 5416,
+            "worker_alive": true,
+            "rx_dropped_chunks": 0,
+            "last_rx_at": 22449.811995955
+          }
+        },
+        "trajectory": {
+          "run_id": "8b386434-5c62-4886-9518-8cbf22e28866",
+          "phase": "settling",
+          "error": null,
+          "warnings": [
+            {
+              "component": "Physical trajectory",
+              "code": "arrival_timeout",
+              "message": "Arrival not confirmed within the expected time; still waiting for the target",
+              "severity": "warning"
+            }
+          ],
+          "reference": [
+            215.9400240061114,
+            82.30735419775093,
+            97.80162189104071
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "joint_reference": [
+            1.412669915549895,
+            0.9196601608364152,
+            -0.6492341744031216
+          ],
+          "measured_speed": [
+            26.373626358658594,
+            936.263735732383,
+            -13.186813179329297
+          ]
+        },
+        "real_running": true,
+        "proximity_paused": false
+      },
+      "last_active_viewer_degrees": [
+        81.13186813186815,
+        57.461538461538474,
+        -37.35164835164836
+      ],
+      "last_active_error_vs_common_start_degrees": [
+        -0.06613186813184768,
+        4.615538461538478,
+        0.09935164835164301
+      ]
+    }
+  ],
+  "runner_source_sha256": {
+    "backend/tools/run_approved_path.py": "f096137c4e936a3cc7847dbcce43af25f5265a89e7539f97ebdb5437e1cc3c64",
+    "backend/tools/compare_approved_path.py": "0590777611b1b48ee54eea22b47f630ab85bc44c224fbbfbd61fe6e9e63b5ea8"
+  }
+}

@@ -16,7 +16,7 @@ def test_physical_runner_requires_explicit_execute_before_connecting():
 
 
 class Socket:
-    def __init__(self, failure=False, incomplete=False):
+    def __init__(self, failure=False, incomplete=False, period=0.01):
         self.messages = [{"type": "welcome", "session_id": "operator"}]
         self.sent = []
         self.running = False
@@ -24,6 +24,7 @@ class Socket:
         self.sequence = 0
         self.failure = failure
         self.incomplete = incomplete
+        self.period = period
 
     async def __aenter__(self):
         return self
@@ -37,7 +38,7 @@ class Socket:
     async def __anext__(self):
         if self.messages:
             return json.dumps(self.messages.pop(0))
-        await asyncio.sleep(0.01)
+        await asyncio.sleep(self.period)
         self.sequence += 1
         trajectory = {
             "run_id": self.run_id,
@@ -208,4 +209,106 @@ def test_powered_comparison_accepts_only_nearby_targets_with_joint_limit_margin(
 
 def test_planning_failure_is_not_bypassed_and_preserves_the_reason():
     with pytest.raises(ValueError, match="start state in collision"):
-        runner.validate_plan({"ok":False,"error":"start state in collision"}, [0]*3, {"joints":[]})
+        runner.validate_plan(
+            {"ok": False, "error": "start state in collision"}, [0] * 3, {"joints": []}
+        )
+
+
+def test_matched_start_requires_stability_and_both_pose_bounds():
+    samples = [{"host_s": i * 0.05, "viewer_degrees": [0, 0, 0]} for i in range(10)]
+    assert runner.matched_start_window(samples, [0] * 3, [1] * 3)
+    assert not runner.matched_start_window(samples[:9], [0] * 3, [0] * 3)
+    assert not runner.matched_start_window(samples, [0] * 3, [2.01] * 3)
+    assert not runner.matched_start_window(samples, [2.01] * 3, [0] * 3)
+    samples[-1]["viewer_degrees"][0] = 1.1
+    assert not runner.matched_start_window(samples, [0] * 3, [0] * 3)
+    samples[-1]["viewer_degrees"][0] = float("nan")
+    assert not runner.matched_start_window(samples, [0] * 3, [0] * 3)
+
+
+def matched_arguments(tmp_path):
+    args = arguments(tmp_path)
+    bundle = json.loads(args.plan.read_text())
+    bundle["matched_start"] = {
+        "target_viewer_degrees": [0] * 3,
+        "reference_viewer_degrees": [0] * 3,
+        "plan": {"ok": True, "points": [{"t": 0, "q": [0] * 3}, {"t": 0.1, "q": [0] * 3}]},
+    }
+    args.plan.write_text(json.dumps(bundle))
+    return args
+
+
+def test_preparation_is_excluded_from_measured_steps_and_stop_remains_required(
+    tmp_path, monkeypatch
+):
+    socket = Socket(period=0.05)
+    monkeypatch.setattr(runner.websockets, "connect", lambda url: socket)
+    args = matched_arguments(tmp_path)
+    asyncio.run(runner.execute(args))
+    with gzip.open(args.output, "rt") as stream:
+        result = json.load(stream)
+    assert result["preparation"]["accepted"]
+    assert len(result["steps"]) == 2 and result["stop_confirmed"]
+    assert result["measurement_initial_viewer_degrees"] == [0] * 3
+    assert result["preparation"]["finished_s"] <= result["steps"][0]["started_s"]
+    commands = [m for m in socket.sent if m["type"] == "start_real_trajectory"]
+    assert [m["request_id"] for m in commands] == [
+        "matched-start-preparation",
+        "approved-step-1",
+        "approved-step-2",
+    ]
+
+
+def test_failed_preparation_never_dispatches_measured_path(tmp_path, monkeypatch):
+    socket = Socket()
+    monkeypatch.setattr(runner.websockets, "connect", lambda url: socket)
+
+    def refuse(*args):
+        raise RuntimeError("Initial pose qualification rejected")
+
+    monkeypatch.setattr(runner, "matched_start_window", refuse)
+    args = matched_arguments(tmp_path)
+    with pytest.raises(RuntimeError, match="not completed"):
+        asyncio.run(runner.execute(args))
+    with gzip.open(args.output, "rt") as stream:
+        result = json.load(stream)
+    assert not result["steps"] and result["stop_confirmed"]
+    assert not result["preparation"]["accepted"]
+
+
+def test_last_joint_sweep_rejects_other_joint_motion_or_changed_endpoints():
+    bundle = {
+        "model": {
+            "joints": [
+                {"name": name, "zero_degrees": 135, "direction": 1}
+                for name in ("revbase", "revlink1", "relink2")
+            ]
+        },
+        "sweep_guard": {"initial_viewer_degrees": [0, 0, 0]},
+        "expected_physical_pid": {"motor_0": {"kp": 16}},
+        "viewer_degrees": [[0, 0, -130], [0, 0, 130]],
+        "plans": [
+            {"points": [{"q": [0, 0, math.radians(-130)]}]},
+            {"points": [{"q": [0, 0, math.radians(130)]}]},
+        ],
+    }
+    runner.validate_sweep_bundle(bundle)
+    bundle["plans"][0]["points"][0]["q"][0] = math.radians(0.6)
+    with pytest.raises(ValueError, match="corridor"):
+        runner.validate_sweep_bundle(bundle)
+    bundle["plans"][0]["points"][0]["q"][0] = 0
+    bundle["viewer_degrees"][0][2] = -135
+    with pytest.raises(ValueError, match="endpoints"):
+        runner.validate_sweep_bundle(bundle)
+
+
+def test_physical_pid_mismatch_never_enables_run(tmp_path, monkeypatch):
+    socket = Socket()
+    monkeypatch.setattr(runner.websockets, "connect", lambda url: socket)
+    args = arguments(tmp_path)
+    bundle = json.loads(args.plan.read_text())
+    bundle["expected_physical_pid"] = {"motor_0": {"kp": 16, "ki": 0.1, "kd": 0.02}}
+    args.plan.write_text(json.dumps(bundle))
+    with pytest.raises(RuntimeError, match="not completed"):
+        asyncio.run(runner.execute(args))
+    assert not any(m["type"] == "start_execution" for m in socket.sent)

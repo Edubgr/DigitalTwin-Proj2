@@ -1,0 +1,35 @@
+{
+  "scenario": "One powered pair with automatic initial-pose matching; preparation excluded from measurement",
+  "authorization": "User requested acquisition with same initial position and selected automatic return",
+  "common_start_viewer_degrees": [
+    81.198,
+    52.846,
+    -37.451
+  ],
+  "initial_tolerance_degrees": 2,
+  "stable_window_fresh_frames": 10,
+  "stable_window_minimum_s": 0.4,
+  "stable_window_maximum_range_degrees": 1,
+  "idle_warmup_s_per_mode": 10,
+  "cycles_per_mode": 1,
+  "first_plan_shared": true,
+  "subsequent_steps_replanned_from_actual_feedback": true,
+  "goals": [
+    [
+      130,
+      33.8,
+      4.4
+    ],
+    [
+      76.5,
+      48.1,
+      -37.5
+    ]
+  ],
+  "planning_scales": 0.1,
+  "approximate_terminal_error_limit_degrees": 8,
+  "preparation_timeout": "planned duration +10 seconds; STOP on fault/warning/tracking violation",
+  "measurement_termination": "native arrival or nominal +1 second with <=8 degree error; abort after nominal +3 seconds",
+  "unchanged": "PID, PWM minimum, firmware, configured limits, watchdog, IR interlock and STOP semantics",
+  "limitations": "One pair cannot establish a statistical ranking. Initial positions are matched by mapped ADC feedback, not independent external calibration."
+}

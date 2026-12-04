@@ -1,0 +1,40 @@
+{
+  "scenario": "One native browser Path per architecture; 50% speed/acceleration, 1 s delay, no repeat",
+  "order": [
+    "sequential",
+    "concurrent"
+  ],
+  "goals_viewer_degrees": [
+    [
+      0.5,
+      0,
+      -122.2
+    ],
+    [
+      0.5,
+      0,
+      0.8
+    ],
+    [
+      0.5,
+      0,
+      125.3
+    ]
+  ],
+  "preparation": "Native Position 1 button, excluded from measured Path",
+  "initial_gate": {
+    "fresh_frames": 10,
+    "minimum_span_s": 0.4,
+    "maximum_per_joint_range_degrees": 2,
+    "within_preparation_target_degrees": 8,
+    "paired_initial_tolerance_degrees": 2
+  },
+  "idle_warmup_s": 10,
+  "same_simultaneous_simulation_default": true,
+  "PID_policy": "Snapshot before RUN, equality between modes and during native Path; no tuning",
+  "limitations": "Single ordered pair; matching uses mapped ADC, not external calibration. Native timed progression is not settled arrival. No custom 10% scale, nominal+1 s acceptance, or in-Path fixed-joint guard. No CPU/PSS collection.",
+  "source_sha256": {
+    "backend\\tools\\run_browser_path.py": "ddc8fc84fd8b1d5a36987ad14ef6ab31024768e464380a9fea5ab57429b25b85",
+    "backend\\tools\\serve_browser_comparison.py": "211e9e7d4319581dd3512be79fbc48e4de697b561fd14ba83a8ca99755f13ca4"
+  }
+}

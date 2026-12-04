@@ -149,6 +149,27 @@ Foram 2377 ciclos/3 misses em A e 2631/2 em B. **Não comparar os tempos como
 ranking**: poses iniciais e planos de aproximação diferiram. Nenhuma pausa de
 presença ocorreu nesses ciclos. Dados completos: [resultados físicos](../powered-path-results.md).
 
+### 9.1. Atualização: Path nativo a 50% com partidas equivalentes (04/12/2026)
+
+Após reproduzir o fluxo real da interface, foi concluído um par com preparação
+pela Position 1, fora da janela medida. Mesmos três alvos da imagem, velocidade
+e aceleração 50%, intervalo 1 s, simulação simultânea ligada. Partidas medidas
+diferem no máximo 0,791° (gate 2° por junta). Ganhos e fontes centrais iguais.
+
+| Métrica desse par | Sequencial | Concorrente |
+|---|---:|---:|
+| Duração da lista temporizada | 12,720 s | 12,897 s |
+| Fração de misses de 10 ms | 79,456% | 98,158% |
+| Jitter p99 | 38,881 ms | 49,661 ms |
+
+Não houve confirmação nativa de chegada estabilizada. B não demonstrou vantagem
+temporal neste par; uma única ordem não sustenta inferência estatística. Não
+comparar diretamente essa carga aos resultados em repouso ou aos ciclos de
+dois alvos com início diferente. O primeiro passo foi curto porque a preparação
+já deixou o braço perto dele. [Dados e limitações completos](../browser-path-ab-50pct-results.md).
+O anexo PDF original permanece uma fotografia dos resultados de 03/12, não
+inclui automaticamente essa nova coleta.
+
 ## 10. Discussão, falhas e validade
 
 A concorrência não é uma melhoria automática. Para este cenário em repouso,

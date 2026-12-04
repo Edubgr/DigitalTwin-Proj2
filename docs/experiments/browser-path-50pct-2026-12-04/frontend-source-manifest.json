@@ -1,0 +1,27 @@
+[
+  {
+    "url": "http://eduardo.local:8000/static/js/viewer/poses.js",
+    "sha256_retrieved_after_run": "01deb00a8db607c3ba700066d8c93899913d628e0d3f8078337656bb9bb0bac0",
+    "matches_local_source": true
+  },
+  {
+    "url": "http://eduardo.local:8000/static/js/viewer/motion.js",
+    "sha256_retrieved_after_run": "5afe00dddea956ba3d4c4d5bb016e58d027bfb02703c8dac1daeaf502043a766",
+    "matches_local_source": true
+  },
+  {
+    "url": "http://eduardo.local:8000/static/js/viewer/physical-playback.js",
+    "sha256_retrieved_after_run": "1562501cf60bed59394cafc5402b707dd287344fadeb5fb28143900662d69996",
+    "matches_local_source": true
+  },
+  {
+    "url": "http://eduardo.local:8000/static/js/viewer/robot-modes.js",
+    "sha256_retrieved_after_run": "cfcc87020f247c53edbd14993b7637954af1c67e2ae9e75adfea13fe1e92ccd9",
+    "matches_local_source": true
+  },
+  {
+    "url": "http://eduardo.local:8000/static/js/viewer/app.js",
+    "sha256_retrieved_after_run": "afc50cfa917ab8bc44a8417b2ae54eb59c31d98d1774419790316ccb25a59068",
+    "matches_local_source": true
+  }
+]
